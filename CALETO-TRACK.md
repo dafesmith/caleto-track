@@ -375,3 +375,23 @@ Plus a burst test: 20 different visitors at once → 20 clicks counted.
    `0 * * * * curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://track.caleto.com/api/caleto/cron`
 7. **Backups:** a daily `mysqldump` copied off the server.
 8. **Smoke test:** sign up, create a link, click it from a phone, check it shows in Analytics.
+
+### Go-live plan (drafted 22 Dec, waiting for the owner's choices)
+
+**Monthly cost: about €8–15**
+| Item | What for | Cost |
+|---|---|---|
+| Hetzner cloud server, 2 vCPU / 4 GB | App, database, Redis | about €5–10/month (Hetzner changed prices in 2026: confirm at checkout) |
+| Hetzner backups | Daily copy of the whole server | +20% of the server price |
+| Cloudflare (free plan) | HTTPS, visitor countries, protection | free |
+| Resend (free plan) | Login and invite emails | free up to 3,000 a month (100 a day) |
+| Anthropic API | AI writing and search | pay per use; a few euros a month at our volume |
+
+**Who does what**
+1. **Owner (paid sign-ups, about 30 minutes):** create the Hetzner account and one server (Ubuntu); create a Cloudflare account and add caleto.com; create a Resend account; make a new Anthropic key.
+2. **Owner:** give Claude SSH access to that server (it adds a key; no passwords in chat).
+3. **Claude (about half a day):** install Docker and the app, set the secrets, HTTPS, the hourly job, daily database backups, and run the 41 tests against the live server.
+4. **Owner + Claude:** point `track.caleto.com` and `go.caleto.com` at the server in Cloudflare; Claude checks the WordPress site still works.
+5. **Owner:** test it on a phone, then invite the first client.
+
+**Risk to watch:** moving caleto.com's DNS to Cloudflare also moves the WordPress site's records. Copy every existing record first (Cloudflare does this automatically on sign-up) and check the website and email still work before switching.
