@@ -234,7 +234,8 @@ function UsageInner() {
                 }}
               />
             </DynamicTooltipWrapper>
-          ) : (warning || plan === "free") && plan !== "enterprise" ? (
+          ) : // Caleto: no paid plans, so never show "Upgrade plan"
+          false && (warning || plan === "free") && plan !== "enterprise" ? (
             <Link href={`/${slug}/upgrade`}>
               <Button
                 text="Upgrade plan"
