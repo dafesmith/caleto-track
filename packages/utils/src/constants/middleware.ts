@@ -13,8 +13,9 @@ export const DEFAULT_REDIRECTS = {
   discord: "https://twitter.com/dubdotco", // placeholder for now
 };
 
+// Caleto: short-link responses say Caleto Track, not Dub.
 export const DUB_HEADERS = {
-  "x-powered-by": "Dub - The Modern Link Attribution Platform",
+  "x-powered-by": "Caleto Track",
 };
 
 export const REDIRECTION_QUERY_PARAM = "redir_url";

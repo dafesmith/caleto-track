@@ -1,3 +1,4 @@
+import { BRAND } from "./brand";
 export const DEFAULT_LINK_PROPS: any = {
   key: "",
   url: "",
@@ -26,7 +27,8 @@ export const DEFAULT_LINK_PROPS: any = {
 export const GOOGLE_FAVICON_URL =
   "https://www.google.com/s2/favicons?sz=64&domain_url=";
 
-export const OG_AVATAR_URL = "https://api.dub.co/og/avatar/";
+// Caleto: our own avatar images (app/api/og/avatar), not Dub's server.
+export const OG_AVATAR_URL = `${BRAND.apiUrl}/og/avatar/`;
 
 export const DEFAULT_PAGINATION_LIMIT = 100;
 

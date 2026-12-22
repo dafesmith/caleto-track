@@ -11,7 +11,7 @@ import {
   Tooltip,
   Wordmark,
 } from "@dub/ui";
-import { OG_AVATAR_URL, cn } from "@dub/utils";
+import { BRAND, OG_AVATAR_URL, cn } from "@dub/utils";
 import { Project, ProjectInvite, User } from "@prisma/client";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -129,7 +129,7 @@ export default async function WorkspaceInvitePage({
                     </div>
                   ),
                   title: "Caleto Links",
-                  href: "https://dub.co/links",
+                  href: BRAND.websiteUrl,
                   cta: "Learn more",
                 },
               ].map(({ icon, title, href, cta }) => (

@@ -138,6 +138,7 @@ class LinkCache {
 
   async delete({ domain, key }: Pick<LinkProps, "domain" | "key">) {
     const cacheKey = this._createKey({ domain, key });
+    linkLRUCache.delete(cacheKey); // Caleto: also this process's memory cache
     waitUntil(this._invalidateVercelRuntimeCache(cacheKey));
     return await redisGlobal.del(cacheKey);
   }
@@ -150,7 +151,9 @@ class LinkCache {
     const pipeline = redisGlobal.pipeline();
 
     links.forEach(({ domain, key }) => {
-      pipeline.del(this._createKey({ domain, key }));
+      const cacheKey = this._createKey({ domain, key });
+      linkLRUCache.delete(cacheKey); // Caleto: also this process's memory cache
+      pipeline.del(cacheKey);
     });
 
     return await pipeline.exec();
