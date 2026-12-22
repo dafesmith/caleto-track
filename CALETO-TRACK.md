@@ -54,6 +54,10 @@ This is what disappears with them:
 | SAML/SSO, SCIM directory sync, Stripe, Shopify, HubSpot, Google Ads, Singular, AppsFlyer and Cloudflare webhooks, invoices, crons in `(ee)/api/cron` | Gone. |
 | "Set up conversion tracking" sidebar button | Hidden. |
 
+**Hidden side effects found while testing (important):**
+- **Click counters on links.** The background jobs that copy clicks into each link's "clicks" number and into workspace usage (`(ee)/api/cron/streams/update-click-stats`, `update-workspace-links-usage`, `(ee)/api/cron/usage`) are commercial. In our build the **charts** still work (they read straight from the analytics store), but the small click number next to each link in the list stays at 0 until we write our own simple job. One upside: the free-plan click limit is never counted, so it can't block anyone.
+- **Country / city of a click.** Dub reads the visitor's location from **Vercel's** request headers. Anywhere else (a VPS, or this laptop) every click gets the same placeholder location ("US, San Francisco"). **To show real countries off Vercel we must add one small change**: read Cloudflare's `CF-IPCountry` header (free if the short domain goes through Cloudflare) or look the IP up in the free MaxMind GeoLite2 database. Devices, browsers and OS come from the browser itself, so they work anywhere.
+
 The open-source code that used to reach into `(ee)` was fixed:
 - `lib/cron/with-cron.ts` now uses our own small helper (`lib/cron/log-and-respond.ts`).
 - `api/callback/stripe` was removed.
@@ -177,6 +181,7 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 7. **Images still on Dub's server** (`assets.dub.co/...`): copy them in or replace them.
 8. **Guides** in `apps/web/guides/` describe Dub's SDKs and the commercial conversion tracking. Rewrite them or hide them.
 9. **Upstream updates.** Pulling in Dub's future fixes will mean merging around our changes. Keeping the brand in one file and the theme in one file keeps that manageable.
+10. **Real countries off Vercel** (GeoLite2 or Cloudflare header) and **our own click-counter job**: both small coding jobs, needed before going live on our own server. See section 2.
 
 ---
 

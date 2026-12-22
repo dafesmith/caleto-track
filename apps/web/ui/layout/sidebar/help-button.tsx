@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dub/utils";
+import { BRAND, cn } from "@dub/utils";
 import { useState } from "react";
 import { CircleQuestion } from "./icons/circle-question";
 
@@ -13,7 +13,7 @@ export function HelpButton({
 
   return (
     <a
-      href="https://caleto.com/contact/support"
+      href={BRAND.contactUrl}
       target="_blank"
       aria-label="Help"
       onPointerEnter={() => setHovered(true)}
