@@ -84,6 +84,11 @@ const CustomPrismaAdapter = (p: PrismaClient) => {
   };
 };
 
+// Caleto: true when the app is served over https (NEXTAUTH_URL), as on
+// track.caleto.ai; false for local http development.
+const SECURE_SESSION_COOKIE =
+  VERCEL_DEPLOYMENT || !!process.env.NEXTAUTH_URL?.startsWith("https://");
+
 export const authOptions: NextAuthOptions = {
   providers: [
     EmailProvider({
@@ -340,14 +345,16 @@ export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
   cookies: {
     sessionToken: {
-      name: `${VERCEL_DEPLOYMENT ? "__Secure-" : ""}next-auth.session-token`,
+      // Caleto: on https (our server) use the secure cookie name, which is
+      // also the name the middleware's getToken() looks for there.
+      name: `${SECURE_SESSION_COOKIE ? "__Secure-" : ""}next-auth.session-token`,
       options: {
         httpOnly: true,
         sameSite: "lax",
         path: "/",
         // When working on localhost, the cookie domain must be omitted entirely (https://stackoverflow.com/a/1188145)
-        domain: VERCEL_DEPLOYMENT ? ".dub.co" : undefined,
-        secure: VERCEL_DEPLOYMENT,
+        domain: undefined,
+        secure: SECURE_SESSION_COOKIE,
       },
     },
   },
