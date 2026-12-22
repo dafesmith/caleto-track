@@ -208,7 +208,7 @@ Last run on the Mac on 22 Dec 2026 (second run of the day), with the local stand
 | QR code | **Pass** (17) | Made by our own server with the Caleto logo. The API returns our own QR address. Bug **fixed**: the logo files needed a login to load, so emails and QR codes couldn't show them. |
 | Public share page | **Pass** (18, 19) | Opens without logging in and now shows the real numbers (7 clicks, chart, countries, devices), also on a phone. No "Conversion analytics" switch in the share settings. |
 | Server log | **Clean** | No Tinybird errors, no click errors. |
-| AI features | **Not run** | No Anthropic key (section 11). |
+| AI features | **Pass** (22 Dec) | Title/slug writing, analytics AI search and CSV column matching all tested with a real key (section 11). |
 
 Earlier screenshots (01–13) are from the first run that day: login and sign-up pages (01, 04), phone size (02, 13), dashboard (03, 05), link form (06, 07), the old analytics error without Tinybird (08), and the share page before the click store (09–12).
 
@@ -216,7 +216,7 @@ Earlier screenshots (01–13) are from the first run that day: login and sign-up
 
 **Still not done**
 - Countries are only real behind Cloudflare (or after adding GeoLite2). Locally every click without Cloudflare headers is "US".
-- AI features: still untested until there is an Anthropic key (section 11).
+- The Anthropic key was pasted in chat: rotate it in the Claude Console after testing.
 - Hosting: not set up (needs your go-ahead; see section 5).
 
 **Fixed and tested 22 Dec (third run):** Upgrade button hidden; settings pages (General rename, Domains add + DNS card, People invite as Viewer with the email arriving from track@caleto.com, API keys created and used to make a link through the API); links counter counts; new workspaces get Caleto limits; clicks still counted after the changes.
@@ -313,6 +313,12 @@ The CRM is Twenty (in `/Users/dafe/repos/twenty`). I only read its code, nothing
 
 **To turn them on:** add `ANTHROPIC_API_KEY=...` to the server's environment (locally: `apps/web/.env.local`, which git ignores). Nothing else to switch on: the features appear by themselves. A usage limit per workspace applies (`aiLimit`, raised with the same SQL as the link limits in section 3).
 
-**Not tested tonight:** `/Users/dafe/ai-studio/keys.env` has no Anthropic key in it (it has Gemini, fal, ElevenLabs, Vast, Hugging Face, VEED and Comfy keys). The app's AI only talks to Anthropic, so I couldn't test it. To test: add a line `ANTHROPIC_API_KEY=...` to that file, then I (or you) copy it into `apps/web/.env.local` and restart.
+**Tested 22 Dec with a real key** (kept only in `keys.env` and the gitignored `apps/web/.env.local`):
+- AI writing (titles, descriptions, short-link names, tags) through `/api/ai/completion`: works.
+- Analytics "Ask AI" search: "clicks from the UK on desktop" became Country = GB and Device = Desktop. It was broken: Anthropic's strict JSON mode rejects Dub's filter list ("too many optional parameters", then "Schema is too complex"). Fixed by using the AI library's tool mode (`structuredOutputMode: "jsonTool"`) and leaving out filters nobody describes in words.
+- CSV import: the AI matched Short Link, Destination, "Campaign Name" → Title and "Labels" → Tags correctly. Same fix applied.
+- AI usage now counts (it stayed at 0 before; see below).
+
+**Background work off Vercel (fixed 22 Dec):** Dub runs side jobs with `waitUntil` from `@vercel/functions`, which does nothing outside Vercel. Database updates handed to it never started, so usage counters, webhooks, audit logs and similar silently didn't happen. All 56 uses now go through `lib/caleto/wait-until.ts`, which starts the job itself when not on Vercel.
 
 **Model note:** the code asks for `claude-sonnet-4-6` (and `claude-haiku-4-5` for small jobs). Both are still served. Newer ones exist (`claude-sonnet-5-5`, `claude-haiku-5-5`); switching is a one-line change per feature, but it changes Dub's code, so we left it as is.
