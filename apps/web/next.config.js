@@ -18,6 +18,12 @@ console.warn = (...args) => {
 };
 
 /** @type {import('next').NextConfig} */
+// Caleto: the app's own hostname (from NEXT_PUBLIC_APP_URL), escaped for
+// use in host-matching regexes.
+const CALETO_APP_HOST_REGEX = new URL(
+  process.env.NEXT_PUBLIC_APP_URL || "https://track.caleto.com",
+).hostname.replace(/\./g, "\\.");
+
 module.exports = withPlausibleProxy({
   src: "https://plausible.io/js/pa-T9BPIqC3D0XQFZnP1vHfN.js",
   scriptPath: "/_proxy/plausible/script.js",
@@ -136,11 +142,13 @@ module.exports = withPlausibleProxy({
   async redirects() {
     return [
       {
+        // Caleto: /api is only served on the app's own host (and localhost);
+        // on short-link and client domains it redirects to /.
         source: "/api/:path*",
         missing: [
           {
             type: "host",
-            value: ".*(\\.dub\\.co|localhost)",
+            value: `(localhost|${CALETO_APP_HOST_REGEX})`,
           },
         ],
         destination: "/",

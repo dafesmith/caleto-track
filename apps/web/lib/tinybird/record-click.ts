@@ -108,6 +108,10 @@ export async function recordClick({
   // Caleto: off Vercel, use Cloudflare's visitor location headers when present
   // (turn on "Add visitor location headers" in Cloudflare).
   const cfGeo = getCloudflareGeo(req);
+  // Without location headers, record "Unknown" in production rather than
+  // Dub's San Francisco placeholder (kept only for local development).
+  const fallbackGeo =
+    process.env.NODE_ENV === "development" ? LOCALHOST_GEO_DATA : UNKNOWN_GEO;
 
   const { continent, region } =
     process.env.VERCEL === "1"
@@ -115,10 +119,10 @@ export async function recordClick({
           continent: req.headers.get("x-vercel-ip-continent"),
           region: req.headers.get("x-vercel-ip-country-region"),
         }
-      : cfGeo ?? LOCALHOST_GEO_DATA;
+      : cfGeo ?? fallbackGeo;
 
   const geo =
-    process.env.VERCEL === "1" ? geolocation(req) : cfGeo ?? LOCALHOST_GEO_DATA;
+    process.env.VERCEL === "1" ? geolocation(req) : cfGeo ?? fallbackGeo;
 
   const ip =
     process.env.VERCEL === "1"
@@ -249,6 +253,15 @@ export async function recordClick({
 
   return clickData;
 }
+
+const UNKNOWN_GEO = {
+  continent: undefined,
+  country: "Unknown",
+  city: "Unknown",
+  region: "Unknown",
+  latitude: undefined,
+  longitude: undefined,
+};
 
 // Caleto: read Cloudflare's visitor location headers, if the site is behind Cloudflare.
 function getCloudflareGeo(req: Request) {
