@@ -15,7 +15,11 @@ import { useLinkBuilderKeyboardShortcut } from "./use-link-builder-keyboard-shor
 const isNew =
   new Date().getTime() - new Date("2025-01-13").getTime() < 30 * 86_400_000;
 
-export const ConversionTrackingToggle = memo(() => {
+// Caleto: conversion tracking is a commercial Dub feature that is not part of
+// the fork, so the switch is hidden everywhere it is used.
+export const ConversionTrackingToggle = memo(() => null);
+
+const _UpstreamConversionTrackingToggle = memo(() => {
   const { slug, plan } = useWorkspace();
   const { control, setValue } = useFormContext<LinkFormData>();
 

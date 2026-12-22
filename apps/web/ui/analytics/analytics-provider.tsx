@@ -110,8 +110,9 @@ export default function AnalyticsProvider({
   const domainSlug = searchParams?.get("domain");
 
   // Show conversion tabs/data for all dashboards except shared (unless explicitly set)
-  const showConversions =
-    !dashboardProps || dashboardProps?.showConversions ? true : false;
+  // Caleto: conversion tracking (leads/sales) is a commercial Dub feature that
+  // is not part of the fork, so its tabs and data are never shown.
+  const showConversions = false;
 
   const [persistedSaleUnit, setPersistedSaleUnit] =
     useLocalStorage<AnalyticsSaleUnit>(`analytics-sale-unit`, "saleAmount");

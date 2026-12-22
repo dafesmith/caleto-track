@@ -1,0 +1,25 @@
+// Caleto: our own click store, used instead of Tinybird when
+// CALETO_ANALYTICS is not set to "tinybird". Written from scratch for the fork.
+model CaletoClick {
+  id          String   @id // the click id
+  timestamp   DateTime @default(now())
+  workspaceId String
+  linkId      String
+  domain      String
+  key         String
+  url         String   @db.Text
+  continent   String   @default("")
+  country     String   @default("Unknown")
+  region      String   @default("Unknown")
+  city        String   @default("Unknown")
+  device      String   @default("Desktop")
+  browser     String   @default("Unknown")
+  os          String   @default("Unknown")
+  referer     String   @default("(direct)")
+  refererUrl  String   @default("(direct)") @db.VarChar(1000)
+  trigger     String   @default("link")
+  qr          Boolean  @default(false)
+
+  @@index([workspaceId, timestamp])
+  @@index([linkId, timestamp])
+}

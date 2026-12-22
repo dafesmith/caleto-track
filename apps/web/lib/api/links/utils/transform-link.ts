@@ -1,4 +1,4 @@
-import { toCentsNumber } from "@dub/utils";
+import { APP_DOMAIN, toCentsNumber } from "@dub/utils";
 import { Dashboard, Link, Tag } from "@prisma/client";
 import { prefixWorkspaceId } from "../../workspaces/workspace-id";
 import { decodeLinkIfCaseSensitive } from "../case-sensitivity";
@@ -40,7 +40,8 @@ export const transformLink = (
     tagId: tags?.[0]?.id ?? null, // backwards compatibility
     tags,
     webhookIds,
-    qrCode: `https://api.dub.co/qr?url=${link.shortLink}?qr=1`,
+    // Caleto: QR codes from our own server
+    qrCode: `${APP_DOMAIN}/api/qr?url=${encodeURIComponent(`${link.shortLink}?qr=1`)}`,
     workspaceId: link.projectId ? prefixWorkspaceId(link.projectId) : null,
     ...(dashboard && { dashboardId: dashboard.id || null }),
   };

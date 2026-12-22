@@ -3,7 +3,6 @@
 import { testIds } from "@/lib/e2e/test-ids";
 import { useSyncedLocalStorage } from "@/lib/hooks/use-synced-local-storage";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
-import useDomains from "@/lib/swr/use-domains";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { WorkspaceProps } from "@/lib/types";
 import { MarkdownDescription } from "@/ui/shared/markdown-description";
@@ -14,8 +13,6 @@ import {
   Button,
   Check2,
   CircleQuestion,
-  CursorRays,
-  Globe,
   Hyperlink,
   LinesY,
   LoadingSpinner,
@@ -47,9 +44,6 @@ export function SuccessPageClient({
   const [slackInviteModalOpen, setSlackInviteModalOpen] = useState(false);
 
   const { finish, isLoading, isSuccessful } = useOnboardingProgress();
-
-  const { allWorkspaceDomains, loading: isLoadingDomains } = useDomains();
-  const connectedDomain = Boolean(allWorkspaceDomains?.length);
 
   const plausible = usePlausible();
   useEffect(() => {
@@ -95,7 +89,8 @@ export function SuccessPageClient({
         </h1>
         <MarkdownDescription className="mt-2 text-pretty text-center text-base text-neutral-500">
           Now you have one central, organized place to create and [manage all
-          your short links](https://caleto.com/track/help/category/link-management).
+          your short
+          links](https://caleto.com/track/help/category/link-management).
         </MarkdownDescription>
         <div className="mt-4 w-full">
           <Button
@@ -123,15 +118,7 @@ export function SuccessPageClient({
 
         <div className="divide-border-subtle border-border-subtle bg-bg-muted flex flex-col divide-y overflow-hidden rounded-lg border">
           {[
-            {
-              icon: Globe,
-              title: "Connect domain",
-              description: "Claim a free domain or connect your own",
-              href: `/${workspace.slug}/settings/domains`,
-              cta: connectedDomain ? "Manage" : "Connect",
-              loading: isLoadingDomains,
-              complete: Boolean(allWorkspaceDomains?.length),
-            },
+            // Caleto: "Connect domain" removed; domains are set up by Caleto, not per workspace
             {
               icon: Hyperlink,
               title: "Create a short link",
@@ -146,23 +133,10 @@ export function SuccessPageClient({
               href: `/${workspace.slug}/analytics`,
               cta: "View",
             },
-            {
-              icon: CursorRays,
-              title: "Explore events",
-              description: "View events for your short links",
-              href: `/${workspace.slug}/events`,
-              cta: "View",
-            },
-          ].map(
-            ({
-              icon: Icon,
-              title,
-              description,
-              href,
-              cta,
-              loading,
-              complete,
-            }) => (
+          ].map(({ icon: Icon, title, description, href, cta }) => {
+            const loading = false;
+            const complete = false;
+            return (
               <div
                 key={href}
                 className={cn(
@@ -208,8 +182,8 @@ export function SuccessPageClient({
                   {cta}
                 </Link>
               </div>
-            ),
-          )}
+            );
+          })}
         </div>
       </div>
 

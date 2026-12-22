@@ -11,7 +11,6 @@ import {
   DateRangePicker,
   Filter,
   LinesY,
-  SquareLayoutGrid6,
   TooltipContent,
   useMediaQuery,
   useRouterStuff,
@@ -232,16 +231,7 @@ export function AnalyticsToggle({
                     {page === "analytics" && (
                       <>
                         <ShareButton />
-                        <Link href={`/${slug}/links/events${getQueryString()}`}>
-                          <Button
-                            variant="secondary"
-                            className="w-fit"
-                            icon={
-                              <SquareLayoutGrid6 className="h-4 w-4 text-neutral-600" />
-                            }
-                            text={isMobile ? undefined : "View Events"}
-                          />
-                        </Link>
+                        {/* Caleto: "View Events" removed (the events page is Dub commercial code) */}
                       </>
                     )}
                     {page === "events" && (

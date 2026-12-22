@@ -14,7 +14,7 @@ import {
   useMediaQuery,
 } from "@dub/ui";
 import { Check, Copy, Download, Hyperlink, Photo } from "@dub/ui/icons";
-import { API_DOMAIN, cn, linkConstructor } from "@dub/utils";
+import { APP_DOMAIN, cn, linkConstructor } from "@dub/utils";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Dispatch,
@@ -722,7 +722,7 @@ export function CopyPopover({
           <button
             type="button"
             onClick={() => {
-              const url = `${API_DOMAIN}/qr?url=${encodeURIComponent(
+              const url = `${APP_DOMAIN}/api/qr?url=${encodeURIComponent(
                 linkConstructor({
                   key: linkProps.key,
                   domain: linkProps.domain,

@@ -9,6 +9,7 @@ import { EU_COUNTRY_CODES } from "@dub/utils/src/constants/countries";
 import { geolocation, ipAddress, waitUntil } from "@vercel/functions";
 import { userAgent } from "next/server";
 import { recordClickCache } from "../api/links/record-click-cache";
+import { recordCaletoClick, useCaletoClickStore } from "../caleto/click-store";
 import { detectBot } from "../middleware/utils/detect-bot";
 import { detectQr } from "../middleware/utils/detect-qr";
 import { getIdentityHash } from "../middleware/utils/get-identity-hash";
@@ -103,18 +104,27 @@ export async function recordClick({
   // get continent, region & geolocation data
   // interesting, geolocation().region is Vercel's edge region – NOT the actual region
   // so we use the x-vercel-ip-country-region to get the actual region
+  // Caleto: off Vercel, use Cloudflare's visitor location headers when present
+  // (turn on "Add visitor location headers" in Cloudflare).
+  const cfGeo = getCloudflareGeo(req);
+
   const { continent, region } =
     process.env.VERCEL === "1"
       ? {
           continent: req.headers.get("x-vercel-ip-continent"),
           region: req.headers.get("x-vercel-ip-country-region"),
         }
-      : LOCALHOST_GEO_DATA;
+      : cfGeo ?? LOCALHOST_GEO_DATA;
 
   const geo =
-    process.env.VERCEL === "1" ? geolocation(req) : LOCALHOST_GEO_DATA;
+    process.env.VERCEL === "1" ? geolocation(req) : cfGeo ?? LOCALHOST_GEO_DATA;
 
-  const ip = process.env.VERCEL === "1" ? ipAddress(req) : LOCALHOST_IP;
+  const ip =
+    process.env.VERCEL === "1"
+      ? ipAddress(req)
+      : req.headers.get("cf-connecting-ip") ||
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        LOCALHOST_IP;
   const isEuCountry = geo.country && EU_COUNTRY_CODES.includes(geo.country);
 
   const referer = referrer || req.headers.get("referer");
@@ -165,16 +175,19 @@ export async function recordClick({
   waitUntil(
     (async () => {
       const response = await Promise.allSettled([
-        fetchWithRetry(
-          `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${process.env.TINYBIRD_API_KEY}`,
-            },
-            body: JSON.stringify(clickData),
-          },
-        ).then((res) => res.json()),
+        // Caleto: save to our own click store unless Tinybird is configured
+        useCaletoClickStore()
+          ? recordCaletoClick(clickData)
+          : fetchWithRetry(
+              `${process.env.TINYBIRD_API_URL}/v0/events?name=dub_click_events&wait=true`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${process.env.TINYBIRD_API_KEY}`,
+                },
+                body: JSON.stringify(clickData),
+              },
+            ).then((res) => res.json()),
 
         // cache the recorded click for the corresponding IP address in Redis for 1 hour
         recordClickCache.set({
@@ -184,14 +197,20 @@ export async function recordClick({
           clickId,
         }),
 
-        publishLinkClickEvent({
-          linkId,
-          timestamp: clickData.timestamp,
-          ...(workspaceId && url && { workspaceId }),
-        }),
+        // Caleto: these streams fed Dub's commercial stats jobs (not in the fork);
+        // our click store updates the counters directly instead.
+        useCaletoClickStore()
+          ? Promise.resolve()
+          : publishLinkClickEvent({
+              linkId,
+              timestamp: clickData.timestamp,
+              ...(workspaceId && url && { workspaceId }),
+            }),
 
         // Publish the click event
-        publishWorkspaceClickEvent(clickData),
+        useCaletoClickStore()
+          ? Promise.resolve()
+          : publishWorkspaceClickEvent(clickData),
       ]);
 
       // Find the rejected promises and log them
@@ -200,7 +219,7 @@ export async function recordClick({
           .map((result, index) => {
             if (result.status === "rejected") {
               const operations = [
-                "Tinybird click event ingestion",
+                "Click event ingestion",
                 "recordClickCache set",
                 "Click stats stream publish",
                 "Workspace click event publish",
@@ -228,4 +247,26 @@ export async function recordClick({
   );
 
   return clickData;
+}
+
+// Caleto: read Cloudflare's visitor location headers, if the site is behind Cloudflare.
+function getCloudflareGeo(req: Request) {
+  const country = req.headers.get("cf-ipcountry");
+  if (!country || country === "XX" || country === "T1") return null;
+  const decode = (v: string | null) => {
+    if (!v) return undefined;
+    try {
+      return decodeURIComponent(v);
+    } catch {
+      return v;
+    }
+  };
+  return {
+    country,
+    city: decode(req.headers.get("cf-ipcity")),
+    region: req.headers.get("cf-region-code") || undefined,
+    continent: req.headers.get("cf-ipcontinent") || undefined,
+    latitude: req.headers.get("cf-iplatitude") || undefined,
+    longitude: req.headers.get("cf-iplongitude") || undefined,
+  };
 }

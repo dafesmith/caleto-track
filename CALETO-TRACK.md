@@ -27,6 +27,13 @@ clicks, countries and devices for their campaign.
 | **Privacy** | The login pages loaded Dub's own visitor tracking, which sent your visitors to Dub's servers. Removed. | `(auth-marketing)/layout.tsx` |
 | **Dub's own business bits** | Removed the in-app "news" feed of Dub product updates, the paid-plan picker in onboarding (Pro $30 and so on), the "free .link domain" offer (bought through Dub's registrar account), and the logo right-click menu that copied Dub's logo. | onboarding, sidebar |
 | **Login options** | "Sign in with Google" first, email as the backup. The order lives in `BRAND.auth.methods`. The Google button only shows once `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set on the server (see section 9). SAML SSO is never shown. | `brand.ts`, `apps/web/lib/caleto/login-methods.ts`, login and register pages |
+| **Our own click store** | Clicks are saved in our own MySQL table (`CaletoClick`) instead of Tinybird. Each click also adds 1 to the link's click number and to workspace usage. The analytics page, the public share page and the API read from that table. Set `CALETO_ANALYTICS=tinybird` to switch back to Tinybird. Written from scratch, not copied from Dub's paid code. | `apps/web/lib/caleto/click-store.ts`, `apps/web/prisma/schema/caleto.prisma`, `lib/tinybird/record-click.ts`, `lib/analytics/get-analytics.ts`, `get-events.ts` |
+| **Real countries off Vercel** | Behind Cloudflare, the click's country, city and region come from Cloudflare's free visitor-location headers. Turn on "Add visitor location headers" in Cloudflare (Rules → Managed Transforms). | `lib/tinybird/record-click.ts`, `lib/middleware/utils/get-identity-hash.ts` |
+| **Our own short domain** | Short links use `go.caleto.com` instead of `dub.sh`. Change it in `brand.ts` (`shortDomain`) or with the `NEXT_PUBLIC_CALETO_SHORT_DOMAIN` setting. Dub's branded domains (chatg.pt, spti.fi, git.new and so on) are removed. | `brand.ts`, `packages/utils/src/constants/main.ts`, `dub-domains.ts` |
+| **App and API address** | Come from `brand.ts` (`appUrl`, `apiUrl`) or the `NEXT_PUBLIC_APP_URL` / `NEXT_PUBLIC_API_URL` settings, not `app.dub.co`. | `packages/utils/src/constants/main.ts` |
+| **QR codes** | Made by our own server (`/api/qr`) with the Caleto logo in the middle, not by `api.dub.co`. | `transform-link.ts`, `qr-code-design-fields.tsx` |
+| **Email sender** | All emails come from `Caleto <track@caleto.com>` (`BRAND.senderEmail`), or the `EMAIL_FROM` setting. Was `noreply@example.com` and Dub's addresses. | `packages/email/src/resend/constants.ts`, `send-via-nodemailer.ts` |
+| **Paid Dub features hidden** | Leads/Sales tabs, the funnel view, the "Conversion Tracking" switch, the "Conversion analytics" share setting, "View Events" and the onboarding "Connect domain" step all removed (their pages were in the paid part). | analytics and onboarding screens |
 | **Licence** | `LICENSE.md` and every copyright notice kept. `NOTICE.md` added, plus a credit line at the top of `README.md`. | |
 
 Some things still mention Dub on purpose or for now:
@@ -54,9 +61,10 @@ This is what disappears with them:
 | SAML/SSO, SCIM directory sync, Stripe, Shopify, HubSpot, Google Ads, Singular, AppsFlyer and Cloudflare webhooks, invoices, crons in `(ee)/api/cron` | Gone. |
 | "Set up conversion tracking" sidebar button | Hidden. |
 
-**Hidden side effects found while testing (important):**
-- **Click counters on links.** The background jobs that copy clicks into each link's "clicks" number and into workspace usage (`(ee)/api/cron/streams/update-click-stats`, `update-workspace-links-usage`, `(ee)/api/cron/usage`) are commercial. In our build the **charts** still work (they read straight from the analytics store), but the small click number next to each link in the list stays at 0 until we write our own simple job. One upside: the free-plan click limit is never counted, so it can't block anyone.
-- **Country / city of a click.** Dub reads the visitor's location from **Vercel's** request headers. Anywhere else (a VPS, or this laptop) every click gets the same placeholder location ("US, San Francisco"). **To show real countries off Vercel we must add one small change**: read Cloudflare's `CF-IPCountry` header (free if the short domain goes through Cloudflare) or look the IP up in the free MaxMind GeoLite2 database. Devices, browsers and OS come from the browser itself, so they work anywhere.
+**Side effects found while testing, and how they're solved now:**
+- **Click counters on links.** The jobs that copied clicks into each link's "clicks" number were commercial. **Solved:** our click store adds 1 to the link and to workspace usage on every click (section 1).
+- **Country / city of a click.** Dub reads location from **Vercel's** headers, so elsewhere every click was "US, San Francisco". **Solved for Cloudflare:** we read Cloudflare's visitor-location headers. Without Cloudflare (or on this laptop) clicks still get the placeholder location. Devices, browsers and OS come from the browser itself, so they work anywhere.
+- **One click per person per hour.** As in Dub, a repeat click from the same IP and browser within an hour isn't counted again. Behind Cloudflare the real visitor IP is used. ⚠ Only send traffic to the server **through Cloudflare**, otherwise people could fake that header.
 
 The open-source code that used to reach into `(ee)` was fixed:
 - `lib/cron/with-cron.ts` now uses our own small helper (`lib/cron/log-and-respond.ts`).
@@ -91,10 +99,10 @@ PATH=$HOME/.nvm/versions/node/v22.22.0/bin:$PATH npx next dev --turbopack --port
 - App: http://localhost:8888
 - Emails (sign-up codes): http://localhost:8025
 - In `.env` use `SMTP_HOST=127.0.0.1` (not `localhost`) and `UPSTASH_REDIS_REST_URL=http://localhost:8079` with the token from the compose file.
-- **New workspaces start on Dub's "free" plan**: 25 new links a month and 1,000 tracked clicks. On our own server, lift that with one database command:
+- **New workspaces start on Dub's "free" plan**: 25 new links a month and 1,000 tracked clicks. Clicks are now counted (our click store), so this limit **does** apply. On our own server, lift it with one database command (this keeps the plan name, so no "Business" badge shows):
 
 ```sql
-UPDATE Project SET plan='business', usageLimit=100000000, linksLimit=10000000,
+UPDATE Project SET usageLimit=100000000, linksLimit=10000000,
   domainsLimit=1000, tagsLimit=100000, foldersLimit=1000, usersLimit=1000
 WHERE slug='<workspace-slug>';
 ```
@@ -103,11 +111,13 @@ WHERE slug='<workspace-slug>';
 
 ### What works locally without any accounts
 - Sign up and log in by email (code arrives in Mailhog), create a workspace, create and edit links, folders, tags and UTM templates, and short-link redirects.
+- Click counting, analytics charts (countries, cities, devices, browsers, sources) and the public share page, all from MySQL. No Tinybird needed.
+- Short links open at `http://dub.localhost:8888/<key>` locally (they're shown as `go.caleto.com/<key>`).
 
 ### What needs a cloud service (and the free or self-host option)
 | Needed for | Upstream uses | Free / self-host alternative |
 |---|---|---|
-| **Click analytics (charts, countries, devices)** | Tinybird (hosted ClickHouse) | **Tinybird Local** Docker image (big download, several GB, so not tried here), or Tinybird's free tier. Without it the redirect still works but **no charts**. |
+| **Click analytics (charts, countries, devices)** | Tinybird (hosted ClickHouse) | ✅ **Not needed any more:** our click store uses the same MySQL. Fine for many millions of clicks; if it ever gets slow, switch to Tinybird with `CALETO_ANALYTICS=tinybird`. |
 | Cache and redirects | Upstash Redis | ✅ Plain Redis + `serverless-redis-http` bridge, already in our compose file |
 | Background jobs (imports, exports, webhooks) | Upstash QStash | Upstash's free local QStash dev server, or QStash's free tier |
 | Database | PlanetScale | ✅ Plain MySQL 8 + `ps-http-sim`, already in our compose file. In production any MySQL works (Dub suggests Railway). |
@@ -133,7 +143,7 @@ See section 8 at the end (filled in after the local test run). Screenshots are i
 
 **What a live setup needs:**
 - A domain for the app (for example `track.caleto.com`) and one for short links (for example `go.caleto.com`, or `caleto.com/x` through a redirect rule on the WordPress site).
-- A server for the app, MySQL and Redis, plus analytics storage (Tinybird cloud or self-hosted ClickHouse / Tinybird Local).
+- A server for the app, MySQL and Redis. Analytics live in the same MySQL, so no separate analytics service is needed.
 - An SMTP account for login emails.
 - HTTPS (Caddy or Traefik in front).
 - Note: Dub's own guide says self-hosting means **Vercel** and that **Docker is "not currently supported"**. A Docker/VPS setup works (as here) but isn't officially supported. Expect some fiddling, especially custom domains.
@@ -141,7 +151,7 @@ See section 8 at the end (filled in after the local test run). Screenshots are i
 **Server size estimate (one VPS, everything on it):**
 | Load | Size | Rough cost |
 |---|---|---|
-| Test / first few clients (up to about 1M clicks a month) | 2 vCPU, 4 GB RAM, 40 GB disk, with Tinybird's **cloud free tier** for analytics | about €5–10/month (Hetzner CX22/CX32 class) |
+| Test / first few clients (up to about 1M clicks a month) | 2 vCPU, 4 GB RAM, 40 GB disk, everything on one machine (analytics in MySQL) | about €5–10/month (Hetzner CX22/CX32 class) |
 | Everything self-hosted, including ClickHouse for analytics | 4 vCPU, 8 GB RAM, 80 GB disk | about €15–20/month |
 | Busy (10M+ clicks a month) | Split the database and analytics onto separate machines, or use the managed services | — |
 
@@ -175,53 +185,43 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 1. **Sales tracking.** It's commercial in Dub. Do we (a) show clicks only, (b) pay Dub for an enterprise licence, or (c) build our own simple "sale" counter later (from scratch, not copied)?
 2. **Missing settings screens** (domains, invites, API keys): we'd build our own simple versions before agencies use it.
 3. **Custom domains off Vercel.** Hosting on Vercel (Dub's supported route, free/hobby tier is not for commercial use) or a VPS with manual domain setup?
-4. **Analytics storage.** Tinybird cloud free tier (easy, external company holds click data) or self-hosted ClickHouse / Tinybird Local (more server, more upkeep)?
-5. **Default plan.** Make every new workspace unlimited in our fork instead of running the SQL above?
-6. **Placeholders to replace:** `support@caleto.com`, `track.caleto.com`, `caleto.com/track/help`, `/docs`, `/legal/terms`, `/legal/privacy`, and the sender address in emails.
+4. **Analytics storage.** ✅ Decided for now: our own MySQL click store (no outside company holds click data). Revisit only if it gets slow at very high volume.
+5. **Default plan.** Clicks now count towards the free plan's 1,000 limit. Make every new workspace unlimited in our fork instead of running the SQL above?
+6. **Placeholders to replace:** `support@caleto.com`, `track.caleto.com`, `go.caleto.com`, `api.track.caleto.com`, `caleto.com/track/help`, `/docs`, `/legal/terms`, `/legal/privacy`, and the sender `track@caleto.com` (the mail service must be allowed to send from it).
 7. **Images still on Dub's server** (`assets.dub.co/...`): copy them in or replace them.
 8. **Guides** in `apps/web/guides/` describe Dub's SDKs and the commercial conversion tracking. Rewrite them or hide them.
 9. **Upstream updates.** Pulling in Dub's future fixes will mean merging around our changes. Keeping the brand in one file and the theme in one file keeps that manageable.
-10. **Real countries off Vercel** (GeoLite2 or Cloudflare header) and **our own click-counter job**: both small coding jobs, needed before going live on our own server. See section 2.
+10. ✅ **Real countries off Vercel** and **click counter**: done (Cloudflare headers, our click store). Without Cloudflare, countries stay "US" until we add the free GeoLite2 lookup.
+11. **"Upgrade plan" button and usage box** in the sidebar still show Dub's plans. Hide them or point them at Caleto's own pricing?
+12. **"Links 0 of 1M"** in the usage box doesn't count new links (Dub's paid job did that). Cosmetic.
+13. A short link whose name starts with `caleto/` (e.g. `go.caleto.com/caleto/x`) won't work, because that path is kept for our logo files.
 
 ---
 
 ## 8. End-to-end test (local)
 
-Run on the Mac with the local stand-ins (MySQL, Redis, Mailhog in Docker), Node 22, on 22 Dec 2026. Screenshots are in `caleto-shots/` (numbers in brackets). Everything was torn down afterwards (`docker compose ... down -v`, images removed).
+Last run on the Mac on 22 Dec 2026 (second run of the day), with the local stand-ins (MySQL, Redis, Mailhog in Docker) and Node 22. No Tinybird. Screenshots are in `caleto-shots/` (numbers in brackets). Everything was torn down afterwards (`docker compose ... down -v`, images removed).
 
 | Step | Result | Notes |
 |---|---|---|
-| Login and sign-up pages | **Pass** | White, orange only on buttons, links and logo, soft orange glow at the top. "Continue with Google" first when Google is set up (01, 04); email only when it isn't. No "Dub" on screen. |
-| Phone size (375 px) | **Pass** | Login (02), links list (13) and public share page (12) fit, no sideways scrolling. |
-| Log in with email link | **Pass** | Locally the login link is written to the server log instead of emailed (Dub's dev behaviour); opening it logs you in (05). An earlier run tested sign-up with a one-time code by email in Mailhog: subject and body say "Caleto". |
-| Workspace | **Pass** | "Caleto Demo Agency" listed and opens. The list shows a "Business" plan badge (Dub's plan names), cosmetic. |
-| Create a link | **Pass** (06, 07) | Link created. Leftovers found in the form: a ".link domain" offer (**fixed**, removed), a dub.co example URL (**fixed**), the short domain shows as `dub.sh` (see below), and a "Conversion Tracking" switch (paid Dub feature, does nothing here). |
-| Open the link | **Pass** | `/e2e-test` redirects to caleto.com (tested in the browser and with curl). |
-| Click recorded | **Partly** | Both clicks reach Redis (`link:click:events` stream, 2 events). Sending them to Tinybird fails (not installed), and the per-link counter stays at **0 clicks**, because the job that updates it was in Dub's paid part (section 2). |
-| Analytics page | **Fails without Tinybird** (08) | Shows "An internal server error occurred" and empty charts. Expected: country and device charts need Tinybird. Also shows "Leads" and "Sales" tabs (paid Dub features, always empty). |
-| Public share page | **Pass, but empty charts** (09–12) | Share link created and opens without logging in. Caleto header, footer with "Built on Dub (AGPL-3.0) · Source code". Charts empty for the same Tinybird reason. |
+| Sign up with email + password + code | **Pass** | Code email arrived in Mailhog **from "Caleto <track@caleto.com>"**, subject "Caleto: OTP to verify your account". |
+| Onboarding | **Pass** | Welcome text now "Create campaign links, track every click, and share results with your clients". The custom-domain step is skipped. "Complete setup" has no broken "Connect domain" or "Explore events" card. |
+| Workspace | **Pass** | Stays on the plan it was created with, so no "Business" badge. Limits lifted with the SQL in section 3. |
+| Create a link | **Pass** | Short domain shows **go.caleto.com**. No Conversion Tracking switch. Bug found and **fixed**: every destination was rejected ("only for the domains ."), because our domain was treated like Dub's partner domains. |
+| Open the link | **Pass** | `go.caleto.com/spring-clips` → 302 to caleto.com (tested locally as `dub.localhost:8888/spring-clips`). |
+| Clicks counted | **Pass** | 12 test clicks sent, as if from 6 cities in 4 countries (UK, US, Germany, Nigeria) on iPhone, Android and Mac, coming from TikTok, Instagram, YouTube and direct. 7 counted, which is correct: in the first round all clicks shared this laptop's IP, so only one per browser counted. After the Cloudflare IP fix, each visitor counted once and a repeat within the hour was ignored. The link list shows **7 clicks**. |
+| Analytics page | **Pass** (14, 15, 16) | 7 clicks, hourly chart, top link, sources (TikTok 3, Instagram 2, YouTube 1, direct 1), countries, cities ("London, England"), devices (5 mobile, 2 desktop). Only the Clicks tab, no Leads/Sales. Two bugs found and **fixed**: a time-zone mix-up that showed 0, and cities showing "London, undefined". |
+| QR code | **Pass** (17) | Made by our own server with the Caleto logo. The API returns our own QR address. Bug **fixed**: the logo files needed a login to load, so emails and QR codes couldn't show them. |
+| Public share page | **Pass** (18, 19) | Opens without logging in and now shows the real numbers (7 clicks, chart, countries, devices), also on a phone. No "Conversion analytics" switch in the share settings. |
+| Server log | **Clean** | No Tinybird errors, no click errors. |
 | AI features | **Not run** | No Anthropic key (section 11). |
 
-**Still to fix before clients see it**
-- **Short domain shows `dub.sh`.** Dub's default short domain is hard-coded. We need our own (e.g. `go.caleto.com`) set as the default, and the "Complete setup → Connect domain" card points to the removed domains page.
-- **Analytics needs Tinybird** (or our own ClickHouse), and **our own click-counter job**. Without both, clients see no numbers. This is the biggest gap.
-- **QR codes** are made by Dub's server (`api.dub.co/qr`); switch to our own.
-- Hide the Leads/Sales tabs and the Conversion Tracking switch.
-- Email sender still `noreply@example.com`.
+Earlier screenshots (01–13) are from the first run that day: login and sign-up pages (01, 04), phone size (02, 13), dashboard (03, 05), link form (06, 07), the old analytics error without Tinybird (08), and the share page before the click store (09–12).
 
-**Fixed during testing:** login page crash on Node 26 (use Node 22); emails not sending (mail address `127.0.0.1`); plan picker, Dub news, ".link" offer and dub.co example URLs removed; multicolour glow changed to orange.
-
----|---|---|
-| Sign-up page, login page | **Pass** | White and clean, orange only on buttons, links and logo. "Continue with Google" first, email below. No "Dub" anywhere on screen. |
-| Phone size (375 px wide) | **Pass** for login/sign-up | Fits, no sideways scrolling (`02-login-phone.jpg`). |
-| Sign up with email + one-time code | **Pass** (earlier run) | Code email arrived in Mailhog, subject and body say "Caleto", no "Dub". Sender still shows `noreply@example.com`: needs our own sender set on the mail server (open question 6). |
-| Onboarding: create workspace | **Pass** (earlier run) | Workspace "Caleto Demo Agency". Dub's plan picker and ".link domain" offer no longer appear. |
-| Links dashboard | **Pass** (earlier run) | Loads, Caleto logo and light sidebar (`03-dashboard-light-sidebar.jpg`). |
-| Create a link, open it, see the click, share page | **Not run tonight** | Docker Desktop stopped responding during the session (the database runs in Docker). It was being restarted by the CRM session and did not come back in time. |
-| Analytics charts (countries, devices) | **Can't pass locally** | Needs **Tinybird** (cloud, or the multi-GB Tinybird Local image, which we did not download). Without it the charts stay empty. Also, off Vercel every click is labelled "San Francisco, US" (see section 2). |
-| AI features | **Not run** | No Anthropic key in the keys file (section 11). |
-
-**Fixed during testing:** login page crashed on Node 26 (use Node 22); emails failed to send (mail server address fixed to `127.0.0.1`); the plan-picker step and Dub news feed removed; leftover Dub links and domain text replaced; multicolour glow on login pages changed to a soft Caleto orange.
+**Still not done**
+- Countries are only real behind Cloudflare (or after adding GeoLite2). Locally every click without Cloudflare headers is "US".
+- The sidebar "Upgrade plan" button and "Links 0 of 1M" counter (open questions 11, 12).
+- The missing settings screens (custom domains, invites, API keys) from section 2.
 
 ---
 

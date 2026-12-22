@@ -138,7 +138,8 @@ export function ChartSection() {
               }
             />
           )}
-          <ChartViewSwitcher />
+          {/* Caleto: the funnel view only makes sense with conversions */}
+          {showConversions && <ChartViewSwitcher />}
         </div>
         {showPaywall && <ConversionTrackingPaywall />}
       </div>

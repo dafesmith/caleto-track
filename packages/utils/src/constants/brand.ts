@@ -27,7 +27,11 @@ export const BRAND = {
     "Caleto client dashboard: tracked links for your clips and campaigns. See clicks, countries and devices in one place.",
   /** Placeholder: where the app will be hosted. */
   domain: "track.caleto.com",
-  appUrl: "https://track.caleto.com",
+  /** Domain used for short links (e.g. go.caleto.com/clip-1). Set NEXT_PUBLIC_CALETO_SHORT_DOMAIN to change it without editing code. */
+  shortDomain: process.env.NEXT_PUBLIC_CALETO_SHORT_DOMAIN || "go.caleto.com",
+  appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://track.caleto.com",
+  /** Where the public API is served (API keys, QR codes). Override with NEXT_PUBLIC_API_URL. */
+  apiUrl: process.env.NEXT_PUBLIC_API_URL || "https://api.track.caleto.com",
   /** Company website. */
   websiteUrl: "https://caleto.com",
   /** Placeholder help / docs pages (not built yet). */

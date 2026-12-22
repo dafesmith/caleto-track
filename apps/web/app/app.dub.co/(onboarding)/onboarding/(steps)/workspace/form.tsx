@@ -10,7 +10,8 @@ export function Form() {
     <CreateWorkspaceForm
       className="w-full"
       onSuccess={({ slug }) => {
-        continueTo("domain", { slug });
+        // Caleto: skip the custom-domain step (domains are set up by Caleto)
+        continueTo("success", { slug });
       }}
     />
   );

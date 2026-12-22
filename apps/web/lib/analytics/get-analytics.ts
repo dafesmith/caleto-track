@@ -5,6 +5,10 @@ import { FolderAccessLevel } from "@/lib/types";
 import { linkConstructor, punyEncode } from "@dub/utils";
 import * as z from "zod/v4";
 import { decodeKeyIfCaseSensitive } from "../api/links/case-sensitivity";
+import {
+  queryCaletoAnalytics,
+  useCaletoClickStore,
+} from "../caleto/click-store";
 import { conn } from "../planetscale";
 import { analyticsFilterTB } from "../zod/schemas/analytics";
 import { analyticsResponse } from "../zod/schemas/analytics-response";
@@ -170,7 +174,29 @@ export const getAnalytics = async (params: AnalyticsFilters) => {
     filters: allFilters.length > 0 ? JSON.stringify(allFilters) : undefined,
   };
 
-  const response = await withTinybirdTimeout(pipe(tinybirdParams));
+  // Caleto: answer from our own click store unless Tinybird is configured
+  const response: { data: any[] } = useCaletoClickStore()
+    ? {
+        data: await queryCaletoAnalytics({
+          groupBy: groupBy!,
+          event,
+          workspaceId,
+          startDate,
+          endDate,
+          granularity,
+          timezone,
+          linkId: linkIdParam,
+          linkIdOperator,
+          domain: domainParam,
+          domainOperator,
+          folderId: folderIdParam,
+          folderIdOperator,
+          tagId: tagIdParam,
+          tagIdOperator,
+          filters: allFilters as any,
+        }),
+      }
+    : await withTinybirdTimeout(pipe(tinybirdParams));
 
   if (groupBy === "count") {
     const { groupByField, ...rest } = response.data[0];

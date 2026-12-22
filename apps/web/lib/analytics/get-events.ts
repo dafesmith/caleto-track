@@ -4,6 +4,10 @@ import { Link } from "@prisma/client";
 import * as z from "zod/v4";
 import { decodeLinkIfCaseSensitive } from "../api/links/case-sensitivity";
 import { transformLink } from "../api/links/utils/transform-link";
+import {
+  queryCaletoClickEvents,
+  useCaletoClickStore,
+} from "../caleto/click-store";
 import { generateRandomName } from "../names";
 import { eventsFilterTB } from "../zod/schemas/analytics";
 import {
@@ -149,7 +153,29 @@ export const getEvents = async (params: EventsFilters) => {
     filters: allFilters.length > 0 ? JSON.stringify(allFilters) : undefined,
   };
 
-  const response = await withTinybirdTimeout(pipe(tinybirdParams));
+  // Caleto: list clicks from our own click store unless Tinybird is configured
+  const response: { data: any[] } = useCaletoClickStore()
+    ? {
+        data: await queryCaletoClickEvents({
+          event: eventType,
+          workspaceId,
+          startDate,
+          endDate,
+          linkId: linkIdParam,
+          linkIdOperator,
+          domain: domainParam,
+          domainOperator,
+          folderId: folderIdParam,
+          folderIdOperator,
+          tagId: tagIdParam,
+          tagIdOperator,
+          filters: allFilters as any,
+          sortOrder: sortOrder as "asc" | "desc",
+          offset: (page - 1) * limit,
+          limit,
+        }),
+      }
+    : await withTinybirdTimeout(pipe(tinybirdParams));
 
   const [linksMap, customersMap] = await Promise.all([
     getLinksMap(response.data.map((d) => d.link_id)),
