@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
+import { redis } from "@/lib/upstash";
 import Stripe from "stripe";
 import { CALETO_PLANS, parseCaletoLookupKey } from "./plans";
 
@@ -17,6 +18,22 @@ const PAID_STATUSES: Stripe.Subscription.Status[] = [
  * any event, any number of times, in any order.
  */
 export async function syncWorkspaceBilling(customerId: string) {
+  // One sync per customer at a time, held across the Stripe read and the
+  // database write, so a slower sync can't write older data over a newer
+  // one. If it's busy we throw; the webhook answers 500 and Stripe retries.
+  const lock = `caleto:stripe:sync:${customerId}`;
+  const token = crypto.randomUUID();
+  if (!(await redis.set(lock, token, { nx: true, ex: 60 }))) {
+    throw new Error(`billing sync already running for ${customerId}`);
+  }
+  try {
+    return await syncWorkspaceBillingLocked(customerId);
+  } finally {
+    if ((await redis.get<string>(lock)) === token) await redis.del(lock);
+  }
+}
+
+async function syncWorkspaceBillingLocked(customerId: string) {
   const workspace = await prisma.project.findUnique({
     where: { stripeId: customerId },
     select: { id: true, plan: true, paymentFailedAt: true },

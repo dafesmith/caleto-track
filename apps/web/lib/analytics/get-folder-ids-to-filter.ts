@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { Project } from "@prisma/client";
 import { getFolders } from "../folder/get-folders";
-import { getPlanCapabilities } from "../plan-capabilities";
 
 export const getFolderIdsToFilter = async ({
   workspace,
@@ -17,7 +16,9 @@ export const getFolderIdsToFilter = async ({
   // If the request is not for a specific folder, find folders the user has access to + unsorted folder
   let folderIds: string[] | undefined = undefined;
 
-  const { canManageFolderPermissions } = getPlanCapabilities(workspace.plan);
+  // Caleto: always filter by the user's folder access, whatever the plan
+  // (a workspace that moved down from a paid plan keeps its restrictions).
+  const canManageFolderPermissions = true;
 
   // if rbac is enabled, we need to get all folders the user has access to
   if (canManageFolderPermissions) {

@@ -9,7 +9,6 @@ import {
   WorkspaceRole,
 } from "@prisma/client";
 import { DubApiError } from "../api/errors";
-import { getPlanCapabilities } from "../plan-capabilities";
 import {
   FOLDER_USER_ROLE_TO_PERMISSIONS,
   FOLDER_WORKSPACE_ACCESS_TO_FOLDER_USER_ROLE,
@@ -40,12 +39,9 @@ export const verifyFolderAccess = async ({
     return folder;
   }
 
-  const { canManageFolderPermissions } = getPlanCapabilities(workspace.plan);
-
-  // If the plan doesn't support folder permissions, we can skip the check
-  if (!canManageFolderPermissions) {
-    return folder;
-  }
+  // Caleto: always check folder access, whatever the plan. A workspace that
+  // moves down from a paid plan keeps its restricted folders restricted
+  // (folders made on lower plans are open to the whole workspace anyway).
 
   const folderUserRole = findFolderUserRole({
     folder,

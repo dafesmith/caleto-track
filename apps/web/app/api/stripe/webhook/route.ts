@@ -21,8 +21,8 @@ const HANDLED = new Set<Stripe.Event.Type>([
  * webhook was in its commercial folder).
  *
  * - The signature is checked on the raw body (STRIPE_WEBHOOK_SECRET).
- * - Each event id is handled once (Redis marker, removed again if handling
- *   fails so Stripe's retry works).
+ * - Each event id is handled once: marked "processing" while it runs and
+ *   "done" only after it succeeded, so a failure or crash lets Stripe retry.
  * - The plan is never taken from the event itself: we re-read the
  *   customer's subscriptions from Stripe and set the workspace from that,
  *   so events that arrive late or out of order can't undo newer changes.
@@ -45,17 +45,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true, ignored: event.type });
   }
 
+  // "processing" for a few minutes while we work on it, "done" for a week
+  // after it succeeded. A crash leaves only the short "processing" marker,
+  // so Stripe's retry still gets through after it runs out.
   const marker = `caleto:stripe:event:${event.id}`;
-  const first = await redis.set(marker, "1", {
+  const claimed = await redis.set(marker, "processing", {
     nx: true,
-    ex: 60 * 60 * 24 * 7,
+    ex: 5 * 60,
   });
-  if (!first) {
-    return NextResponse.json({ received: true, duplicate: true });
+  if (!claimed) {
+    const state = await redis.get<string>(marker);
+    if (state === "done") {
+      return NextResponse.json({ received: true, duplicate: true });
+    }
+    // Another copy is being handled right now: ask Stripe to retry later.
+    return new NextResponse("Event is being processed", { status: 409 });
   }
 
   try {
     const result = await handleEvent(event);
+    await redis.set(marker, "done", { ex: 60 * 60 * 24 * 7 });
     return NextResponse.json({ received: true, ...result });
   } catch (error) {
     await redis.del(marker); // let Stripe's retry run it again
