@@ -35,6 +35,19 @@ export const RATELIMIT_POLICIES = {
     keyPrefix: "rl:auth:signup:otp:send",
   },
 
+  // Caleto: with personal addresses allowed, also cap sign-up codes per
+  // mailbox and per IP, so nobody can flood an inbox with code emails.
+  signupOtpSendPerMailbox: {
+    attempts: 5,
+    window: "1 h",
+    keyPrefix: "rl:auth:signup:otp:send:mailbox",
+  },
+  signupOtpSendPerIp: {
+    attempts: 10,
+    window: "1 h",
+    keyPrefix: "rl:auth:signup:otp:send:ip",
+  },
+
   accountExistsCheck: {
     attempts: 8,
     window: "1 m",

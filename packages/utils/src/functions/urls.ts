@@ -1,3 +1,4 @@
+import { BRAND } from "../constants/brand";
 export const isValidUrl = (url: string) => {
   try {
     new URL(url);
@@ -175,8 +176,10 @@ export const createHref = (
   // any params, doesn't have to be all of them
   utmParams?: Partial<Record<(typeof UTMTags)[number], string>>,
 ) => {
-  if (domain === "dub.co") return href;
-  const url = new URL(href.startsWith("/") ? `https://dub.co${href}` : href);
+  // Caleto: these "learn more" links pointed at Dub's marketing site; they
+  // now go to Caleto's homepage (Dub's help pages have no Caleto version).
+  void domain;
+  const url = new URL(href.startsWith("/") ? BRAND.websiteUrl : href);
   if (utmParams) {
     Object.entries(utmParams).forEach(([key, value]) => {
       url.searchParams.set(key, value);

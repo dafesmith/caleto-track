@@ -41,7 +41,7 @@ export default function DomainClaimed({
               <code className="text-purple-600">{domain}</code> domain for your
               Caleto workspace{" "}
               <Link
-                href={`https://track.caleto.com/${workspaceSlug}`}
+                href={`https://track.caleto.ai/${workspaceSlug}`}
                 className="font-medium text-blue-600 no-underline"
               >
                 {workspaceSlug}↗
@@ -51,7 +51,7 @@ export default function DomainClaimed({
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href={`https://track.caleto.com/${workspaceSlug}/settings/domains`}
+                href={`https://track.caleto.ai/${workspaceSlug}/settings/domains`}
               >
                 Manage your domain
               </Link>

@@ -44,7 +44,7 @@ export default function WorkspaceDisabled({
     full: true,
   });
 
-  const upgradeUrl = `https://track.caleto.com/${slug}/settings/billing/upgrade?plan=advanced&planPeriod=yearly`;
+  const upgradeUrl = `https://track.caleto.ai/${slug}/settings/billing/upgrade?plan=advanced&planPeriod=yearly`;
 
   return (
     <Html>
@@ -65,7 +65,7 @@ export default function WorkspaceDisabled({
             <Text className="text-sm leading-6 text-black">
               Your Caleto workspace,{" "}
               <Link
-                href={`https://track.caleto.com/${slug}`}
+                href={`https://track.caleto.ai/${slug}`}
                 className="text-black underline"
               >
                 <strong>{name}</strong>

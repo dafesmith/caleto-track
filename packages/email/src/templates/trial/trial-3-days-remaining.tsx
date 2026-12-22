@@ -14,7 +14,7 @@ export default function Trial3DaysRemainingEmail({
   plan = "business",
   workspaceSlug = "acme",
 }: TrialMarketingEmailProps) {
-  const dashboardUrlPrefix = `https://track.caleto.com/${workspaceSlug}`;
+  const dashboardUrlPrefix = `https://track.caleto.ai/${workspaceSlug}`;
   return (
     <Html>
       <Head />
@@ -64,7 +64,7 @@ export default function Trial3DaysRemainingEmail({
         <Text style={footerStyle}>
           If you&apos;d like me to stop sending you emails, please{" "}
           <Link
-            href="https://track.caleto.com/account/settings"
+            href="https://track.caleto.ai/account/settings"
             style={footerLinkStyle}
           >
             click here

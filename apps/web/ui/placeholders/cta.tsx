@@ -102,7 +102,7 @@ export function CTA({
       </div>
 
       <div className="relative mx-auto mt-10 flex max-w-fit space-x-4">
-        <ButtonLink variant="primary" href="https://track.caleto.com/register">
+        <ButtonLink variant="primary" href="https://track.caleto.ai/register">
           Start for free
         </ButtonLink>
         <ButtonLink

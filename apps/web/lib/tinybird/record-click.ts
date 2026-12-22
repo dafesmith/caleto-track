@@ -11,6 +11,7 @@ import { geolocation, ipAddress } from "@vercel/functions";
 import { userAgent } from "next/server";
 import { recordClickCache } from "../api/links/record-click-cache";
 import { recordCaletoClick, useCaletoClickStore } from "../caleto/click-store";
+import { lookupCountry } from "../caleto/geoip";
 import { detectBot } from "../middleware/utils/detect-bot";
 import { detectQr } from "../middleware/utils/detect-qr";
 import { getIdentityHash } from "../middleware/utils/get-identity-hash";
@@ -108,10 +109,24 @@ export async function recordClick({
   // Caleto: off Vercel, use Cloudflare's visitor location headers when present
   // (turn on "Add visitor location headers" in Cloudflare).
   const cfGeo = getCloudflareGeo(req);
-  // Without location headers, record "Unknown" in production rather than
-  // Dub's San Francisco placeholder (kept only for local development).
-  const fallbackGeo =
-    process.env.NODE_ENV === "development" ? LOCALHOST_GEO_DATA : UNKNOWN_GEO;
+
+  const ip =
+    process.env.VERCEL === "1"
+      ? ipAddress(req)
+      : req.headers.get("cf-connecting-ip") ||
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        LOCALHOST_IP;
+
+  // Caleto: no location headers -> look the IP up in the local country file
+  // (country and continent only). If that fails, record "Unknown" in
+  // production rather than Dub's San Francisco placeholder (kept only for
+  // local development).
+  const ipGeo = cfGeo ? null : lookupCountry(ip);
+  const fallbackGeo = ipGeo
+    ? { ...UNKNOWN_GEO, country: ipGeo.country, continent: ipGeo.continent }
+    : process.env.NODE_ENV === "development"
+      ? LOCALHOST_GEO_DATA
+      : UNKNOWN_GEO;
 
   const { continent, region } =
     process.env.VERCEL === "1"
@@ -124,12 +139,6 @@ export async function recordClick({
   const geo =
     process.env.VERCEL === "1" ? geolocation(req) : cfGeo ?? fallbackGeo;
 
-  const ip =
-    process.env.VERCEL === "1"
-      ? ipAddress(req)
-      : req.headers.get("cf-connecting-ip") ||
-        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-        LOCALHOST_IP;
   const isEuCountry = geo.country && EU_COUNTRY_CODES.includes(geo.country);
 
   const referer = referrer || req.headers.get("referer");

@@ -87,10 +87,38 @@ export function LocationSection() {
       {({ limit, setShowModal }) =>
         data ? (
           data.length > 0 ? (
-            <BarList
-              tab={singularTabName}
-              data={
-                data
+            <>
+              <BarList
+                tab={singularTabName}
+                data={
+                  data
+                    ?.map((d) => ({
+                      icon:
+                        tab === "continents" ? (
+                          <ContinentIcon
+                            display={d.continent}
+                            className="size-4 rounded-full border border-cyan-500"
+                          />
+                        ) : (
+                          <CountryFlag countryCode={d.country} />
+                        ),
+                      title:
+                        tab === "continents"
+                          ? CONTINENTS[d.continent]
+                          : tab === "countries"
+                            ? COUNTRIES[d.country]
+                            : `${tab === "cities" ? `${d.city}, ` : ""}${
+                                REGIONS[d.region] ||
+                                (d.region.endsWith("-Unknown")
+                                  ? COUNTRIES[d.country]
+                                  : d.region.split("-")[1])
+                              }`,
+                      filterValue: d[singularTabName],
+                      value: d[dataKey] || 0,
+                    }))
+                    ?.sort((a, b) => b.value - a.value) || []
+                }
+                allData={allData
                   ?.map((d) => ({
                     icon:
                       tab === "continents" ? (
@@ -115,51 +143,36 @@ export function LocationSection() {
                     filterValue: d[singularTabName],
                     value: d[dataKey] || 0,
                   }))
-                  ?.sort((a, b) => b.value - a.value) || []
-              }
-              allData={allData
-                ?.map((d) => ({
-                  icon:
-                    tab === "continents" ? (
-                      <ContinentIcon
-                        display={d.continent}
-                        className="size-4 rounded-full border border-cyan-500"
-                      />
-                    ) : (
-                      <CountryFlag countryCode={d.country} />
-                    ),
-                  title:
-                    tab === "continents"
-                      ? CONTINENTS[d.continent]
-                      : tab === "countries"
-                        ? COUNTRIES[d.country]
-                        : `${tab === "cities" ? `${d.city}, ` : ""}${
-                            REGIONS[d.region] ||
-                            (d.region.endsWith("-Unknown")
-                              ? COUNTRIES[d.country]
-                              : d.region.split("-")[1])
-                          }`,
-                  filterValue: d[singularTabName],
-                  value: d[dataKey] || 0,
-                }))
-                ?.sort((a, b) => b.value - a.value)}
-              unit={selectedTab}
-              maxValue={Math.max(...data.map((d) => d[dataKey] ?? 0)) ?? 0}
-              barBackground="bg-blue-100"
-              hoverBackground="hover:bg-gradient-to-r hover:from-blue-50 hover:to-transparent hover:border-blue-500"
-              filterSelectedBackground="bg-blue-600"
-              filterSelectedHoverBackground="hover:bg-blue-700"
-              filterHoverClass="bg-white border border-blue-200"
-              setShowModal={setShowModal}
-              selectedFilterValues={selectedItems}
-              activeFilterValues={activeFilterValues}
-              onToggleFilter={onToggleFilter}
-              onClearFilter={onClearFilter}
-              onClearSelection={() => setSelectedItems([])}
-              onApplyFilterValues={onApplyFilterValues}
-              onRowFilterItem={(val) => onApplyFilterValues([val])}
-              {...(limit && { limit })}
-            />
+                  ?.sort((a, b) => b.value - a.value)}
+                unit={selectedTab}
+                maxValue={Math.max(...data.map((d) => d[dataKey] ?? 0)) ?? 0}
+                barBackground="bg-blue-100"
+                hoverBackground="hover:bg-gradient-to-r hover:from-blue-50 hover:to-transparent hover:border-blue-500"
+                filterSelectedBackground="bg-blue-600"
+                filterSelectedHoverBackground="hover:bg-blue-700"
+                filterHoverClass="bg-white border border-blue-200"
+                setShowModal={setShowModal}
+                selectedFilterValues={selectedItems}
+                activeFilterValues={activeFilterValues}
+                onToggleFilter={onToggleFilter}
+                onClearFilter={onClearFilter}
+                onClearSelection={() => setSelectedItems([])}
+                onApplyFilterValues={onApplyFilterValues}
+                onRowFilterItem={(val) => onApplyFilterValues([val])}
+                {...(limit && { limit })}
+              />
+              {/* Caleto: credit required by DB-IP's CC BY 4.0 licence */}
+              <p className="px-4 pb-2 text-right text-[11px] text-neutral-400">
+                <a
+                  href="https://db-ip.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-neutral-600 hover:underline"
+                >
+                  IP Geolocation by DB-IP
+                </a>
+              </p>
+            </>
           ) : (
             <div className="flex h-[300px] items-center justify-center">
               <p className="text-sm text-neutral-600">No data available</p>

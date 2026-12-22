@@ -53,7 +53,7 @@ export default function ClicksExceeded({
             <Text className="text-sm leading-6 text-black">
               Your Caleto workspace,{" "}
               <Link
-                href={`https://track.caleto.com/${slug}`}
+                href={`https://track.caleto.ai/${slug}`}
                 className="text-black underline"
               >
                 <strong>{name}</strong>

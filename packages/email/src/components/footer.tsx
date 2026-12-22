@@ -3,7 +3,7 @@ import { Hr, Link, Tailwind, Text } from "@react-email/components";
 export function Footer({
   email,
   marketing,
-  unsubscribeUrl = "https://track.caleto.com/account/settings",
+  unsubscribeUrl = "https://track.caleto.ai/account/settings",
   notificationSettingsUrl,
 }: {
   email: string;

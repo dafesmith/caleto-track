@@ -142,13 +142,14 @@ module.exports = withPlausibleProxy({
   async redirects() {
     return [
       {
-        // Caleto: /api is only served on the app's own host (and localhost);
+        // Caleto: /api is only served on the app's own host, localhost and
+        // the internal Docker name Caddy uses (caleto-track-web);
         // on short-link and client domains it redirects to /.
         source: "/api/:path*",
         missing: [
           {
             type: "host",
-            value: `(localhost|${CALETO_APP_HOST_REGEX})`,
+            value: `(localhost|caleto-track-web|${CALETO_APP_HOST_REGEX})`,
           },
         ],
         destination: "/",

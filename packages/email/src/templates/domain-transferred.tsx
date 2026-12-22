@@ -46,7 +46,7 @@ export default function DomainTransferred({
               )}
               has been transferred to the workspace{" "}
               <Link
-                href={`https://track.caleto.com/${newWorkspace.slug}/settings/domains`}
+                href={`https://track.caleto.ai/${newWorkspace.slug}/settings/domains`}
                 className="font-medium text-blue-600 no-underline"
               >
                 {newWorkspace.name}↗

@@ -17,15 +17,16 @@ export default function Trial7DaysRemainingEmail({
     <Html>
       <Head />
       <Preview>
-        Here are some resources to help you get the most out of your Caleto trial.
+        Here are some resources to help you get the most out of your Caleto
+        trial.
       </Preview>
       <Body style={bodyStyle}>
         <Text style={pStyle}>Hi {name ? name.split(" ")[0] : "there"},</Text>
 
         <Text style={pStyle}>
-          We're officially halfway through your Caleto {capitalize(plan)} trial, so
-          I wanted to check in here and see if you need any help – do you have
-          any questions or blockers?
+          We're officially halfway through your Caleto {capitalize(plan)} trial,
+          so I wanted to check in here and see if you need any help – do you
+          have any questions or blockers?
         </Text>
 
         <Text style={pStyle}>
@@ -57,7 +58,7 @@ export default function Trial7DaysRemainingEmail({
         <Text style={footerStyle}>
           If you&apos;d like me to stop sending you emails, please{" "}
           <Link
-            href="https://track.caleto.com/account/settings"
+            href="https://track.caleto.ai/account/settings"
             style={footerLinkStyle}
           >
             click here

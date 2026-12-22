@@ -399,9 +399,7 @@ export function ChatInterface({
 
   const userAvatar =
     session?.user?.image || `${OG_AVATAR_URL}${session?.user?.email}`;
-  const assistantAvatar = embedded
-    ? "https://assets.dub.co/misc/dub-avatar.svg"
-    : undefined;
+  const assistantAvatar = embedded ? "/caleto/logo.svg" : undefined;
   const showStarterQuestions = canChat && messages.length === 0;
   const hasRequestedTicket = messages.some((m) =>
     m.parts?.some((p: any) => p.type === "tool-requestSupportTicket"),
@@ -436,7 +434,7 @@ export function ChatInterface({
         )}
       >
         <img
-          src="https://assets.dub.co/misc/dub-avatar.svg"
+          src="/caleto/logo.svg"
           alt="Caleto Support"
           className="size-12 rounded-full"
           draggable={false}
@@ -450,7 +448,7 @@ export function ChatInterface({
           </p>
         </div>
         <a
-          href="https://track.caleto.com/login"
+          href="https://track.caleto.ai/login"
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
@@ -472,8 +470,8 @@ export function ChatInterface({
       >
         <SupportMessage avatar={assistantAvatar} animate={false}>
           <p className="text-sm text-neutral-700">
-            Hi there! I'm Caleto's AI support assistant. Which workspace would you
-            like help with today?
+            Hi there! I'm Caleto's AI support assistant. Which workspace would
+            you like help with today?
           </p>
           <div className="mt-3 w-full max-w-72">
             <WorkspaceCombobox

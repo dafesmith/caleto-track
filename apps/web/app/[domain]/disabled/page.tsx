@@ -1,7 +1,5 @@
 import { BubbleIcon } from "@/ui/placeholders/bubble-icon";
 import { ButtonLink } from "@/ui/placeholders/button-link";
-import { CTA } from "@/ui/placeholders/cta";
-import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
 import { LearnMoreButton } from "@/ui/placeholders/learn-more-button";
 import { ShieldSlash } from "@dub/ui";
@@ -58,18 +56,14 @@ export default function DisabledLinkPage() {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          <ButtonLink variant="primary" href="https://track.caleto.com/register">
+          <ButtonLink variant="primary" href="https://track.caleto.ai/register">
             Try Caleto today
           </ButtonLink>
           <LearnMoreButton utmParams={UTM_PARAMS} />
         </div>
       </Hero>
-      <div className="mt-20">
-        <FeaturesSection utmParams={UTM_PARAMS} />
-      </div>
-      <div className="mt-32">
-        <CTA utmParams={UTM_PARAMS} />
-      </div>
+      <div className="mt-20"></div>
+      <div className="mt-32"></div>
     </div>
   );
 }

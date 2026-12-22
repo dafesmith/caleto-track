@@ -28,8 +28,8 @@ export default function UpgradeEmail({
         <Text style={pStyle}>
           My name is Steven, and I&apos;m the founder of Caleto. I wanted to
           personally reach out to thank you for upgrading to{" "}
-          <strong>Caleto {capitalize(plan)}</strong>! Your support means the world
-          to us and helps us continue to build and improve Caleto.
+          <strong>Caleto {capitalize(plan)}</strong>! Your support means the
+          world to us and helps us continue to build and improve Caleto.
         </Text>
 
         <Text style={pStyle}>
@@ -51,7 +51,7 @@ export default function UpgradeEmail({
           If you don't want to receive these emails, you can adjust your email
           preferences{" "}
           <Link
-            href="https://track.caleto.com/account/settings"
+            href="https://track.caleto.ai/account/settings"
             style={footerLinkStyle}
           >
             here

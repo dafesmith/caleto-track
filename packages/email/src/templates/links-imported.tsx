@@ -84,7 +84,7 @@ export default function LinksImported({
               </strong>{" "}
               from {provider} into your Caleto workspace,{" "}
               <Link
-                href={`https://track.caleto.com/${workspaceSlug}`}
+                href={`https://track.caleto.ai/${workspaceSlug}`}
                 className="font-medium text-blue-600 no-underline"
               >
                 {workspaceName}↗
@@ -127,7 +127,7 @@ export default function LinksImported({
               <Section className="my-8">
                 <Link
                   className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                  href={`https://track.caleto.com/${workspaceSlug}`}
+                  href={`https://track.caleto.ai/${workspaceSlug}`}
                 >
                   View {Intl.NumberFormat("en-us").format(count - 5)} more links
                 </Link>

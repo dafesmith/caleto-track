@@ -110,7 +110,7 @@ export default function DomainRenewalFailed({
               {pluralize("domain", domains.length)}, turn off auto-renewal in
               your{" "}
               <Link
-                href={`https://track.caleto.com/${workspace.slug}/links/domains`}
+                href={`https://track.caleto.ai/${workspace.slug}/links/domains`}
                 className="font-semibold text-black underline"
               >
                 domain settings page

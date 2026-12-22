@@ -40,7 +40,7 @@ export default function DomainDeleted({
               Your domain <code className="text-purple-600">{domain}</code> for
               your Caleto workspace{" "}
               <Link
-                href={`https://track.caleto.com/${workspaceSlug}`}
+                href={`https://track.caleto.ai/${workspaceSlug}`}
                 className="font-medium text-blue-600 no-underline"
               >
                 {workspaceSlug}↗
@@ -55,18 +55,18 @@ export default function DomainDeleted({
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href={`https://track.caleto.com/${workspaceSlug}/settings/domains`}
+                href={`https://track.caleto.ai/${workspaceSlug}/settings/domains`}
               >
                 Add a domain
               </Link>
             </Section>
             <Text className="text-sm leading-6 text-black">
-              If you don’t plan to keep using this domain on Caleto, feel free to
-              ignore this email.
+              If you don’t plan to keep using this domain on Caleto, feel free
+              to ignore this email.
             </Text>
             <Footer
               email={email}
-              notificationSettingsUrl={`https://track.caleto.com/${workspaceSlug}/settings/notifications`}
+              notificationSettingsUrl={`https://track.caleto.ai/${workspaceSlug}/settings/notifications`}
             />
           </Container>
         </Body>

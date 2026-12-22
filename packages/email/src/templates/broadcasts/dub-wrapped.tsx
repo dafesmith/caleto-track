@@ -150,14 +150,19 @@ export default function DubWrapped({
       <Head />
       <Preview>
         In 2024, you created {nFormatter(stats["Total Links"], { full: true })}{" "}
-        links on Caleto and got {nFormatter(stats["Total Clicks"], { full: true })}{" "}
-        clicks.
+        links on Caleto and got{" "}
+        {nFormatter(stats["Total Clicks"], { full: true })} clicks.
       </Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Caleto" className="my-0" />
+              <Img
+                src={DUB_WORDMARK}
+                height="32"
+                alt="Caleto"
+                className="my-0"
+              />
             </Section>
             <Heading className="mx-0 mb-4 mt-8 p-0 text-xl font-semibold text-black">
               Caleto Year in Review 🎊
@@ -350,7 +355,7 @@ const StatTable = ({
                 {title === "Top Links" ? (
                   <div className="py-2">
                     <Link
-                      href={`https://track.caleto.com/${workspaceSlug}/analytics?domain=${domain}&key=${path}&interval=1y`}
+                      href={`https://track.caleto.ai/${workspaceSlug}/analytics?domain=${domain}&key=${path}&interval=1y`}
                       className="font-medium text-black underline underline-offset-2"
                     >
                       {smartTruncate(item, 33)} ↗

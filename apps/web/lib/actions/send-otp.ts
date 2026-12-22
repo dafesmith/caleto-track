@@ -1,13 +1,14 @@
-import { BRAND } from "@dub/utils";
-("use server");
+"use server";
 
 import { getIP } from "@/lib/api/utils/get-ip";
 import { getEmailDomainBlockFlags } from "@/lib/email/get-email-domain-block-flags";
+import { isGenericEmail } from "@/lib/email/is-generic-email";
 import { prisma } from "@/lib/prisma";
 import { assertRateLimit } from "@/lib/upstash/assert-rate-limit";
 import { RATELIMIT_POLICIES } from "@/lib/upstash/ratelimit-policies";
 import { sendEmail } from "@dub/email";
 import VerifyEmail from "@dub/email/templates/verify-email";
+import { BRAND } from "@dub/utils";
 import { flattenValidationErrors } from "next-safe-action";
 import * as z from "zod/v4";
 import { generateOTP } from "../auth";
@@ -31,9 +32,18 @@ export const sendOtpAction = actionClient
   .action(async ({ parsedInput }) => {
     const { email } = parsedInput;
 
+    const ip = await getIP();
     await assertRateLimit({
       policy: RATELIMIT_POLICIES.signupOtpSend,
-      identifier: [email, await getIP()],
+      identifier: [email, ip],
+    });
+    await assertRateLimit({
+      policy: RATELIMIT_POLICIES.signupOtpSendPerMailbox,
+      identifier: email.toLowerCase().replace(/\+[^@]*@/, "@"),
+    });
+    await assertRateLimit({
+      policy: RATELIMIT_POLICIES.signupOtpSendPerIp,
+      identifier: ip,
     });
 
     const { isDisposable, matchesBlockedTerms } =
@@ -44,7 +54,9 @@ export const sendOtpAction = actionClient
     // Caleto: personal addresses (Gmail, Outlook…) are welcome: many of our
     // clients are creators and small businesses. Only disposable or blocked
     // domains are refused.
-    if (emailDomainBlocked) {
+    // "+" aliases on personal providers (name+1@gmail.com) all reach one
+    // inbox, so they are refused to stop code-email flooding.
+    if (emailDomainBlocked || (email.includes("+") && isGenericEmail(email))) {
       throw new Error(
         `This email address can't be used. If you think this is a mistake, please contact us at ${BRAND.contactUrl}`,
       );

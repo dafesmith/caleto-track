@@ -62,7 +62,9 @@ const resendEmailForOptions = (
     bcc,
     // if replyTo is set to "noreply@dub.co", don't set replyTo
     // else set it to the value of replyTo or fallback to support@caleto.com
-    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || "support@caleto.com" }),
+    ...(replyTo === "noreply"
+      ? {}
+      : { replyTo: replyTo || "support@caleto.com" }),
     scheduledAt,
     tags,
     ...(variant === "marketing"
@@ -70,7 +72,7 @@ const resendEmailForOptions = (
           headers: {
             ...(headers || {}),
             "List-Unsubscribe":
-              unsubscribeUrl || "https://track.caleto.com/account/settings",
+              unsubscribeUrl || "https://track.caleto.ai/account/settings",
           },
         }
       : headers && { headers }),
