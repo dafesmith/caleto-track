@@ -39,14 +39,7 @@ export default function TokensPage() {
             Workspace API Key
           </a>{" "}
           for more granular control over your resources such as Links, Tags,
-          Domains, Analytics, etc.{" "}
-          <a
-            href="https://dub.co/blog/workspace-api-keys"
-            target="_blank"
-            className="font-medium underline underline-offset-2 transition-colors hover:text-neutral-800"
-          >
-            Read the announcement.
-          </a>
+          Domains, Analytics, etc.
         </Callout>
 
         <div className="mt-6 rounded-lg border border-neutral-200 bg-white">

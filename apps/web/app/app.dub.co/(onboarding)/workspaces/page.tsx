@@ -4,7 +4,6 @@ import useWorkspaces from "@/lib/swr/use-workspaces";
 import { WorkspaceProps } from "@/lib/types";
 import { useAddWorkspaceModal } from "@/ui/modals/add-workspace-modal";
 import { useDeleteAccountModal } from "@/ui/modals/delete-account-modal";
-import PlanBadge from "@/ui/workspaces/plan-badge";
 import { BlurImage, Button, Grid, StatusBadge, useMediaQuery } from "@dub/ui";
 import { ChevronRight, Magnifier, OfficeBuilding, Plus } from "@dub/ui/icons";
 import { cn } from "@dub/utils";
@@ -156,7 +155,7 @@ function WorkspaceList({ workspaces }: { workspaces: WorkspaceProps[] }) {
 }
 
 function WorkspaceRow({
-  workspace: { id, name, slug, logo, plan, disabledAt },
+  workspace: { id, name, slug, logo, disabledAt },
   onFocus,
 }: {
   workspace: WorkspaceProps;
@@ -192,7 +191,7 @@ function WorkspaceRow({
               Disabled
             </StatusBadge>
           )}
-          <PlanBadge plan={plan} />
+          {/* Caleto: no plans, so no plan badge */}
         </div>
         <ChevronRight className="size-3 shrink-0 -translate-x-1 text-neutral-400 opacity-0 transition-[opacity,transform] duration-150 group-data-[selected=true]:translate-x-0 group-data-[selected=true]:opacity-100" />
       </Link>

@@ -8,8 +8,11 @@ import {
   DiamondTurnRight,
   Folder,
   Gear2,
+  Globe,
+  Key,
   ShieldCheck,
   Tag,
+  Users,
 } from "@dub/ui/icons";
 import { isWorkspaceBillingTrialActive } from "@dub/utils";
 import { Session } from "next-auth";
@@ -112,10 +115,34 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
     title: "Settings",
     backHref: `/${slug}`,
     content: [
-      // Caleto: upstream workspace settings pages (General, Billing,
-      // Domains, Members, Integrations, Security, API Keys, Logs, Tracking,
-      // Webhooks, OAuth Apps, Notifications) live in the commercial (ee)
-      // folder and are not part of this build. See CALETO-TRACK.md.
+      // Caleto: our own simple settings pages (the upstream ones are
+      // commercial (ee) code and not part of this build).
+      {
+        name: "Workspace",
+        items: [
+          {
+            name: "General",
+            icon: Gear2,
+            href: `/${slug}/settings`,
+            exact: true,
+          },
+          {
+            name: "Domains",
+            icon: Globe,
+            href: `/${slug}/settings/domains`,
+          },
+          {
+            name: "People",
+            icon: Users,
+            href: `/${slug}/settings/members`,
+          },
+          {
+            name: "API keys",
+            icon: Key,
+            href: `/${slug}/settings/tokens`,
+          },
+        ],
+      },
       {
         name: "Account",
         items: [

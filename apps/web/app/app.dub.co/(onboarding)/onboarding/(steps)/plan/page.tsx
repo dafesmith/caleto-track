@@ -16,7 +16,7 @@ export default function Plan() {
         <>
           Choose your{" "}
           <a
-            href="https://dub.co/links"
+            href="https://caleto.com"
             target="_blank"
             className="group inline-block"
           >

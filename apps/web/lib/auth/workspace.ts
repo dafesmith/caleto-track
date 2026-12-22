@@ -108,7 +108,7 @@ export const withWorkspace = (
             throw new DubApiError({
               code: "bad_request",
               message:
-                "Misconfigured authorization header. Did you forget to add 'Bearer '? Learn more: https://d.to/auth",
+                "Misconfigured authorization header. Did you forget to add 'Bearer '?",
             });
           }
           apiKey = authorizationHeader.replace("Bearer ", "");
@@ -117,7 +117,9 @@ export const withWorkspace = (
         let workspaceId: string | undefined;
         let workspaceSlug: string | undefined;
         let permissions: PermissionAction[] = [];
-        const isRestrictedToken = apiKey?.startsWith("dub_");
+        // Caleto: new keys start with caleto_; older dub_ keys still work
+        const isRestrictedToken =
+          apiKey?.startsWith("caleto_") || apiKey?.startsWith("dub_");
 
         const idOrSlug =
           params?.idOrSlug ||

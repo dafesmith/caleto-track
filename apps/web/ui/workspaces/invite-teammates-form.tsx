@@ -144,7 +144,10 @@ export function InviteTeammatesForm({
                     defaultValue="member"
                     className="rounded-r-md border border-l-0 border-neutral-300 bg-white pl-4 pr-8 text-neutral-600 focus:border-neutral-300 focus:outline-none focus:ring-0 sm:text-sm"
                   >
-                    {WORKSPACE_ROLES.map(({ value, label }) => {
+                    {/* Caleto: no billing, so no Billing role */}
+                    {WORKSPACE_ROLES.filter(
+                      ({ value }) => value !== "billing",
+                    ).map(({ value, label }) => {
                       return (
                         <option
                           key={value}

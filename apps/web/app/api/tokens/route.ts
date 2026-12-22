@@ -86,9 +86,9 @@ export const POST = withWorkspace(
       });
     }
 
-    const token = `dub_${nanoid(24)}`;
+    const token = `caleto_${nanoid(24)}`; // Caleto: own key prefix
     const hashedKey = await hashToken(token);
-    const partialKey = `dub_...${token.slice(-4)}`;
+    const partialKey = `caleto_...${token.slice(-4)}`;
 
     // Create token
     await prisma.$transaction(

@@ -21,6 +21,14 @@ export const publishWorkspaceLinksUsageEvent = async (
 ) => {
   const { workspaceId, linksCount, timestamp } = event;
 
+  // Caleto: no stream worker runs, so update the counters straight away.
+  if (process.env.CALETO_ANALYTICS !== "tinybird") {
+    return await conn.execute(
+      "UPDATE Project SET linksUsage = linksUsage + ?, totalLinks = totalLinks + ? WHERE id = ?",
+      [linksCount, linksCount, workspaceId],
+    );
+  }
+
   try {
     return await redis.xadd(WORKSPACE_LINKS_USAGE_UPDATES_STREAM_KEY, "*", {
       workspaceId,

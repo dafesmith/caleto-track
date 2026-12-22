@@ -178,14 +178,11 @@ function WorkspaceList({
             {selected.slug && (
               <div
                 className={cn(
-                  "truncate text-sm capitalize leading-tight sm:text-xs",
-                  getPlanColor(selected.plan),
+                  "truncate text-sm leading-tight text-neutral-500 sm:text-xs",
                 )}
               >
-                {selected.plan}
-                {membersCount > 0
-                  ? ` · ${membersCount} ${pluralize("member", membersCount)}`
-                  : ""}
+                {/* Caleto: no plans, so show the member count only */}
+                {`${Math.max(membersCount, 1)} ${pluralize("member", Math.max(membersCount, 1))}`}
               </div>
             )}
           </div>
@@ -203,7 +200,7 @@ function WorkspaceList({
           </Link>
           {selected.slug && (
             <Link
-              href={`/${selected.slug}/settings/people`}
+              href={`/${selected.slug}/settings/members`}
               className="flex flex-1 items-center justify-center gap-x-2 rounded-lg border border-neutral-200 px-2 py-1 text-neutral-700 outline-none transition-all duration-75 hover:bg-neutral-100/50 focus-visible:ring-2 focus-visible:ring-black/50 active:bg-neutral-200/80"
               onClick={() => setOpenPopover(false)}
             >
@@ -283,14 +280,3 @@ function WorkspaceList({
     </div>
   );
 }
-
-const getPlanColor = (plan: string) =>
-  plan === "enterprise"
-    ? "text-purple-700"
-    : plan === "advanced"
-      ? "text-amber-800"
-      : plan.startsWith("business")
-        ? "text-blue-900"
-        : plan === "pro"
-          ? "text-cyan-900"
-          : "text-neutral-500";

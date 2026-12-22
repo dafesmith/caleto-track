@@ -60,7 +60,7 @@ function OnboardingButtonInner({
       },
       {
         display: "Invite your team",
-        cta: `/${slug}/settings/people`,
+        cta: `/${slug}/settings/members`,
         checked: users && users.length > 1,
         recommended: false,
       },

@@ -4,6 +4,7 @@ import { generateRandomString } from "@/lib/api/utils/generate-random-string";
 import { createWorkspaceId } from "@/lib/api/workspaces/create-workspace-id";
 import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { withSession } from "@/lib/auth";
+import { CALETO_WORKSPACE_LIMITS } from "@/lib/caleto/limits";
 import { checkIfUserExists } from "@/lib/planetscale";
 import { prisma } from "@/lib/prisma";
 import { storage } from "@/lib/storage";
@@ -119,6 +120,8 @@ export const POST = withSession(async ({ req, session }) => {
               },
             },
             billingCycleStart: new Date().getDate(),
+            // Caleto: no paid plans, so every workspace gets generous limits
+            ...CALETO_WORKSPACE_LIMITS,
             invoicePrefix: generateRandomString(8),
             inviteCode: nanoid(24),
             defaultDomains: {

@@ -128,7 +128,7 @@ function UsageInner() {
 
               <Link
                 className="group flex shrink-0 items-center gap-0.5 text-sm font-normal text-neutral-600 transition-colors hover:text-neutral-700"
-                href={`/${slug}/settings/billing`}
+                href={`/${slug}/settings`}
               >
                 {trialDaysLeft != null
                   ? `${trialDaysLeft} day${trialDaysLeft === 1 ? "" : "s"} left`
@@ -139,7 +139,7 @@ function UsageInner() {
           ) : (
             <Link
               className="group flex items-center gap-0.5 text-sm font-normal text-neutral-500 transition-colors hover:text-neutral-700"
-              href={`/${slug}/settings/billing`}
+              href={`/${slug}/settings`}
             >
               Usage
               <ChevronRight className="size-3 text-neutral-400 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-neutral-500" />

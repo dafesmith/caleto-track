@@ -4,6 +4,7 @@ import { getDomainResponse } from "@/lib/api/domains/get-domain-response";
 import { serializeVerificationResponse } from "@/lib/api/domains/serialize-verification-response";
 import { verifyDomainWithRetry } from "@/lib/api/domains/verify-domain";
 import { withWorkspace } from "@/lib/auth";
+import { caletoDomainPointsHere } from "@/lib/caleto/domain-dns";
 import { DEFAULT_DC_SERVICE_SUBDOMAIN } from "@/lib/domain-connect/constants";
 import {
   discoverDomainConnectIfEligible,
@@ -28,6 +29,27 @@ export const GET = withWorkspace(
 
     let status: DomainVerificationStatusProps = "Valid Configuration";
     const apex = getApexDomain(`https://${domain}`);
+
+    // Caleto: off Vercel there is no Vercel domain API, so check DNS directly.
+    if (process.env.VERCEL !== "1") {
+      const verified = await caletoDomainPointsHere(domain);
+      await prisma.domain.update({
+        where: { slug: domain },
+        data: { verified, lastChecked: new Date() },
+      });
+      return NextResponse.json({
+        status: verified ? "Valid Configuration" : "Invalid Configuration",
+        response: serializeVerificationResponse({
+          domainJson: {
+            name: domain,
+            apexName: apex,
+            verified,
+          },
+          configJson: { misconfigured: !verified },
+        }),
+        domainConnect: null,
+      });
+    }
 
     const [domainJson, configJson] = await Promise.all([
       getDomainResponse(domain),

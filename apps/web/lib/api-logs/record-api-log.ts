@@ -66,6 +66,9 @@ export const recordApiLog = async ({
     request_type: requestType,
   };
 
+  // Caleto: API logs go to Tinybird, which we don't use; skip them.
+  if (process.env.CALETO_ANALYTICS !== "tinybird") return;
+
   const maxRetries = 3;
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {

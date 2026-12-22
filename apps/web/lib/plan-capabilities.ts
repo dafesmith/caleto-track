@@ -7,9 +7,10 @@ export const getPlanCapabilities = (
   return {
     canAddFolder: !!plan && !["free"].includes(plan),
     canManageFolderPermissions: !!plan && !["free", "pro"].includes(plan), // default access level is write
-    canManageCustomers: !!plan && !["free", "pro"].includes(plan),
+    // Caleto: conversion tracking and customers are Dub commercial features
+    canManageCustomers: false,
     canCreateWebhooks: !!plan && !["free", "pro"].includes(plan),
-    canTrackConversions: !!plan && !["free", "pro"].includes(plan),
+    canTrackConversions: false,
     canInstallAdvancedIntegrations:
       !!plan && ["enterprise", "advanced"].includes(plan),
     canRequestSlackSupportInvite: !!plan && ["enterprise"].includes(plan),

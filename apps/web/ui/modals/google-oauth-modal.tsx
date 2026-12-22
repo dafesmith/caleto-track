@@ -30,7 +30,7 @@ function GoogleOauthModal({
           This allows you to sign in to your Caleto account with Google.{" "}
           <a
             className="underline underline-offset-4 transition-colors hover:text-black"
-            href="https://dub.co/changelog/sign-in-with-google"
+            href="https://caleto.com/track/help"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -69,8 +69,8 @@ export default async function InspectPage(props: {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:10px] [animation-delay:200ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          Inspect a short link on Caleto to make sure it&apos;s safe to click on.
-          If you think this link is malicious, please report it.
+          Inspect a short link on Caleto to make sure it&apos;s safe to click
+          on. If you think this link is malicious, please report it.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export default async function InspectPage(props: {
           <LinkPreview defaultUrl={data.url} />
         </Suspense>
         <a
-          href="https://dub.co/tools/inspector"
+          href="https://caleto.com"
           rel="noreferrer"
           target="_blank"
           className="flex items-center justify-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-900"
