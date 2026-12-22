@@ -1,3 +1,5 @@
+> **Caleto fork:** This is Caleto's client dashboard for tracked campaign links. **Caleto is based on Dub (dub.co), AGPLv3.** See [NOTICE.md](NOTICE.md) and [CALETO-TRACK.md](CALETO-TRACK.md). The original Dub README follows.
+
 <a href="https://dub.co">
   <img alt="Dub is the modern, open-source link attribution platform for short links and conversion tracking." src="https://github.com/user-attachments/assets/42cf0705-f5a2-4200-bc4a-c5acf0ba9e15">
 </a>
