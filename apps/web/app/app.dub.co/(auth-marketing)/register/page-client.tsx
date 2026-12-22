@@ -10,15 +10,21 @@ import { VerifyEmailForm } from "@/ui/auth/register/verify-email-form";
 import { truncate } from "@dub/utils";
 import Link from "next/link";
 
-export default function RegisterPageClient() {
+type SignUpMethod = "google" | "github" | "email";
+
+export default function RegisterPageClient({
+  methods,
+}: {
+  methods?: SignUpMethod[];
+}) {
   return (
     <RegisterProvider>
-      <RegisterFlow />
+      <RegisterFlow methods={methods} />
     </RegisterProvider>
   );
 }
 
-function SignUp() {
+function SignUp({ methods }: { methods?: SignUpMethod[] }) {
   return (
     <>
       <div className="w-full max-w-sm">
@@ -26,7 +32,7 @@ function SignUp() {
           Create your Caleto account
         </h3>
         <div className="mt-8">
-          <SignUpForm />
+          <SignUpForm methods={methods} />
         </div>
         <p className="mt-6 text-center text-sm font-medium text-neutral-500">
           Already have an account?&nbsp;
@@ -70,9 +76,9 @@ function Verify() {
   );
 }
 
-const RegisterFlow = () => {
+const RegisterFlow = ({ methods }: { methods?: SignUpMethod[] }) => {
   const { step } = useRegisterContext();
 
-  if (step === "signup") return <SignUp />;
+  if (step === "signup") return <SignUp methods={methods} />;
   if (step === "verify") return <Verify />;
 };

@@ -18,7 +18,7 @@ clicks, countries and devices for their campaign.
 |---|---|---|
 | **Brand in one place** | Name "Caleto", tagline "Campaign links", domain placeholder `track.caleto.com`, support email placeholder `support@caleto.com`, colours, fonts and links all live in one file. | `packages/utils/src/constants/brand.ts` |
 | **Renaming later** | One command swaps the name in all on-screen text and emails. Licence lines, code and the commercial folders are never touched. | `node scripts/caleto/rename.mjs "Caleto" "New Name"` |
-| **Look** | Dark background `#0B0B0D`, Caleto orange `#FF4D18` (taken from the caleto.com stylesheet), fonts Manrope and Funnel Display (same as caleto.com). Dub's light grey palette is remapped to dark in **one** file, so no component needed editing. | `packages/tailwind-config/caleto-theme.ts`, `themes.css` |
+| **Look** | Light and clean: white background, Dub's own neutral greys, and the Caleto orange `#FF4D18` only as the accent (main buttons, links, logo). Fonts Manrope and Funnel Display (same as caleto.com). | `packages/tailwind-config/caleto-theme.ts`, `packages/ui/src/button.tsx` |
 | **Logo / favicon** | New "C" mark (orange tile, white C with a tracking dot) plus a text wordmark. SVG, PNG and ICO versions. | `apps/web/public/caleto/`, `apps/web/public/favicon.ico`, `packages/ui/src/logo.tsx`, `wordmark.tsx` |
 | **Page titles / meta / OG image** | Titles read `… \| Caleto`, default `Caleto — Campaign links`. No Dub Twitter handle, no Dub favicons. | `packages/utils/src/functions/construct-metadata.ts`, `apps/web/app/manifest.ts` |
 | **On-screen text and emails** | About 315 places that said "Dub" now say "Caleto". | rename script |
@@ -26,7 +26,7 @@ clicks, countries and devices for their campaign.
 | **Public pages** | The shared stats page and the page for unknown short links had Dub's website menu and footer. They now have a simple Caleto header and footer. The footer says "Built on Dub (AGPL-3.0) · Source code", which also meets the AGPL source-offer rule. | `apps/web/ui/caleto/public-chrome.tsx` |
 | **Privacy** | The login pages loaded Dub's own visitor tracking, which sent your visitors to Dub's servers. Removed. | `(auth-marketing)/layout.tsx` |
 | **Dub's own business bits** | Removed the in-app "news" feed of Dub product updates, the paid-plan picker in onboarding (Pro $30 and so on), the "free .link domain" offer (bought through Dub's registrar account), and the logo right-click menu that copied Dub's logo. | onboarding, sidebar |
-| **Login options** | Email + password only by default. Google and GitHub buttons appear only when switched on with `NEXT_PUBLIC_CALETO_LOGIN_METHODS=email,password,google` (each needs a free OAuth app). SAML SSO is never shown. | `ui/auth/login/login-form.tsx`, `ui/auth/register/signup-form.tsx` |
+| **Login options** | "Sign in with Google" first, email as the backup. The order lives in `BRAND.auth.methods`. The Google button only shows once `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set on the server (see section 9). SAML SSO is never shown. | `brand.ts`, `apps/web/lib/caleto/login-methods.ts`, login and register pages |
 | **Licence** | `LICENSE.md` and every copyright notice kept. `NOTICE.md` added, plus a credit line at the top of `README.md`. | |
 
 Some things still mention Dub on purpose or for now:

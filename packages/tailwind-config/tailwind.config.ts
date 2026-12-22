@@ -215,8 +215,10 @@ const config: Config = {
         },
       },
       colors: {
-        // (upstream adds neutral-150 here; the Caleto dark scale in
-        // caleto-theme.ts defines it instead)
+        // Merged into Tailwind's default neutral scale
+        neutral: {
+          150: "#ededed",
+        },
         brown: {
           50: "#fdf8f6",
           100: "#f2e8e5",
@@ -230,8 +232,8 @@ const config: Config = {
           900: "#43302b",
         },
 
-        // Caleto palette (dark + orange), see caleto-theme.ts
-        ...caletoColors,
+        // Caleto accent colours (bg-caleto, text-caleto …), see caleto-theme.ts
+        caleto: caletoColors.caleto,
 
         // Light/dark mode colors
 

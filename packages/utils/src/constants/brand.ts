@@ -44,16 +44,26 @@ export const BRAND = {
     /** Caleto orange (from caleto.com campaigns stylesheet). */
     accent: "#FF4D18",
     accentHover: "#E63F0D",
-    /** Near-black page background. */
-    background: "#0B0B0D",
-    surface: "#141417",
-    border: "#26262B",
-    text: "#FFFFFF",
-    textMuted: "#A3A3AD",
+    /** Clean white UI; orange is the only accent. */
+    background: "#FFFFFF",
+    surface: "#FAFAFA",
+    border: "#E5E5E5",
+    text: "#0B0B0D",
+    textMuted: "#737373",
   },
   fonts: {
     body: "Manrope",
     display: "Funnel Display",
+  },
+  /**
+   * Client login. Order = order on the login page; the first is the main
+   * button. "google" only shows when GOOGLE_CLIENT_ID and
+   * GOOGLE_CLIENT_SECRET are set (see CALETO-TRACK.md → "Turn on Google
+   * login"); email + password is the backup. Options: google, github,
+   * email (magic code), password. SAML is not available in this build.
+   */
+  auth: {
+    methods: ["google", "email", "password"],
   },
   /** Served from apps/web/public. */
   logoUrl: "/caleto/logo.svg",

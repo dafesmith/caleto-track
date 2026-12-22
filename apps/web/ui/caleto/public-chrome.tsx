@@ -9,7 +9,7 @@ export function CaletoPublicHeader({ className }: { className?: string }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 w-full border-b border-neutral-200 bg-caleto-bg/80 backdrop-blur",
+        "sticky top-0 z-30 w-full border-b border-neutral-200 bg-white/80 backdrop-blur",
         className,
       )}
     >

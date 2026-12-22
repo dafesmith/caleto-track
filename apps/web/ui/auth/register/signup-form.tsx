@@ -5,27 +5,25 @@ import { AuthMethodsSeparator } from "../auth-methods-separator";
 import { SignUpEmail } from "./signup-email";
 import { SignUpOAuth } from "./signup-oauth";
 
-// Caleto: email sign-up by default; add google/github to
-// NEXT_PUBLIC_CALETO_LOGIN_METHODS once OAuth apps are configured.
+// Caleto: the register page passes the enabled methods (see
+// lib/caleto/login-methods.ts). Email sign-up is the fallback.
 type SignUpMethod = "email" | "google" | "github";
-const caletoSignUpMethods = (
-  process.env.NEXT_PUBLIC_CALETO_LOGIN_METHODS || "email"
-)
-  .split(",")
-  .map((m) => m.trim())
-  .filter((m): m is SignUpMethod => ["email", "google", "github"].includes(m));
+const caletoSignUpMethods: SignUpMethod[] = ["email"];
 
 export const SignUpForm = ({
   methods = caletoSignUpMethods,
 }: {
-  methods?: ("email" | "google" | "github")[];
+  methods?: SignUpMethod[];
 }) => {
   return (
     <AnimatedSizeContainer height>
       <div className="flex flex-col gap-3 p-1">
-        {methods.includes("email") && <SignUpEmail />}
-        {methods.some((m) => m !== "email") && <AuthMethodsSeparator />}
+        {/* Caleto: Google (if enabled) is the main option, email the backup */}
         <SignUpOAuth methods={methods} />
+        {methods.some((m) => m !== "email") && methods.includes("email") && (
+          <AuthMethodsSeparator />
+        )}
+        {methods.includes("email") && <SignUpEmail />}
       </div>
     </AnimatedSizeContainer>
   );

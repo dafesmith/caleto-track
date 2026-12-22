@@ -1,3 +1,4 @@
+import { getEnabledLoginMethods } from "@/lib/caleto/login-methods";
 import LoginForm from "@/ui/auth/login/login-form";
 import { AuthLayout } from "@/ui/layout/auth-layout";
 import { APP_DOMAIN, constructMetadata } from "@dub/utils";
@@ -8,6 +9,9 @@ export const metadata = constructMetadata({
   canonicalUrl: `${APP_DOMAIN}/login`,
 });
 
+// Read env at request time so turning Google on needs no rebuild.
+export const dynamic = "force-dynamic";
+
 export default function LoginPage() {
   return (
     <AuthLayout showTerms="app">
@@ -16,7 +20,7 @@ export default function LoginPage() {
           Log in to your Caleto account
         </h3>
         <div className="mt-8">
-          <LoginForm />
+          <LoginForm methods={getEnabledLoginMethods()} />
         </div>
         <p className="mt-6 text-center text-sm font-medium text-neutral-500">
           Don't have an account?&nbsp;

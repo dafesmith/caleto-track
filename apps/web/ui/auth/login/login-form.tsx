@@ -28,20 +28,9 @@ export const authMethods = [
 
 export type AuthMethod = (typeof authMethods)[number];
 
-// Caleto: only email login is on by default. SAML SSO relied on the
-// commercial (ee) API and is never offered. Google / GitHub login can be
-// switched on once OAuth apps exist, e.g.
-//   NEXT_PUBLIC_CALETO_LOGIN_METHODS=email,password,google
-const caletoLoginMethods: AuthMethod[] = (
-  process.env.NEXT_PUBLIC_CALETO_LOGIN_METHODS || "email,password"
-)
-  .split(",")
-  .map((m) => m.trim())
-  .filter(
-    (m): m is AuthMethod =>
-      m !== "saml" && (authMethods as readonly string[]).includes(m),
-  );
-
+// Caleto: the login page passes the enabled methods (BRAND.auth.methods,
+// minus OAuth providers without credentials). SAML is never offered.
+const caletoLoginMethods: AuthMethod[] = ["email", "password"];
 export const errorCodes = {
   "no-credentials": "Please provide an email and password.",
   "invalid-credentials": "Email or password is incorrect.",
@@ -107,7 +96,9 @@ export default function LoginForm({
   );
 
   const [authMethod, setAuthMethod] = useState<AuthMethod | undefined>(
-    authMethods.find((m) => m === lastUsedAuthMethodLive) ?? "email",
+    methods.find((m) => m === lastUsedAuthMethodLive) ??
+      methods.find((m) => m !== "password") ??
+      "email",
   );
 
   useEffect(() => {
