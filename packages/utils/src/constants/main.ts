@@ -1,3 +1,5 @@
+import { BRAND } from "./brand";
+
 export const SHORT_DOMAIN = "dub.sh";
 
 export const API_HOSTNAMES = new Set([
@@ -37,11 +39,11 @@ export const isAppHostname = (hostname: string) => {
   return new Set(["app.dub.co", "localhost:8888", "localhost"]).has(hostname);
 };
 
-export const DUB_LOGO = "https://assets.dub.co/logo.png";
-export const DUB_LOGO_SQUARE = "https://assets.dub.co/logo-square.png";
-export const DUB_QR_LOGO = "https://assets.dub.co/logo.png";
-export const DUB_WORDMARK = "https://assets.dub.co/wordmark.png";
-export const DUB_THUMBNAIL = "https://assets.dub.co/thumbnail.jpg";
+export const DUB_LOGO = `${BRAND.appUrl}/caleto/logo.png`;
+export const DUB_LOGO_SQUARE = `${BRAND.appUrl}/caleto/logo.png`;
+export const DUB_QR_LOGO = `${BRAND.appUrl}/caleto/logo.png`;
+export const DUB_WORDMARK = `${BRAND.appUrl}/caleto/wordmark.png`;
+export const DUB_THUMBNAIL = `${BRAND.appUrl}/caleto/wordmark.png`;
 
 export const DUB_WORKSPACE_ID = "cl7pj5kq4006835rbjlt2ofka";
 export const ACME_WORKSPACE_ID = "clrei1gld0002vs9mzn93p8ik";

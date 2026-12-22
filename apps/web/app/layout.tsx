@@ -1,4 +1,4 @@
-import { geistMono, inter, satoshi } from "@/styles/fonts";
+import { body, display, geistMono } from "@/styles/fonts";
 import "@/styles/globals.css";
 import { cn, constructMetadata } from "@dub/utils";
 import RootProviders from "./providers";
@@ -13,9 +13,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(satoshi.variable, inter.variable, geistMono.variable)}
+      className={cn(display.variable, body.variable, geistMono.variable)}
     >
-      <body>
+      <body className="font-default">
         <RootProviders>{children}</RootProviders>
       </body>
     </html>

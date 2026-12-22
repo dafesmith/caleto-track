@@ -1,18 +1,18 @@
 import { GeistMono } from "geist/font/mono";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Funnel_Display, Manrope } from "next/font/google";
 
-export const satoshi = localFont({
-  src: "../styles/Satoshi-Variable.woff2",
-  variable: "--font-satoshi",
-  weight: "300 900",
+// Caleto Track fonts (same as caleto.com): Manrope for text,
+// Funnel Display for headings. Fetched from Google Fonts at build time.
+export const display = Funnel_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
   display: "swap",
-  style: "normal",
 });
 
-export const inter = Inter({
-  variable: "--font-inter",
+export const body = Manrope({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const geistMono = GeistMono;

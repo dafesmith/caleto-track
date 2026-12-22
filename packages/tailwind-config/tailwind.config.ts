@@ -4,6 +4,7 @@ import typography from "@tailwindcss/typography";
 import scrollbarHide from "tailwind-scrollbar-hide";
 import type { Config } from "tailwindcss";
 import radix from "tailwindcss-radix";
+import { caletoColors } from "./caleto-theme";
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
@@ -27,8 +28,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-satoshi)", "system-ui", "sans-serif"],
-        default: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        default: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: [
           "var(--font-geist-mono, ui-monospace)",
           "ui-monospace",
@@ -230,6 +231,9 @@ const config: Config = {
           800: "#846358",
           900: "#43302b",
         },
+
+        // Caleto Track palette (dark + orange), see caleto-theme.ts
+        ...caletoColors,
 
         // Light/dark mode colors
 

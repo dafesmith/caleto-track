@@ -1,28 +1,29 @@
 import { Metadata } from "next";
+import { BRAND } from "../constants/brand";
 
 export function constructMetadata({
   title,
   fullTitle,
-  description = "Dub is the modern link attribution platform for short links and conversion tracking.",
-  image = "https://assets.dub.co/thumbnail.jpg",
+  description = BRAND.description,
+  image = `${BRAND.appUrl}/caleto/wordmark.png`,
   video,
   icons = [
     {
       rel: "apple-touch-icon",
       sizes: "32x32",
-      url: "https://assets.dub.co/favicons/apple-touch-icon.png",
+      url: "/caleto/logo-180.png",
     },
     {
       rel: "icon",
       type: "image/png",
       sizes: "32x32",
-      url: "https://assets.dub.co/favicons/favicon-32x32.png",
+      url: "/caleto/logo-32.png",
     },
     {
       rel: "icon",
       type: "image/png",
       sizes: "16x16",
-      url: "https://assets.dub.co/favicons/favicon-16x16.png",
+      url: "/caleto/logo-16.png",
     },
   ],
   url,
@@ -44,7 +45,7 @@ export function constructMetadata({
   return {
     title:
       fullTitle ||
-      (title ? `${title} | Dub` : "Dub - The Modern Link Attribution Platform"),
+      (title ? `${title} | ${BRAND.name}` : `${BRAND.name} - Tracked links for campaigns`),
     description,
     openGraph: {
       title,
@@ -67,10 +68,9 @@ export function constructMetadata({
       ...(video && {
         player: video,
       }),
-      creator: "@dubdotco",
     },
     icons,
-    metadataBase: new URL("https://dub.co"),
+    metadataBase: new URL(BRAND.appUrl),
     ...((url || canonicalUrl) && {
       alternates: {
         canonical: url || canonicalUrl,

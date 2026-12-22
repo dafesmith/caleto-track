@@ -1,5 +1,5 @@
 :root,
-.light {
+.light-upstream {
   --bg-default: 255 255 255;
   --bg-muted: 250 250 250;
   --bg-subtle: 245 245 245;
@@ -59,4 +59,45 @@
   --content-attention: 253 186 116;
   --content-warning: 253 224 71;
   --content-error: 252 165 165;
+}
+
+/* Caleto Track: dark tokens are the default (also for :root). */
+:root,
+.light {
+  --bg-default: 11 11 13;      /* #0B0B0D */
+  --bg-muted: 20 20 23;        /* #141417 */
+  --bg-subtle: 27 27 31;
+  --bg-emphasis: 38 38 43;
+  --bg-inverted: 255 77 24;    /* Caleto orange #FF4D18 */
+
+  --bg-info: 23 37 84;
+  --bg-success: 5 46 22;
+  --bg-attention: 67 20 7;
+  --bg-warning: 66 32 6;
+  --bg-error: 69 10 10;
+
+  --border-muted: 27 27 31;
+  --border-subtle: 38 38 43;
+  --border-default: 52 52 58;
+  --border-emphasis: 90 90 99;
+
+  --content-inverted: 255 255 255;
+  --content-muted: 90 90 99;
+  --content-subtle: 163 163 173; /* #A3A3AD */
+  --content-default: 226 226 232;
+  --content-emphasis: 255 255 255;
+
+  --content-info: 147 197 253;
+  --content-success: 134 239 172;
+  --content-attention: 255 77 24;
+  --content-warning: 253 224 71;
+  --content-error: 252 165 165;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b0b0d;
+  color: #f4f4f6;
 }

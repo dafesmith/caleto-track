@@ -1,23 +1,24 @@
+import { BRAND } from "@dub/utils";
 import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Dub",
-    short_name: "Dub",
-    description: "Dub - The Modern Link Attribution Platform",
+    name: BRAND.name,
+    short_name: BRAND.shortName,
+    description: BRAND.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: BRAND.colors.background,
+    theme_color: BRAND.colors.background,
     icons: [
       {
-        src: "https://assets.dub.co/favicons/android-chrome-192x192.png",
+        src: "/caleto/logo-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "https://assets.dub.co/favicons/android-chrome-512x512.png",
+        src: "/caleto/logo-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
