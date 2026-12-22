@@ -1,4 +1,5 @@
 import { getWorkspaceLogoStorageKey } from "@/lib/api/workspaces/workspace-logo";
+import { deleteWorkspaceData } from "@/lib/caleto/delete-workspace-data";
 import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { storage } from "@/lib/storage";
@@ -50,13 +51,19 @@ export async function deleteWorkspace(
       // Delete workspace logo if it's a custom logo stored in R2
       logoKey && storage.delete({ key: logoKey }),
 
-      // Queue the workspace for deletion
-      qstash.publishJSON({
-        url: `${APP_DOMAIN_WITH_NGROK}/api/cron/workspaces/delete`,
-        body: {
-          workspaceId: workspace.id,
-        },
-      }),
+      // Queue the workspace for deletion. Caleto: without QStash, delete
+      // its links (and the rest) right here.
+      process.env.QSTASH_TOKEN
+        ? qstash.publishJSON({
+            url: `${APP_DOMAIN_WITH_NGROK}/api/cron/workspaces/delete`,
+            body: {
+              workspaceId: workspace.id,
+            },
+          })
+        : deleteWorkspaceData(workspace.id).catch((error) => {
+            console.error("[delete workspace]", workspace.id, error);
+            throw error;
+          }),
     ]),
   );
 }
