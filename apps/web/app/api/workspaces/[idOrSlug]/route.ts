@@ -126,7 +126,7 @@ export const PATCH = withWorkspace(
 
       const connections = await apiController.getConnections({
         tenant: workspace.id,
-        product: "Caleto Track",
+        product: "Caleto",
       });
 
       if (connections.length === 0) {

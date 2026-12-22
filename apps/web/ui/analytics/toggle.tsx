@@ -195,7 +195,7 @@ export function AnalyticsToggle({
               ) : (
                 <div className="flex items-center text-lg font-semibold text-neutral-800">
                   <BlurImage
-                    alt={url || "Caleto Track"}
+                    alt={url || "Caleto"}
                     src={
                       url
                         ? `${GOOGLE_FAVICON_URL}${getApexDomain(url)}`

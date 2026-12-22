@@ -9,7 +9,7 @@ export function SupportChatDynamicHeightMessenger() {
       const height = document.body.scrollHeight;
       window.parent.postMessage(
         {
-          originator: "Caleto Track",
+          originator: "Caleto",
           event: "PAGE_HEIGHT",
           data: { height },
         },

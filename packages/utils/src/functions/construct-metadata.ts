@@ -45,7 +45,7 @@ export function constructMetadata({
   return {
     title:
       fullTitle ||
-      (title ? `${title} | ${BRAND.name}` : `${BRAND.name} - Tracked links for campaigns`),
+      (title ? `${title} | ${BRAND.name}` : `${BRAND.name} — ${BRAND.tagline}`),
     description,
     openGraph: {
       title,

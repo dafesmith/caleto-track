@@ -71,7 +71,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
               return false;
             },
           },
-          // Caleto Track: "Domains" page lived in the commercial (ee) folder.
+          // Caleto: "Domains" page lived in the commercial (ee) folder.
         ],
       },
       {
@@ -112,7 +112,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
     title: "Settings",
     backHref: `/${slug}`,
     content: [
-      // Caleto Track: upstream workspace settings pages (General, Billing,
+      // Caleto: upstream workspace settings pages (General, Billing,
       // Domains, Members, Integrations, Security, API Keys, Logs, Tracking,
       // Webhooks, OAuth Apps, Notifications) live in the commercial (ee)
       // folder and are not part of this build. See CALETO-TRACK.md.
@@ -189,7 +189,7 @@ export function AppSidebarNav({
 
   const { canTrackConversions } = getPlanCapabilities(plan);
 
-  // Caleto Track: the "Set up conversion tracking" shortcut pointed at a
+  // Caleto: the "Set up conversion tracking" shortcut pointed at a
   // commercial (ee) page, so it is hidden.
   const AppBottomContent = null;
 

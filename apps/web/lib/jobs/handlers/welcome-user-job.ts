@@ -69,7 +69,7 @@ export const welcomeUserJob = defineJob({
         variant: "marketing",
         to: user.email,
         replyTo: "steven.tey@dub.co",
-        subject: "Welcome to Caleto Track!",
+        subject: "Welcome to Caleto!",
         react: WelcomeEmail({
           email: user.email,
           workspace: user.projects[0].project,

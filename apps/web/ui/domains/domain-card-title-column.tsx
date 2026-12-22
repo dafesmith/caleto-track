@@ -48,7 +48,7 @@ export function DomainCardTitleColumn({
           </a>
           <div className="flex items-center gap-1">
             {primary ? (
-              <Tooltip content="This is the [primary domain](https://caleto.com/track/help/article/how-to-set-primary-domain) that Caleto Track defaults to in the [link builder](https://caleto.com/track/help/article/dub-link-builder) and the [Links API](https://caleto.com/track/docs/concepts/links/introduction).">
+              <Tooltip content="This is the [primary domain](https://caleto.com/track/help/article/how-to-set-primary-domain) that Caleto defaults to in the [link builder](https://caleto.com/track/help/article/dub-link-builder) and the [Links API](https://caleto.com/track/docs/concepts/links/introduction).">
                 <span className="xs:px-3 xs:py-1 flex cursor-help items-center gap-1 rounded-full bg-sky-400/[.15] px-1.5 py-0.5 text-xs font-medium text-sky-600">
                   <Flag2 className="hidden h-3 w-3 sm:block" />
                   Primary

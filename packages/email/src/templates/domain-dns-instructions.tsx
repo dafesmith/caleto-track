@@ -43,14 +43,14 @@ export default function DomainDnsInstructions({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
               DNS configuration for {domain}
             </Heading>
             <Text className="text-sm leading-6 text-black">
               <strong>{senderEmail}</strong> forwarded you the DNS records
-              needed to connect <strong>{domain}</strong> to Caleto Track. Add the
+              needed to connect <strong>{domain}</strong> to Caleto. Add the
               records below to your DNS provider to complete the setup.
             </Text>
 

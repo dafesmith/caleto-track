@@ -82,7 +82,7 @@ function SCIMModal({
         <p className="text-center text-sm text-neutral-500">
           {currentProvider
             ? "Your workspace is currently syncing with your SCIM directory."
-            : "Select a provider to configure directory sync for your Caleto Track workspace."}
+            : "Select a provider to configure directory sync for your Caleto workspace."}
         </p>
       </div>
 

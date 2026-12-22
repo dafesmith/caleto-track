@@ -82,7 +82,7 @@ export const HubSpotSettings = ({
         <div className="space-y-6 p-4">
           <div>
             <p className="mb-4 text-sm leading-normal text-neutral-600">
-              Choose when leads should be tracked in Caleto Track. This determines the
+              Choose when leads should be tracked in Caleto. This determines the
               trigger event for lead attribution.
             </p>
 

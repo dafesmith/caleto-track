@@ -21,7 +21,7 @@ export default function FailedPayment({
     email: "panic@thedis.co",
   },
   workspace = {
-    name: "Caleto Track",
+    name: "Caleto",
     slug: "dub",
     plan: "business",
   },
@@ -41,7 +41,7 @@ export default function FailedPayment({
         : attemptCount == 3
           ? "3rd notice: "
           : "Final notice: "
-  }Your payment for Caleto Track failed`;
+  }Your payment for Caleto failed`;
 
   return (
     <Html>
@@ -51,12 +51,12 @@ export default function FailedPayment({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
               {attemptCount == 2 || attemptCount == 3
                 ? `${attemptCount == 2 ? "2nd" : "3rd"} payment attempt failed`
-                : "Failed Payment for Caleto Track"}
+                : "Failed Payment for Caleto"}
             </Heading>
             <Text className="text-sm leading-6 text-black">
               Hey{user.name ? ` ${user.name}` : ""},
@@ -66,7 +66,7 @@ export default function FailedPayment({
               <code className="text-purple-600">
                 {currencyFormatter(amountDue)}
               </code>{" "}
-              for your Caleto Track workspace{" "}
+              for your Caleto workspace{" "}
               <code className="text-purple-600">{workspace.name}</code>.
             </Text>
             <Text className="text-sm leading-6 text-black">

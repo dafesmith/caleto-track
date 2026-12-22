@@ -37,7 +37,7 @@ export const SSOSignIn = () => {
           setLastUsedAuthMethod("saml");
           await signIn("saml", undefined, {
             tenant: data.workspaceId,
-            product: "Caleto Track",
+            product: "Caleto",
           });
         });
       }}
@@ -52,7 +52,7 @@ export const SSOSignIn = () => {
             <h2 className="text-sm font-medium text-neutral-900">
               Workspace Slug
             </h2>
-            <InfoTooltip content="This is your workspace's unique identifier on Caleto Track. E.g. app.dub.co/acme is 'acme'." />
+            <InfoTooltip content="This is your workspace's unique identifier on Caleto. E.g. app.dub.co/acme is 'acme'." />
           </div>
           <input
             id="slug"

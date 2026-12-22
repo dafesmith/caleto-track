@@ -1,27 +1,30 @@
 /**
- * Caleto Track brand settings — the ONE place to change the product's
- * name, domains, contact details and colours.
+ * Caleto brand settings — the ONE place to change the name, tagline,
+ * domains, contact details and colours of Caleto's client dashboard
+ * (what agencies/clients get when they are onboarded).
  *
- * Caleto Track is based on Dub (https://dub.co), licensed AGPLv3.
+ * This app is based on Dub (https://dub.co), licensed AGPLv3.
  * See LICENSE.md and NOTICE.md at the repo root.
  *
  * Renaming the product later:
- *   1. Change `name` / `shortName` below (logos, page titles, metadata,
+ *   1. Change `name` / `tagline` below (logos, page titles, metadata,
  *      email footers read from here).
- *   2. Run `node scripts/caleto/rename.mjs "Caleto Track" "New Name"` from
+ *   2. Run `node scripts/caleto/rename.mjs "Caleto" "New Name"` from
  *      the repo root to update the plain UI sentences that were swapped
  *      from "Dub" to the product name.
  */
 export const BRAND = {
   /** Full product name, shown in titles, emails and UI copy. */
-  name: "Caleto Track",
+  name: "Caleto",
+  /** Shown after the name in page titles: "Caleto — Campaign links". */
+  tagline: "Campaign links",
   /** Short name, e.g. for the PWA manifest / tight spaces. */
-  shortName: "Track",
+  shortName: "Caleto",
   /** Company that runs this instance. */
   company: "Caleto",
   /** One-line description used in meta tags. */
   description:
-    "Caleto Track: tracked short links for clips and campaigns. See clicks, countries, devices and sales in one place.",
+    "Caleto client dashboard: tracked links for your clips and campaigns. See clicks, countries and devices in one place.",
   /** Placeholder: where the app will be hosted. */
   domain: "track.caleto.com",
   appUrl: "https://track.caleto.com",
@@ -35,7 +38,7 @@ export const BRAND = {
   supportEmail: "support@caleto.com",
   senderEmail: "track@caleto.com",
   /** Source code offer required by AGPLv3 §13 (link to OUR fork once public). */
-  sourceCodeUrl: "https://github.com/dubinc/dub",
+  sourceCodeUrl: "https://github.com/dafesmith/caleto-track",
   upstream: { name: "Dub", url: "https://dub.co", license: "AGPL-3.0" },
   colors: {
     /** Caleto orange (from caleto.com campaigns stylesheet). */

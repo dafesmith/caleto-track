@@ -5,8 +5,8 @@ import { constructMetadata } from "@dub/utils";
 import { UnsubscribeForm } from "./unsubscribe-form";
 
 export const metadata = constructMetadata({
-  title: "Email Preferences – Caleto Track",
-  description: "Manage your email subscription preferences on Caleto Track",
+  title: "Email Preferences – Caleto",
+  description: "Manage your email subscription preferences on Caleto",
   noIndex: true,
 });
 

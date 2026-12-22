@@ -20,7 +20,7 @@ export default async function InvitesPage(props: {
           <EmptyState
             icon={LoadingSpinner}
             title="Verifying Invite"
-            description="Caleto Track is verifying your invite link. This might take a few seconds..."
+            description="Caleto is verifying your invite link. This might take a few seconds..."
           />
         }
       >

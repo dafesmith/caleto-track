@@ -26,14 +26,14 @@ export default function UpgradeEmail({
         <Text style={pStyle}>Hi {name ? name.split(" ")[0] : "there"},</Text>
 
         <Text style={pStyle}>
-          My name is Steven, and I&apos;m the founder of Caleto Track. I wanted to
+          My name is Steven, and I&apos;m the founder of Caleto. I wanted to
           personally reach out to thank you for upgrading to{" "}
-          <strong>Caleto Track {capitalize(plan)}</strong>! Your support means the world
-          to us and helps us continue to build and improve Caleto Track.
+          <strong>Caleto {capitalize(plan)}</strong>! Your support means the world
+          to us and helps us continue to build and improve Caleto.
         </Text>
 
         <Text style={pStyle}>
-          If you have any questions or feedback about Caleto Track, please don&apos;t
+          If you have any questions or feedback about Caleto, please don&apos;t
           hesitate to reach out (you can just reply to this email) – I&apos;m
           always happy to help!
         </Text>
@@ -43,7 +43,7 @@ export default function UpgradeEmail({
           <br />
           Steven – Founder,{" "}
           <Link href="https://caleto.com" style={linkStyle}>
-            Caleto Track
+            Caleto
           </Link>
         </Text>
 

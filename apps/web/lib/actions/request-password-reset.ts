@@ -60,7 +60,7 @@ export const requestPasswordResetAction = actionClient
     ]);
 
     await sendEmail({
-      subject: "Caleto Track: Password reset instructions",
+      subject: "Caleto: Password reset instructions",
       to: email,
       react: ResetPasswordLink({
         email,

@@ -5,7 +5,7 @@ import { AuthMethodsSeparator } from "../auth-methods-separator";
 import { SignUpEmail } from "./signup-email";
 import { SignUpOAuth } from "./signup-oauth";
 
-// Caleto Track: email sign-up by default; add google/github to
+// Caleto: email sign-up by default; add google/github to
 // NEXT_PUBLIC_CALETO_LOGIN_METHODS once OAuth apps are configured.
 type SignUpMethod = "email" | "google" | "github";
 const caletoSignUpMethods = (

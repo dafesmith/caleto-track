@@ -16,7 +16,7 @@ export const LEAD_TRIGGER_EVENT_OPTIONS = [
 
 export const HUBSPOT_DUB_CONTACT_PROPERTIES = [
   {
-    label: "Caleto Track Click ID",
+    label: "Caleto Click ID",
     name: "dub_id",
     type: "string",
     fieldType: "text",
@@ -24,7 +24,7 @@ export const HUBSPOT_DUB_CONTACT_PROPERTIES = [
     formField: true, // Allow the property to be used in a HubSpot form.
   },
   {
-    label: "Caleto Track Link",
+    label: "Caleto Link",
     name: "dub_link",
     type: "string",
     fieldType: "text",

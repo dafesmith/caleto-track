@@ -77,7 +77,7 @@ export const sendOtpAction = actionClient
       }),
 
       sendEmail({
-        subject: "Caleto Track: OTP to verify your account",
+        subject: "Caleto: OTP to verify your account",
         to: email,
         react: VerifyEmail({
           email,

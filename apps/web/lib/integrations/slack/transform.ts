@@ -93,7 +93,7 @@ const linkClickedTemplate = ({ data }: { data: ClickEventWebhookPayload }) => {
         elements: [
           {
             type: "mrkdwn",
-            text: `<${hrefToClicks}|View on Caleto Track>`,
+            text: `<${hrefToClicks}|View on Caleto>`,
           },
         ],
       },
@@ -144,7 +144,7 @@ const leadCreatedTemplate = ({ data }: { data: LeadEventWebhookPayload }) => {
         elements: [
           {
             type: "mrkdwn",
-            text: `View on Caleto Track: ${quickLinks.join(" | ")}`,
+            text: `View on Caleto: ${quickLinks.join(" | ")}`,
           },
         ],
       },
@@ -216,7 +216,7 @@ const saleCreatedTemplate = ({ data }: { data: SaleEventWebhookPayload }) => {
         elements: [
           {
             type: "mrkdwn",
-            text: `View on Caleto Track: ${quickLinks.join(" | ")}`,
+            text: `View on Caleto: ${quickLinks.join(" | ")}`,
           },
         ],
       },

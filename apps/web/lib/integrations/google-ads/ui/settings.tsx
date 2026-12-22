@@ -248,7 +248,7 @@ export const GoogleAdsSettings = ({
               Google Ads account
             </p>
             <p className="mb-4 text-sm leading-normal text-neutral-600">
-              Select the Google Ads account where Caleto Track should upload offline
+              Select the Google Ads account where Caleto should upload offline
               click conversions.
             </p>
             <Controller
@@ -288,7 +288,7 @@ export const GoogleAdsSettings = ({
                 name="leadMappings"
                 control={control}
                 title="Lead events"
-                description="Map Caleto Track lead events to Google Ads conversion actions. Each event name can only be assigned to one conversion action."
+                description="Map Caleto lead events to Google Ads conversion actions. Each event name can only be assigned to one conversion action."
                 conversionActionPlaceholder={
                   isLoadingOptions
                     ? "Loading conversion actions..."
@@ -308,7 +308,7 @@ export const GoogleAdsSettings = ({
                   name="saleMappings"
                   control={control}
                   title="Sale events"
-                  description="Map Caleto Track sale events to Google Ads conversion actions. Each event name can only be assigned to one conversion action."
+                  description="Map Caleto sale events to Google Ads conversion actions. Each event name can only be assigned to one conversion action."
                   conversionActionPlaceholder={
                     isLoadingOptions
                       ? "Loading conversion actions..."
@@ -398,7 +398,7 @@ function EventMappingsSection({
             <FieldLabel src={GOOGLE_ADS_LOGO} alt="Google Ads">
               Conversion action
             </FieldLabel>
-            <FieldLabel src={DUB_LOGO} alt="Caleto Track">
+            <FieldLabel src={DUB_LOGO} alt="Caleto">
               Event names
             </FieldLabel>
           </div>

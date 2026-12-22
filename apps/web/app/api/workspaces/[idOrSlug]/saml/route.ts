@@ -33,7 +33,7 @@ export const GET = withWorkspace(
 
     const connections = await apiController.getConnections({
       tenant: workspace.id,
-      product: "Caleto Track",
+      product: "Caleto",
     });
 
     const response = {
@@ -76,7 +76,7 @@ export const POST = withWorkspace(
       defaultRedirectUrl: `${APP_DOMAIN}/auth/saml`,
       redirectUrl: APP_DOMAIN,
       tenant: workspace.id,
-      product: "Caleto Track",
+      product: "Caleto",
     });
 
     await prisma.project.update({
@@ -106,7 +106,7 @@ export const DELETE = withWorkspace(
 
     const connections = await apiController.getConnections({
       tenant: workspace.id,
-      product: "Caleto Track",
+      product: "Caleto",
     });
 
     const connection = connections.find(

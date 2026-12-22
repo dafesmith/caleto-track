@@ -41,7 +41,7 @@ export function Footer({
         </Text>
       )}
       <Text className="text-[12px] text-neutral-500">
-        Caleto Track Technologies, Inc.
+        Caleto Technologies, Inc.
         <br />
         2261 Market Street STE 5906
         <br />

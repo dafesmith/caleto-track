@@ -57,7 +57,7 @@ export default function BannedLinkPage() {
           )}
         >
           <ButtonLink variant="primary" href="https://track.caleto.com/register">
-            Try Caleto Track today
+            Try Caleto today
           </ButtonLink>
           <LearnMoreButton utmParams={UTM_PARAMS} />
         </div>

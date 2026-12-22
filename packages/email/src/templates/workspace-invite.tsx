@@ -30,15 +30,15 @@ export default function WorkspaceInvite({
   return (
     <Html>
       <Head />
-      <Preview>Join {workspaceName} on Caleto Track</Preview>
+      <Preview>Join {workspaceName} on Caleto</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-medium text-black">
-              Join {workspaceName} on Caleto Track
+              Join {workspaceName} on Caleto
             </Heading>
             {workspaceUser && workspaceUserEmail ? (
               <Text className="text-sm leading-6 text-black">
@@ -50,12 +50,12 @@ export default function WorkspaceInvite({
                   {workspaceUserEmail}
                 </Link>
                 ) has invited you to join the <strong>{workspaceName}</strong>{" "}
-                workspace on Caleto Track!
+                workspace on Caleto!
               </Text>
             ) : (
               <Text className="text-sm leading-6 text-black">
                 You have been invited to join the{" "}
-                <strong>{workspaceName}</strong> workspace on Caleto Track!
+                <strong>{workspaceName}</strong> workspace on Caleto!
               </Text>
             )}
             <Section className="mb-8 mt-8">

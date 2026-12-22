@@ -1,5 +1,5 @@
 /**
- * Caleto Track theme: dark background, Caleto orange accent.
+ * Caleto theme: dark background, Caleto orange accent.
  *
  * Upstream Dub is a light UI built from Tailwind's white/black/neutral
  * classes. Instead of editing hundreds of components, the Caleto build

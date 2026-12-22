@@ -5,7 +5,7 @@ import { Logo } from "./logo";
 import { Wordmark } from "./wordmark";
 
 /**
- * Caleto Track logo for the top nav / sidebar.
+ * Caleto logo for the top nav / sidebar.
  * (Upstream Dub shows a right-click menu here that copies Dub's logo files
  * and links to Dub's brand page; that was removed in the Caleto build.)
  */

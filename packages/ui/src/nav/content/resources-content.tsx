@@ -13,7 +13,7 @@ const COLUMNS = [
   },
   {
     heading: "Company",
-    titles: ["About", "Careers", "Caleto Track Brand"],
+    titles: ["About", "Careers", "Caleto Brand"],
   },
   {
     heading: "Updates",

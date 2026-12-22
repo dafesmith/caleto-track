@@ -1,8 +1,8 @@
 import { BRAND, cn } from "@dub/utils";
 
 /**
- * Caleto Track wordmark: mark + product name. The first word of BRAND.name
- * follows the text colour, the rest is shown in the Caleto orange.
+ * Caleto wordmark: mark + BRAND.name. If the name has several words, the
+ * first follows the text colour and the rest is shown in Caleto orange.
  */
 export function Wordmark({ className }: { className?: string }) {
   const [first, ...rest] = BRAND.name.split(" ");

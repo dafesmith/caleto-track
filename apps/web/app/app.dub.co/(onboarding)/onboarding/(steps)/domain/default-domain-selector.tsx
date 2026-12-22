@@ -30,11 +30,11 @@ export function DefaultDomainSelector() {
           bannerText="Recommended setup"
           bannerVariant="recommended"
           title="Connect a custom domain"
-          description="Already have a domain? Connect it to your Caleto Track workspace."
+          description="Already have a domain? Connect it to your Caleto workspace."
           cta="Connect domain"
           testId={testIds.onboarding.connectDomain}
         />
-        {/* Caleto Track: upstream also offers a free .link domain bought
+        {/* Caleto: upstream also offers a free .link domain bought
             through Dub's registrar account; removed. */}
       </div>
       <div className="mx-auto mt-8 w-full max-w-sm">

@@ -9,7 +9,7 @@ export default function SAMLPage() {
       <EmptyState
         icon={LoadingSpinner}
         title="SAML Authentication"
-        description="Caleto Track is verifying your identity via SAML. This might take a few seconds..."
+        description="Caleto is verifying your identity via SAML. This might take a few seconds..."
       />
       <Suspense>
         <SAMLIDPForm />

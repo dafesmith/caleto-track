@@ -37,18 +37,18 @@ export default function WelcomeEmail({
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Caleto Track</Preview>
+      <Preview>Welcome to Caleto</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-semibold text-black">
-              Welcome to Caleto Track!
+              Welcome to Caleto!
             </Heading>
             <Text className="mb-8 text-sm leading-6 text-neutral-600">
-              Thank you for signing up for Caleto Track! You can now start creating and
+              Thank you for signing up for Caleto! You can now start creating and
               managing short links and track their performance.
             </Text>
 
@@ -93,7 +93,7 @@ export default function WelcomeEmail({
             </Heading>
 
             <Text className="mb-6 mt-0 text-sm leading-6 text-neutral-600">
-              Get familiar with Caleto Track by exploring the platform and features.
+              Get familiar with Caleto by exploring the platform and features.
             </Text>
 
             <Text className="mb-4 text-sm leading-6 text-neutral-600">
@@ -120,7 +120,7 @@ export default function WelcomeEmail({
                 href="https://track.caleto.com/settings/tracking"
                 className="text-neutral-600 underline underline-offset-2"
               >
-                Install the Caleto Track tracking script
+                Install the Caleto tracking script
               </Link>{" "}
               to track conversions from your short links.
             </Text>
@@ -144,7 +144,7 @@ export default function WelcomeEmail({
               >
                 Check out our docs
               </Link>{" "}
-              to learn how to programmatically manage your Caleto Track links.
+              to learn how to programmatically manage your Caleto links.
             </Text>
 
             <Section className="my-8">

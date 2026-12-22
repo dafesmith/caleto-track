@@ -9,8 +9,8 @@ export default function Welcome() {
       <TrackSignup />
       <StepPage
         headingTestId={testIds.onboarding.stepWelcome}
-        title="Welcome to Caleto Track"
-        description="Create short links, track clicks and conversions, and grow your business with Caleto Track."
+        title="Welcome to Caleto"
+        description="Create short links, track clicks and conversions, and grow your business with Caleto."
         className="max-w-sm"
       >
         <NextButton

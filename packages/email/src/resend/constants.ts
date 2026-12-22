@@ -1,5 +1,5 @@
 export const VARIANT_TO_FROM_MAP = {
-  primary: "Caleto Track <system@dub.co>",
-  notifications: "Caleto Track <notifications@mail.dub.co>",
-  marketing: "Steven from Caleto Track <steven@ship.dub.co>",
+  primary: "Caleto <system@dub.co>",
+  notifications: "Caleto <notifications@mail.dub.co>",
+  marketing: "Steven from Caleto <steven@ship.dub.co>",
 };

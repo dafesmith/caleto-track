@@ -102,7 +102,7 @@ function ImportShortModal({
         </div>
         <h3 className="text-lg font-medium">Import Your Short.io Links</h3>
         <p className="text-center text-sm text-neutral-500">
-          Easily import all your existing Short.io links into Caleto Track with just a
+          Easily import all your existing Short.io links into Caleto with just a
           few clicks.
         </p>
       </div>

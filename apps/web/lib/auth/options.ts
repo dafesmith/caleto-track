@@ -100,7 +100,7 @@ export const authOptions: NextAuthOptions = {
 
         sendEmail({
           to: identifier,
-          subject: "Your Caleto Track Login Link",
+          subject: "Your Caleto Login Link",
           react: LoginLink({ url, email: identifier }),
         });
       },
@@ -247,7 +247,7 @@ export const authOptions: NextAuthOptions = {
     // Sign in with email and password
     CredentialsProvider({
       id: "credentials",
-      name: "Caleto Track",
+      name: "Caleto",
       type: "credentials",
       credentials: {
         email: { type: "email" },

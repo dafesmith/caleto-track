@@ -31,7 +31,7 @@ const stageLinks = [
   {
     icon: OfficeBuilding,
     title: "Enterprise",
-    description: "Caleto Track for enterprise scale",
+    description: "Caleto for enterprise scale",
     href: "/enterprise",
   },
   {

@@ -54,7 +54,7 @@ export const RequestSetPassword = () => {
             .{" "}
           </>
         )}
-        You can set a password to use with your Caleto Track account.
+        You can set a password to use with your Caleto account.
       </p>
       <Button
         text="Create account password"

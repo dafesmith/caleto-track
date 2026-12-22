@@ -1,4 +1,4 @@
-// Caleto Track: small replacement for a helper that upstream keeps in the
+// Caleto: small replacement for a helper that upstream keeps in the
 // commercial (ee) folder. Logs a message and returns it as a plain response.
 export function logAndRespond(
   message: string,

@@ -11,7 +11,7 @@ export function IntegrationStatusBadge({
 }) {
   if (projectId === DUB_WORKSPACE_ID) {
     return (
-      <Tooltip content="This is an official integration built and maintained by Caleto Track">
+      <Tooltip content="This is an official integration built and maintained by Caleto">
         <span>
           <DubCraftedShield className="size-4 shrink-0 -translate-y-px" />
         </span>
@@ -33,7 +33,7 @@ export function IntegrationStatusBadge({
                 Verified Integration
               </span>
               <span className="text-sm font-normal text-neutral-600">
-                This integration has been verified by Caleto Track.
+                This integration has been verified by Caleto.
               </span>
             </div>
           </div>
@@ -45,7 +45,7 @@ export function IntegrationStatusBadge({
   }
 
   return (
-    <Tooltip content="Caleto Track hasn't verified this integration. Install it at your own risk.">
+    <Tooltip content="Caleto hasn't verified this integration. Install it at your own risk.">
       <span>
         <CircleWarning
           className="size-4 shrink-0 text-neutral-500"

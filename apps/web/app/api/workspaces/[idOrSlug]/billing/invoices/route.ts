@@ -59,7 +59,7 @@ const getSubscriptionInvoices = async (
       total: invoice.total ?? invoice.amount_due,
       stripeStatus: invoice.status,
       createdAt: new Date(invoice.created * 1000),
-      description: "Caleto Track subscription",
+      description: "Caleto subscription",
       pdfUrl: invoice.invoice_pdf,
     }));
   } catch (error) {
@@ -98,7 +98,7 @@ const getOtherInvoices = async ({
   return invoices.map((invoice) => {
     return {
       ...invoice,
-      description: "Caleto Track domain renewal",
+      description: "Caleto domain renewal",
       pdfUrl: `${APP_DOMAIN}/invoices/${invoice.id}`,
     };
   });

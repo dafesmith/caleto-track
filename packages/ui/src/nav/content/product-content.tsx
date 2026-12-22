@@ -16,7 +16,7 @@ const products = [
         <DubAnalyticsIcon className="size-2.5 text-green-900" />
       </div>
     ),
-    title: "Caleto Track Analytics",
+    title: "Caleto Analytics",
     description: "Powerful analytics delivered instantly.",
     href: "/analytics",
     color: "#36D78F",
@@ -31,7 +31,7 @@ const products = [
         <DubLinksIcon className="size-2.5 text-orange-900" />
       </div>
     ),
-    title: "Caleto Track Links",
+    title: "Caleto Links",
     description: "Short links with superpowers for modern marketing teams.",
     href: "/links",
     color: "#f4950c",
@@ -42,8 +42,8 @@ const products = [
 
 const largeLinks = [
   {
-    title: "Caleto Track Integrations",
-    description: "Connect Caleto Track with your favorite tools",
+    title: "Caleto Integrations",
+    description: "Connect Caleto with your favorite tools",
     href: "/integrations",
     graphic: (
       <div className="absolute -right-6 top-1/2 h-[180px] w-[240px] -translate-y-1/2 [mask-image:linear-gradient(90deg,black_50%,transparent_95%)] dark:opacity-80">
@@ -56,8 +56,8 @@ const largeLinks = [
     ),
   },
   {
-    title: "Caleto Track API & MCP",
-    description: "Connect your agent to Caleto Track",
+    title: "Caleto API & MCP",
+    description: "Connect your agent to Caleto",
     href: "/docs/api-reference/introduction",
     graphic: (
       <div className="absolute -right-4 top-2.5 h-[180px] w-[240px] [mask-image:linear-gradient(90deg,black_50%,transparent_95%)] dark:opacity-60">

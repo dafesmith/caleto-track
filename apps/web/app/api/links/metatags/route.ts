@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         ...metatags,
-        poweredBy: "Caleto Track - The Modern Link Attribution Platform",
+        poweredBy: "Caleto - The Modern Link Attribution Platform",
       },
       {
         headers: {

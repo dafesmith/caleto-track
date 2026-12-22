@@ -230,7 +230,7 @@ const config: Config = {
           900: "#43302b",
         },
 
-        // Caleto Track palette (dark + orange), see caleto-theme.ts
+        // Caleto palette (dark + orange), see caleto-theme.ts
         ...caletoColors,
 
         // Light/dark mode colors

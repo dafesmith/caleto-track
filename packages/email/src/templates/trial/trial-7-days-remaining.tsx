@@ -17,13 +17,13 @@ export default function Trial7DaysRemainingEmail({
     <Html>
       <Head />
       <Preview>
-        Here are some resources to help you get the most out of your Caleto Track trial.
+        Here are some resources to help you get the most out of your Caleto trial.
       </Preview>
       <Body style={bodyStyle}>
         <Text style={pStyle}>Hi {name ? name.split(" ")[0] : "there"},</Text>
 
         <Text style={pStyle}>
-          We're officially halfway through your Caleto Track {capitalize(plan)} trial, so
+          We're officially halfway through your Caleto {capitalize(plan)} trial, so
           I wanted to check in here and see if you need any help – do you have
           any questions or blockers?
         </Text>
@@ -37,11 +37,11 @@ export default function Trial7DaysRemainingEmail({
           <Link href="https://caleto.com/track/docs" style={linkStyle}>
             documentation
           </Link>{" "}
-          to learn more about Caleto Track and our various use cases.
+          to learn more about Caleto and our various use cases.
         </Text>
 
         <Text style={pStyle}>
-          Excited to see how you plan to use Caleto Track! Thank you for giving us a
+          Excited to see how you plan to use Caleto! Thank you for giving us a
           chance 🙏
         </Text>
 
@@ -50,7 +50,7 @@ export default function Trial7DaysRemainingEmail({
           <br />
           Steven – Founder,{" "}
           <Link href="https://caleto.com" style={linkStyle}>
-            Caleto Track
+            Caleto
           </Link>
         </Text>
 

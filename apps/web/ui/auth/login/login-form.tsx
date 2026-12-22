@@ -28,7 +28,7 @@ export const authMethods = [
 
 export type AuthMethod = (typeof authMethods)[number];
 
-// Caleto Track: only email login is on by default. SAML SSO relied on the
+// Caleto: only email login is on by default. SAML SSO relied on the
 // commercial (ee) API and is never offered. Google / GitHub login can be
 // switched on once OAuth apps exist, e.g.
 //   NEXT_PUBLIC_CALETO_LOGIN_METHODS=email,password,google

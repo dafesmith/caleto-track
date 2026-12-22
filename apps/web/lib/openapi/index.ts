@@ -18,12 +18,12 @@ import { trackPaths } from "./track";
 export const document = createDocument({
   openapi: "3.0.3",
   info: {
-    title: "Caleto Track API",
+    title: "Caleto API",
     description:
-      "Caleto Track is the modern link attribution platform for short links and conversion tracking.",
+      "Caleto is the modern link attribution platform for short links and conversion tracking.",
     version: "0.0.1",
     contact: {
-      name: "Caleto Track Support",
+      name: "Caleto Support",
       email: "support@caleto.com",
       url: "https://caleto.com/contact",
     },

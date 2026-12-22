@@ -1,5 +1,7 @@
-import { Footer, Nav, NavMobile } from "@dub/ui";
+import { CaletoPublicFooter, CaletoPublicHeader } from "@/ui/caleto/public-chrome";
 
+// Caleto: public pages use the Caleto header/footer instead of Dub's
+// marketing-site nav and footer.
 export default function ExternalPagesLayout({
   children,
 }: {
@@ -7,10 +9,9 @@ export default function ExternalPagesLayout({
 }) {
   return (
     <div className="flex min-h-screen flex-col justify-between bg-neutral-50/80">
-      <NavMobile />
-      <Nav maxWidthWrapperClassName="max-w-screen-lg lg:px-4 xl:px-0" />
+      <CaletoPublicHeader />
       {children}
-      <Footer className="max-w-screen-lg border-0 bg-transparent lg:px-4 xl:px-0" />
+      <CaletoPublicFooter className="max-w-screen-lg" />
     </div>
   );
 }

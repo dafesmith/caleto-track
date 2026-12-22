@@ -29,7 +29,7 @@ export const AuthLayout = ({
       <div className="flex grow basis-0 flex-col justify-end">
         {showTerms && (
           <p className="px-20 py-8 text-center text-xs font-medium text-neutral-500 md:px-0">
-            By continuing, you agree to Caleto Track&rsquo;s{" "}
+            By continuing, you agree to Caleto&rsquo;s{" "}
             <a
               href="https://caleto.com/legal/terms"
               target="_blank"

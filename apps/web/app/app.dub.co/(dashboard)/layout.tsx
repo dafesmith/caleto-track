@@ -18,7 +18,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <MainNav
           sidebar={AppSidebarNav}
           toolContent={<HelpButton />}
-          // Caleto Track: upstream shows Dub's own product news here.
+          // Caleto: upstream shows Dub's own product news here.
           newsContent={null}
         >
           {children}

@@ -2,8 +2,9 @@ import { getDashboard } from "@/lib/fetchers/get-dashboard";
 import { PlanProps } from "@/lib/types";
 import Analytics from "@/ui/analytics";
 import { AuroraGradient } from "@/ui/shared/aurora-gradient";
-import { Footer, Grid, Nav, NavMobile, ShieldKeyhole, Wordmark } from "@dub/ui";
-import { APP_DOMAIN, BRAND, cn, constructMetadata } from "@dub/utils";
+import { CaletoPublicFooter, CaletoPublicHeader } from "@/ui/caleto/public-chrome";
+import { Grid, ShieldKeyhole, Wordmark } from "@dub/ui";
+import { APP_DOMAIN, cn, constructMetadata } from "@dub/utils";
 import { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -93,12 +94,10 @@ export default async function DashboardPage(props: {
     );
   }
 
-  const domain = data.link?.domain || BRAND.domain;
 
   return (
     <div className="flex min-h-screen flex-col justify-between bg-neutral-50/80">
-      <NavMobile staticDomain={domain} />
-      <Nav staticDomain={domain} />
+      <CaletoPublicHeader />
       <Suspense fallback={<div className="h-screen w-full bg-neutral-50" />}>
         <Analytics
           dashboardProps={{
@@ -117,7 +116,7 @@ export default async function DashboardPage(props: {
           }}
         />
       </Suspense>
-      <Footer staticDomain={domain} />
+      <CaletoPublicFooter />
     </div>
   );
 }

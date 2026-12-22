@@ -74,7 +74,7 @@ export default async function ExpiredLinkPage(props: {
           )}
         >
           <ButtonLink variant="primary" href="https://track.caleto.com/register">
-            Try Caleto Track today
+            Try Caleto today
           </ButtonLink>
           <LearnMoreButton utmParams={UTM_PARAMS} />
         </div>

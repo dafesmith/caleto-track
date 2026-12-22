@@ -61,7 +61,7 @@
   --content-error: 252 165 165;
 }
 
-/* Caleto Track: dark tokens are the default (also for :root). */
+/* Caleto: dark tokens are the default (also for :root). */
 :root,
 .light {
   --bg-default: 11 11 13;      /* #0B0B0D */
@@ -102,7 +102,7 @@ body {
   color: #f4f4f6;
 }
 
-/* Caleto Track: dark form fields (the forms plugin defaults to white) */
+/* Caleto: dark form fields (the forms plugin defaults to white) */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 textarea,
 select {

@@ -1,6 +1,6 @@
 // User-level notification preferences for email communications
 export const NOTIFICATION_PREFERENCE_TYPES = [
-  "dubLinks", // Caleto Track Links product updates on app.dub.co
+  "dubLinks", // Caleto Links product updates on app.dub.co
 ] as const;
 
 export type NotificationPreferenceType =
@@ -28,9 +28,9 @@ export const NOTIFICATION_PREFERENCE_LABELS: Record<
   { title: string; description: string; link: string }
 > = {
   dubLinks: {
-    title: "Caleto Track Links",
+    title: "Caleto Links",
     description:
-      "New Caleto Track Links features and guides on how to manage and track your links",
+      "New Caleto Links features and guides on how to manage and track your links",
     link: "https://dub.co/links",
   },
 };

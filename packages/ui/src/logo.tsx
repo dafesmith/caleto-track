@@ -1,6 +1,6 @@
 import { cn } from "@dub/utils";
 
-/** Caleto Track mark (square). Colours come from BRAND in @dub/utils. */
+/** Caleto mark (square). Colours come from BRAND in @dub/utils. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg
@@ -10,7 +10,7 @@ export function Logo({ className }: { className?: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("h-10 w-10", className)}
-      aria-label="Caleto Track"
+      aria-label="Caleto"
     >
       <rect width="64" height="64" rx="14" fill="#FF4D18" />
       <path
