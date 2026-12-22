@@ -81,7 +81,7 @@ The type check passes with zero errors after these changes.
 
 The API routes behind these (`app/api/domains`, `app/api/workspaces/.../invites`, `app/api/tokens`) are in the open-source part.
 
-**Done (22 Dec):** we now have our own simple settings pages, written from scratch on top of the open-source popups: **General** (name, address, logo, delete), **Domains** (add, DNS instructions, check), **People** (invite, pending invites, remove) and **API keys** (create, delete). They live in `app/app.dub.co/(dashboard)/[slug]/settings/`. Off Vercel, a custom domain counts as verified when its DNS points at `NEXT_PUBLIC_CALETO_DOMAIN_CNAME` or `NEXT_PUBLIC_CALETO_DOMAIN_IP` (`lib/caleto/domain-dns.ts`). New API keys start with `caleto_`.
+**Done (22 Dec):** we now have our own simple settings pages, written from scratch on top of the open-source popups: **General** (name, address, logo, delete), **Domains** (add, DNS instructions, check), **People** (invite, pending invites, remove) and **API keys** (create, delete). They live in `app/app.dub.co/(dashboard)/[slug]/settings/`. Off Vercel, a custom domain counts as verified only when its DNS points at `NEXT_PUBLIC_CALETO_DOMAIN_CNAME` or `NEXT_PUBLIC_CALETO_DOMAIN_IP` **and** it has a TXT record at `_caleto.<domain>` with a code unique to the workspace that added it (`lib/caleto/domain-dns.ts`). Until then its short links show "Link Not Found", so nobody can take over a domain someone else pointed at Caleto. One person can own up to 10 workspaces (`CALETO_MAX_WORKSPACES_PER_USER`). New API keys start with `caleto_`.
 
 ---
 
