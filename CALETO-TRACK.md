@@ -79,7 +79,9 @@ The type check passes with zero errors after these changes.
 2. inviting a client or teammate to a workspace,
 3. creating an API key, if we want the SDK automation in section 6.
 
-The API routes behind these (`app/api/domains`, `app/api/workspaces/.../invites`, `app/api/tokens`) are in the open-source part. Only the screens are missing.
+The API routes behind these (`app/api/domains`, `app/api/workspaces/.../invites`, `app/api/tokens`) are in the open-source part.
+
+**Done (22 Dec):** we now have our own simple settings pages, written from scratch on top of the open-source popups: **General** (name, address, logo, delete), **Domains** (add, DNS instructions, check), **People** (invite, pending invites, remove) and **API keys** (create, delete). They live in `app/app.dub.co/(dashboard)/[slug]/settings/`. Off Vercel, a custom domain counts as verified when its DNS points at `NEXT_PUBLIC_CALETO_DOMAIN_CNAME` or `NEXT_PUBLIC_CALETO_DOMAIN_IP` (`lib/caleto/domain-dns.ts`). New API keys start with `caleto_`.
 
 ---
 
@@ -99,15 +101,7 @@ PATH=$HOME/.nvm/versions/node/v22.22.0/bin:$PATH npx next dev --turbopack --port
 - App: http://localhost:8888
 - Emails (sign-up codes): http://localhost:8025
 - In `.env` use `SMTP_HOST=127.0.0.1` (not `localhost`) and `UPSTASH_REDIS_REST_URL=http://localhost:8079` with the token from the compose file.
-- **New workspaces start on Dub's "free" plan**: 25 new links a month and 1,000 tracked clicks. Clicks are now counted (our click store), so this limit **does** apply. On our own server, lift it with one database command (this keeps the plan name, so no "Business" badge shows):
-
-```sql
-UPDATE Project SET usageLimit=100000000, linksLimit=10000000,
-  domainsLimit=1000, tagsLimit=100000, foldersLimit=1000, usersLimit=1000
-WHERE slug='<workspace-slug>';
-```
-
-(Open question: make this the default for new workspaces in our fork.)
+- **New workspaces get Caleto's limits automatically** (`lib/caleto/limits.ts`): 100M clicks and 1M links a month, 100 domains and 100 people. They are put on Dub's "business" plan internally, which unlocks every link option and the **Viewer** role for clients. No plan name or badge is shown anywhere, and conversion tracking stays off (`lib/plan-capabilities.ts`).
 
 ### What works locally without any accounts
 - Sign up and log in by email (code arrives in Mailhog), create a workspace, create and edit links, folders, tags and UTM templates, and short-link redirects.
@@ -183,7 +177,7 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 ## 7. Open questions
 
 1. **Sales tracking.** It's commercial in Dub. Do we (a) show clicks only, (b) pay Dub for an enterprise licence, or (c) build our own simple "sale" counter later (from scratch, not copied)?
-2. **Missing settings screens** (domains, invites, API keys): we'd build our own simple versions before agencies use it.
+2. ~~Missing settings screens~~: done (General, Domains, People, API keys).
 3. **Custom domains off Vercel.** Hosting on Vercel (Dub's supported route, free/hobby tier is not for commercial use) or a VPS with manual domain setup?
 4. **Analytics storage.** ✅ Decided for now: our own MySQL click store (no outside company holds click data). Revisit only if it gets slow at very high volume.
 5. **Default plan.** Clicks now count towards the free plan's 1,000 limit. Make every new workspace unlimited in our fork instead of running the SQL above?
@@ -192,8 +186,8 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 8. **Guides** in `apps/web/guides/` describe Dub's SDKs and the commercial conversion tracking. Rewrite them or hide them.
 9. **Upstream updates.** Pulling in Dub's future fixes will mean merging around our changes. Keeping the brand in one file and the theme in one file keeps that manageable.
 10. ✅ **Real countries off Vercel** and **click counter**: done (Cloudflare headers, our click store). Without Cloudflare, countries stay "US" until we add the free GeoLite2 lookup.
-11. **"Upgrade plan" button and usage box** in the sidebar still show Dub's plans. Hide them or point them at Caleto's own pricing?
-12. **"Links 0 of 1M"** in the usage box doesn't count new links (Dub's paid job did that). Cosmetic.
+11. ~~"Upgrade plan" button~~: hidden.
+12. ~~"Links 0 of 1M" counter~~: now counts new links straight away.
 13. A short link whose name starts with `caleto/` (e.g. `go.caleto.com/caleto/x`) won't work, because that path is kept for our logo files.
 
 ---
@@ -222,8 +216,10 @@ Earlier screenshots (01–13) are from the first run that day: login and sign-up
 
 **Still not done**
 - Countries are only real behind Cloudflare (or after adding GeoLite2). Locally every click without Cloudflare headers is "US".
-- The sidebar "Upgrade plan" button and "Links 0 of 1M" counter (open questions 11, 12).
-- The missing settings screens (custom domains, invites, API keys) from section 2.
+- AI features: still untested until there is an Anthropic key (section 11).
+- Hosting: not set up (needs your go-ahead; see section 5).
+
+**Fixed and tested 22 Dec (third run):** Upgrade button hidden; settings pages (General rename, Domains add + DNS card, People invite as Viewer with the email arriving from track@caleto.com, API keys created and used to make a link through the API); links counter counts; new workspaces get Caleto limits; clicks still counted after the changes.
 
 ---
 
