@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const DOMAINS_PER_RUN = 50;
+const UNCONFIRMED_GRACE_MS = 72 * 60 * 60 * 1000; // 3 days
 
 function authorized(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -23,7 +24,8 @@ function authorized(req: Request) {
  * ship). Call it every hour with `Authorization: Bearer $CRON_SECRET`:
  * - resets each workspace's monthly usage when its monthly cycle starts
  * - re-checks verified custom domains and switches off any whose DNS no
- *   longer points at us or lost its ownership TXT record
+ *   longer points at us or lost its ownership TXT record (after 3 days if
+ *   DNS keeps failing instead of answering)
  * Safe to call more often: both steps only change what is due.
  */
 export async function GET(req: Request) {
@@ -51,10 +53,13 @@ export async function GET(req: Request) {
     });
   }
 
-  // 2. Re-check verified custom domains (oldest check first)
+  // 2. Re-check verified custom domains (least recently confirmed first).
+  // lastChecked = last time the domain was confirmed valid. A domain that
+  // is definitely invalid is switched off at once; one that can't be checked
+  // (DNS errors) is switched off once it has gone unconfirmed for 3 days.
   const domains = await prisma.domain.findMany({
     where: { verified: true, projectId: { not: null } },
-    select: { id: true, slug: true },
+    select: { id: true, slug: true, lastChecked: true },
     orderBy: { lastChecked: "asc" },
     take: DOMAINS_PER_RUN * 2,
   });
@@ -64,17 +69,24 @@ export async function GET(req: Request) {
 
   let unverified = 0;
   for (const d of toCheck) {
-    const { pointsHere, ownershipProven, transientError } =
+    const { pointsHere, ownershipProven, definitelyInvalid } =
       await checkCaletoDomain(d.slug, d.id);
-    const stillValid = pointsHere && ownershipProven;
-    if (!stillValid && !transientError) unverified++;
-    await prisma.domain.update({
-      where: { id: d.id },
-      data: {
-        lastChecked: new Date(),
-        ...(!stillValid && !transientError && { verified: false }),
-      },
-    });
+    if (pointsHere && ownershipProven) {
+      await prisma.domain.update({
+        where: { id: d.id },
+        data: { lastChecked: new Date() },
+      });
+      continue;
+    }
+    const graceExpired =
+      Date.now() - d.lastChecked.getTime() > UNCONFIRMED_GRACE_MS;
+    if (definitelyInvalid || graceExpired) {
+      unverified++;
+      await prisma.domain.update({
+        where: { id: d.id },
+        data: { verified: false },
+      });
+    }
   }
 
   return NextResponse.json({

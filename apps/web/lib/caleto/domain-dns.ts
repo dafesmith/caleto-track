@@ -30,25 +30,35 @@ export function caletoDomainTxtRecord(domain: string, domainId: string) {
  */
 export async function checkCaletoDomain(domain: string, domainId: string) {
   const txt = caletoDomainTxtRecord(domain, domainId);
-  // "no such record" answers are definite; anything else (timeout, server
-  // failure) is transient and must not switch a working domain off.
-  let transientError = false;
-  const lookup = <T>(p: Promise<T[]>) =>
-    p.catch((error: NodeJS.ErrnoException) => {
-      if (error?.code !== "ENOTFOUND" && error?.code !== "ENODATA") {
-        transientError = true;
-      }
-      return [] as T[];
-    });
-  const [cnames, ips, txtRecords] = await Promise.all([
+  // Each lookup reports whether its answer is definite: records found, or
+  // "no such record". A timeout or server failure is not definite.
+  const lookup = async <T>(p: Promise<T[]>) => {
+    try {
+      return { records: await p, definite: true };
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException)?.code;
+      return {
+        records: [] as T[],
+        definite: code === "ENOTFOUND" || code === "ENODATA",
+      };
+    }
+  };
+  const [cname, a, txtLookup] = await Promise.all([
     lookup(dns.resolveCname(domain)),
     lookup(dns.resolve4(domain)),
     lookup(dns.resolveTxt(txt.domain)),
   ]);
   const target = normalize(DUB_CUSTOM_DOMAIN_CNAME);
   const pointsHere =
-    cnames.some((c) => normalize(c) === target) ||
-    ips.includes(DUB_CUSTOM_DOMAIN_A_RECORD);
-  const ownershipProven = txtRecords.some((r) => r.join("") === txt.value);
-  return { pointsHere, ownershipProven, txt, transientError };
+    cname.records.some((c) => normalize(c) === target) ||
+    a.records.includes(DUB_CUSTOM_DOMAIN_A_RECORD);
+  const ownershipProven = txtLookup.records.some(
+    (r) => r.join("") === txt.value,
+  );
+  // Definitely invalid: the TXT answer is definite and lacks our proof, or
+  // both address answers are definite and neither points here.
+  const definitelyInvalid =
+    (txtLookup.definite && !ownershipProven) ||
+    (cname.definite && a.definite && !pointsHere);
+  return { pointsHere, ownershipProven, txt, definitelyInvalid };
 }

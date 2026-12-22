@@ -22,6 +22,12 @@ export async function maliciousLinkCheck(url: string) {
     return false;
   }
 
+  // Caleto: the AI check runs through Vercel's AI Gateway; skip it when
+  // that isn't available (self-hosted without AI_GATEWAY_API_KEY).
+  if (process.env.VERCEL !== "1" && !process.env.AI_GATEWAY_API_KEY) {
+    return false;
+  }
+
   // run jev check
   try {
     const result = await evaluate({

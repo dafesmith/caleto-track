@@ -12,7 +12,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import LinkInspectorCard from "./card";
 
-export const runtime = "edge";
+// Caleto: Node runtime. On edge, @dub/ui pulls in a browser-only markdown
+// helper that crashes with "document is not defined" when self-hosted.
+export const runtime = "nodejs";
 
 export async function generateMetadata(props: {
   params: Promise<{ domain: string; key: string }>;

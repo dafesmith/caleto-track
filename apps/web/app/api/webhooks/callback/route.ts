@@ -1,3 +1,4 @@
+import { handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { verifyQstashSignature } from "@/lib/cron/verify-qstash";
 import { prisma } from "@/lib/prisma";
 import { recordWebhookEvent } from "@/lib/tinybird/record-webhook-event";
@@ -20,7 +21,11 @@ const searchParamsSchema = z.object({
 // POST /api/webhooks/callback – listen to webhooks status from QStash
 export const POST = async (req: Request) => {
   const rawBody = await req.text();
-  await verifyQstashSignature({ req, rawBody });
+  try {
+    await verifyQstashSignature({ req, rawBody });
+  } catch (error) {
+    return handleAndReturnErrorResponse(error);
+  }
 
   const { url, status, body, sourceBody, sourceMessageId } =
     webhookCallbackSchema.parse(JSON.parse(rawBody));

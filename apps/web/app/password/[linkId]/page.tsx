@@ -9,7 +9,9 @@ import { notFound, redirect } from "next/navigation";
 import PasswordForm from "./form";
 
 export const dynamic = "force-dynamic";
-export const runtime = "edge";
+// Caleto: Node runtime. On edge, @dub/ui pulls in a browser-only markdown
+// helper that crashes with "document is not defined" when self-hosted.
+export const runtime = "nodejs";
 
 const title = "Password Required";
 const description =

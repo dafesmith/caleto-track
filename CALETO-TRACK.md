@@ -322,3 +322,56 @@ The CRM is Twenty (in `/Users/dafe/repos/twenty`). I only read its code, nothing
 **Background work off Vercel (fixed 22 Dec):** Dub runs side jobs with `waitUntil` from `@vercel/functions`, which does nothing outside Vercel. Database updates handed to it never started, so usage counters, webhooks, audit logs and similar silently didn't happen. All 56 uses now go through `lib/caleto/wait-until.ts`, which starts the job itself when not on Vercel.
 
 **Model note:** the code asks for `claude-sonnet-4-6` (and `claude-haiku-4-5` for small jobs). Both are still served. Newer ones exist (`claude-sonnet-5-5`, `claude-haiku-5-5`); switching is a one-line change per feature, but it changes Dub's code, so we left it as is.
+
+---
+
+## 12. Production readiness (22 Dec)
+
+### Use-case test: 41 of 41 pass
+Run against the **production build** (`next build` + `next start`), not the dev server. The script tests through the API and the short-link domain:
+
+| Area | Checked |
+|---|---|
+| Links | create, read, update, search, delete; duplicate name and bad URL rejected; short link is `go.caleto.com/...`; QR is ours |
+| Clicks | counted; same visitor once per hour; bots redirect but aren't counted; query/UTM tags passed on; country and total analytics |
+| Special links | password page, expired link → its expiry URL, archived link, preview page (`+`), bulk create, QR image |
+| Organising | tags, folders, UTM templates; deleting a folder or tag cleans up its links |
+| Custom domains | add, unverified domain serves nothing, TXT ownership record shown, deleting a domain deletes its links |
+| Security | no/bad API key refused, scheduled job needs its secret, background-job and webhook endpoints refuse unsigned calls |
+
+Plus a burst test: 20 different visitors at once → 20 clicks counted.
+
+### Bugs found and fixed while testing
+- **Clicks lost under load.** The database bridge shared one connection between all visitors; with 20 at once only 4 were saved. Each query now gets its own (`lib/planetscale/connection.ts`).
+- **Password-protected links and the link-preview page crashed** (error 500) in the production build. Both now run on the normal Node runtime.
+- **Background jobs never ran without QStash** (a paid Upstash service): folder, tag and domain clean-up and the welcome email. They now run inside the app when QStash isn't set (`lib/jobs/index.ts`).
+- **Those jobs then failed on Tinybird** (Dub's paid analytics). Tinybird is now switched off in one place (`lib/tinybird/client.ts`) unless `CALETO_ANALYTICS=tinybird`.
+- **Background tasks off Vercel** never started (usage counters, logs). Fixed with `lib/caleto/wait-until.ts`.
+- **Security:** the background-job and webhook endpoints skipped their signature check on any non-Vercel server. They now skip it only in local development.
+- **Production build failed** without an Upstash Vector key (Dub's help-chat search). It now loads only when used.
+- **No scheduled jobs existed.** Dub's 11 jobs are commercial code we don't ship. New `/api/caleto/cron`: resets monthly usage on each workspace's cycle day and re-checks verified custom domains every hour, switching off any that no longer point at us (after 3 days if DNS keeps failing).
+- The malware link check (needs Vercel's AI gateway) is skipped instead of erroring on every link.
+
+### Known limits (not needed for launch)
+- **Outgoing webhooks** (sending click events to other apps) need QStash, and there is no screen for them.
+- **Countries** are only real behind Cloudflare (it adds the visitor's country).
+- **Help chat** answers from Dub's docs, so it stays off.
+
+### Go-live checklist (needs your OK: it costs money)
+1. **Server:** one VPS, 2 vCPU / 4 GB (Hetzner CX22-class, about €5–10/month). Install Docker and Node 22.
+2. **Database etc.:** run `apps/web/docker-compose.caleto.yml` on the server (MySQL, Redis, the HTTP bridges). Change the MySQL password from the local one.
+3. **App:** `pnpm install`, `pnpm --filter web build`, then keep `next start` running (systemd or pm2).
+4. **Domains + HTTPS:** put `track.caleto.com` (app) and `go.caleto.com` (short links) on Cloudflare, proxied, pointing at the server. Cloudflare gives HTTPS and visitor countries.
+5. **Settings** (`.env` on the server, never in git):
+   - `NEXTAUTH_SECRET`, `CRON_SECRET`, `ENCRYPTION_KEY`: new random values
+   - `NEXTAUTH_URL` / `NEXT_PUBLIC_APP_DOMAIN`: the real app address
+   - `DATABASE_URL`, `PLANETSCALE_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`: the server's own services
+   - `SMTP_*`: a real mail account (login codes and invites); remove `SMTP_ALLOW_SELF_SIGNED`
+   - `GOOGLE_CLIENT_ID` / `_SECRET`: for Google login (section 9)
+   - `ANTHROPIC_API_KEY`: a **new** key (the test key was pasted in chat)
+   - `NEXT_PUBLIC_CALETO_DOMAIN_CNAME` / `_IP`: where clients point their own domains
+   - Leave out `QSTASH_*`, `TINYBIRD_*`, `UPSTASH_VECTOR_*`
+6. **Scheduled job:** an hourly server cron line:
+   `0 * * * * curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://track.caleto.com/api/caleto/cron`
+7. **Backups:** a daily `mysqldump` copied off the server.
+8. **Smoke test:** sign up, create a link, click it from a phone, check it shows in Analytics.
