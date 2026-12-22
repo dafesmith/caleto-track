@@ -395,3 +395,9 @@ Plus a burst test: 20 different visitors at once → 20 clicks counted.
 5. **Owner:** test it on a phone, then invite the first client.
 
 **Risk to watch:** moving caleto.com's DNS to Cloudflare also moves the WordPress site's records. Copy every existing record first (Cloudflare does this automatically on sign-up) and check the website and email still work before switching.
+
+**Decided 22 Dec:** clients log in at **track.caleto.com**; short links stay on **go.caleto.com**.
+
+**DNS check (22 Dec, read only):** caleto.com is registered at GoDaddy and its DNS is at GoDaddy. The website runs on an AWS server. Email runs on Google Workspace: 5 MX records, plus SPF and Google, Pinterest and recovery TXT records.
+
+**Recommendation: keep DNS at GoDaddy and add two records** (`track` and `go`, both pointing at the new server). This doesn't touch the website or email. HTTPS comes from the server itself (Caddy, free). Visitor countries then come from a free IP-to-country list on the server instead of Cloudflare; that's a small code change to make before launch. Moving everything to Cloudflare would add attack protection, but any record missed in the move could break company email, so it's better as a separate, later step.
