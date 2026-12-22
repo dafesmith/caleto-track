@@ -46,7 +46,7 @@ const updateWorkspaceSchema = createWorkspaceSchema
 
 // GET /api/workspaces/[idOrSlug] – get a specific workspace by id or slug
 export const GET = withWorkspace(
-  async ({ workspace, headers }) => {
+  async ({ workspace, headers, token }) => {
     const domains = await prisma.domain.findMany({
       where: {
         projectId: workspace.id,
@@ -69,6 +69,12 @@ export const GET = withWorkspace(
       {
         ...WorkspaceSchemaExtended.parse({
           ...workspace,
+          // Caleto: the invite link lets anyone join as a member, so only
+          // owners (signed in, not via an API key) get to see it.
+          inviteCode:
+            !token && workspace.users[0]?.role === "owner"
+              ? workspace.inviteCode
+              : null,
           id: prefixWorkspaceId(workspace.id),
           domains,
           flags,

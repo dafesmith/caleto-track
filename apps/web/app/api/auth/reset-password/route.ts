@@ -88,6 +88,7 @@ export async function POST(req: NextRequest) {
         data: {
           passwordHash: await hashPassword(password),
           lockedAt: null, // Unlock the account after a successful password reset
+          invalidLoginAttempts: 0, // Caleto: and start counting again
           ...(!user.emailVerified && { emailVerified: new Date() }), // Mark the email as verified
         },
       }),

@@ -1,5 +1,6 @@
 import { DubApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
+import { assertBackgroundJobsAvailable } from "@/lib/caleto/background-jobs";
 import { qstash } from "@/lib/cron";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { redis } from "@/lib/upstash";
@@ -12,6 +13,8 @@ import { v4 as uuid } from "uuid";
 // POST /api/workspaces/[idOrSlug]/import/csv - create job to import links from CSV file
 export const POST = withWorkspace(
   async ({ req, workspace, session }) => {
+    assertBackgroundJobsAvailable("CSV import");
+
     const formData = await req.formData();
 
     const file = formData.get("file") as File;

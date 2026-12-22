@@ -32,12 +32,14 @@ export const createUserAccountAction = actionClient
     const signupAttemptKey = `signup:attempts:${email}`;
 
     if (shouldApplyRateLimit) {
-      const { remaining: attemptsRemaining } = await ratelimit(
+      // Caleto: count every attempt before checking the code, so parallel
+      // guesses can't all slip in under the limit.
+      const { success } = await ratelimit(
         MAX_OTP_ATTEMPTS,
         OTP_LOCKOUT_DURATION,
-      ).getRemaining(signupAttemptKey);
+      ).limit(signupAttemptKey);
 
-      if (attemptsRemaining <= 0) {
+      if (!success) {
         throw new Error(
           "Too many failed attempts. You have to try again later.",
         );
@@ -54,10 +56,6 @@ export const createUserAccountAction = actionClient
     });
 
     if (!verificationToken) {
-      await ratelimit(MAX_OTP_ATTEMPTS, OTP_LOCKOUT_DURATION).limit(
-        signupAttemptKey,
-      );
-
       throw new Error("Invalid verification code entered.");
     }
 

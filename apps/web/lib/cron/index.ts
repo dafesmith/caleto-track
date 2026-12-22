@@ -1,7 +1,15 @@
 import { Client } from "@upstash/qstash";
 
+// Caleto: with no QSTASH_TOKEN (our server) the client would still send
+// every job, webhook bodies and signatures included, to Upstash, which
+// refuses it. Point it at a closed local port instead, so the call fails
+// on this machine and nothing leaves the server.
+export const QSTASH_BASE_URL = process.env.QSTASH_TOKEN
+  ? process.env.QSTASH_URL || "https://qstash-us-east-1.upstash.io"
+  : "http://127.0.0.1:9";
+
 export const qstash = new Client({
-  baseUrl: process.env.QSTASH_URL || "https://qstash-us-east-1.upstash.io",
+  baseUrl: QSTASH_BASE_URL,
   token: process.env.QSTASH_TOKEN || "",
   ...(process.env.VERCEL_ENV === "preview" && {
     headers: {
@@ -14,7 +22,7 @@ export const qstash = new Client({
 // This is a special client only used for publishWebhookEventToQStash
 // (to avoid forwarding the Vercel automation bypass secret to third party webhook receivers)
 export const qstashWithoutBypass = new Client({
-  baseUrl: process.env.QSTASH_URL || "https://qstash-us-east-1.upstash.io",
+  baseUrl: QSTASH_BASE_URL,
   token: process.env.QSTASH_TOKEN || "",
 });
 

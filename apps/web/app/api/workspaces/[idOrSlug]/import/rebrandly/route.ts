@@ -5,6 +5,7 @@ import { DubApiError } from "@/lib/api/errors";
 import { bulkCreateLinks } from "@/lib/api/links";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
+import { assertBackgroundJobsAvailable } from "@/lib/caleto/background-jobs";
 import { qstash } from "@/lib/cron";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { prisma } from "@/lib/prisma";
@@ -112,6 +113,8 @@ export const PUT = withWorkspace(
 // POST /api/workspaces/[idOrSlug]/import/rebrandly - create job to import links from Rebrandly
 export const POST = withWorkspace(
   async ({ req, workspace, session }) => {
+    assertBackgroundJobsAvailable("Rebrandly import");
+
     const { selectedDomains, importTags, folderId, createdAfter } =
       importRebrandlySchema.parse(await parseRequestBody(req));
 

@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAiActionAllowed } from "@/lib/caleto/ai-action-guard";
 import { anthropic } from "@ai-sdk/anthropic";
 import { createStreamableValue } from "@ai-sdk/rsc";
 import { Output, streamText } from "ai";
@@ -9,6 +10,7 @@ export async function generateCsvMapping(
   fieldColumns: string[],
   firstRows: Record<string, string>[],
 ) {
+  await assertAiActionAllowed("csv-mapping");
   const stream = createStreamableValue();
 
   (async () => {

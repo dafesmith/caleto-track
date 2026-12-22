@@ -5,6 +5,7 @@ import {
   transformLink,
   updateLink,
 } from "@/lib/api/links";
+import { throwIfLinksUsageExceeded } from "@/lib/api/links/usage-checks";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
 import { waitUntil } from "@/lib/caleto/wait-until";
@@ -172,6 +173,9 @@ export const PUT = withWorkspace(
       }
     } else {
       // proceed with /api/links POST logic
+      // Caleto: creating here counts against the plan's links limit too.
+      throwIfLinksUsageExceeded(workspace);
+
       const { link, error, code } = await processLink({
         payload: body,
         workspace,

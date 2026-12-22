@@ -1,9 +1,6 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
-import { throwIfAIUsageExceeded } from "@/lib/api/links/usage-checks";
-import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
+import { reserveAIUsageCredit } from "@/lib/api/links/usage-checks";
 import { withWorkspace } from "@/lib/auth";
-import { waitUntil } from "@/lib/caleto/wait-until";
-import { prisma } from "@/lib/prisma";
 import { anthropic } from "@ai-sdk/anthropic";
 import { streamText } from "ai";
 import * as z from "zod/v4";
@@ -25,7 +22,9 @@ export const POST = withWorkspace(async ({ req, workspace }) => {
       model,
     } = completionSchema.parse(await req.json());
 
-    throwIfAIUsageExceeded(workspace);
+    // Caleto: every call counts (whichever model), reserved atomically
+    // before the call so parallel requests can't go over the limit.
+    await reserveAIUsageCredit(workspace);
 
     const result = streamText({
       model: anthropic(model),
@@ -37,20 +36,6 @@ export const POST = withWorkspace(async ({ req, workspace }) => {
       ],
       maxOutputTokens: 300,
     });
-
-    // only count usage for the sonnet model
-    if (model === "claude-sonnet-4-6") {
-      waitUntil(
-        prisma.project.update({
-          where: { id: normalizeWorkspaceId(workspace.id) },
-          data: {
-            aiUsage: {
-              increment: 1,
-            },
-          },
-        }),
-      );
-    }
 
     return result.toTextStreamResponse();
   } catch (error) {

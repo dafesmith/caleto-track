@@ -6,6 +6,7 @@ import { getLinksForWorkspace } from "@/lib/api/links/get-links-for-workspace";
 import { throwIfClicksUsageExceeded } from "@/lib/api/links/usage-checks";
 import { validateLinksQueryFilters } from "@/lib/api/links/validate-links-query-filters";
 import { withWorkspace } from "@/lib/auth";
+import { assertBackgroundJobsAvailable } from "@/lib/caleto/background-jobs";
 import {
   MEGA_WORKSPACE_LINKS_LIMIT,
   SORTABLE_LINKS_LIMIT,
@@ -47,6 +48,9 @@ export const GET = withWorkspace(
 
     // Process the export in the background if the number of links is greater than MAX_LINKS_TO_EXPORT
     if (linksCount > MAX_LINKS_TO_EXPORT) {
+      assertBackgroundJobsAvailable(
+        `Exporting more than ${MAX_LINKS_TO_EXPORT} links`,
+      );
       await qstash.publishJSON({
         url: `${APP_DOMAIN_WITH_NGROK}/api/cron/export/links`,
         body: {

@@ -1,6 +1,7 @@
 "use server";
 
 import { VALID_ANALYTICS_FILTERS } from "@/lib/analytics/constants";
+import { assertAiActionAllowed } from "@/lib/caleto/ai-action-guard";
 import { analyticsQuerySchema } from "@/lib/zod/schemas/analytics";
 import { anthropic } from "@ai-sdk/anthropic";
 import { createStreamableValue } from "@ai-sdk/rsc";
@@ -51,6 +52,7 @@ Output format: every filter value must use the advanced filtering syntax as a si
 Only include fields that are clearly requested or implied. Omit optional fields when not relevant. For dates use ISO 8601 (e.g. 2024-01-15).`;
 
 export async function generateFilters(prompt: string) {
+  await assertAiActionAllowed("filters");
   const stream = createStreamableValue();
 
   (async () => {

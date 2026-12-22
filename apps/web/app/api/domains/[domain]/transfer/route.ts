@@ -2,6 +2,7 @@ import { getDomainOrThrow } from "@/lib/api/domains/get-domain-or-throw";
 import { transformDomain } from "@/lib/api/domains/transform-domain";
 import { DubApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
+import { assertBackgroundJobsAvailable } from "@/lib/caleto/background-jobs";
 import { qstash } from "@/lib/cron";
 import { prisma } from "@/lib/prisma";
 import { assertRateLimit } from "@/lib/upstash/assert-rate-limit";
@@ -13,6 +14,8 @@ import { NextResponse } from "next/server";
 // POST /api/domains/[domain]/transfer – transfer a domain to another workspace
 export const POST = withWorkspace(
   async ({ req, headers, session, params, workspace }) => {
+    assertBackgroundJobsAvailable("Domain transfer");
+
     const { slug: domain, registeredDomain } = await getDomainOrThrow({
       workspace,
       domain: params.domain,

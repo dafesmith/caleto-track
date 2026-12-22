@@ -24,8 +24,10 @@ import { createId } from "../api/create-id";
 import { isProduction } from "../api/environment";
 import { isSamlEnforcedForEmailDomain } from "../api/workspaces/is-saml-enforced-for-email-domain";
 import {
+  clearExpiredLoginLock,
   exceededLoginAttemptsThreshold,
   incrementLoginAttempts,
+  isLoginLocked,
 } from "./lock-account";
 import { validatePassword } from "./password";
 import { trackDubLead } from "./track-dub-lead";
@@ -281,7 +283,7 @@ export const authOptions: NextAuthOptions = {
           throw new Error("require-saml-sso");
         }
 
-        const user = await prisma.user.findUnique({
+        const found = await prisma.user.findUnique({
           where: { email },
           select: {
             id: true,
@@ -290,13 +292,20 @@ export const authOptions: NextAuthOptions = {
             email: true,
             image: true,
             invalidLoginAttempts: true,
+            lockedAt: true,
             emailVerified: true,
           },
         });
 
-        if (!user || !user.passwordHash) {
+        if (!found || !found.passwordHash) {
           throw new Error("invalid-credentials");
         }
+
+        // Caleto: a lock that has run out no longer blocks the login.
+        const user = {
+          ...found,
+          ...(await clearExpiredLoginLock(found)),
+        };
 
         if (exceededLoginAttemptsThreshold(user)) {
           throw new Error("exceeded-login-attempts");
@@ -304,7 +313,7 @@ export const authOptions: NextAuthOptions = {
 
         const passwordMatch = await validatePassword({
           password,
-          passwordHash: user.passwordHash,
+          passwordHash: found.passwordHash,
         });
 
         if (!passwordMatch) {
@@ -368,7 +377,8 @@ export const authOptions: NextAuthOptions = {
         return false;
       }
 
-      if (user?.lockedAt) {
+      // Caleto: only while the lock is still running (it ends by itself).
+      if (isLoginLocked(user as { lockedAt?: Date | null })) {
         throw new Error("exceeded-login-attempts");
       }
 

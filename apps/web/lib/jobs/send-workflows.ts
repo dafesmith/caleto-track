@@ -1,4 +1,5 @@
 import { logger, toErrorFields } from "@/lib/axiom/server";
+import { QSTASH_BASE_URL } from "@/lib/cron";
 import { APP_DOMAIN_WITH_NGROK, chunk, serializeError } from "@dub/utils";
 import { PublishRequest } from "@upstash/qstash";
 import { Client, TriggerOptions } from "@upstash/workflow";
@@ -7,7 +8,7 @@ import { LAST_ERROR_MAX_LENGTH, QSTASH_BATCH_CHUNK_SIZE } from "./constants";
 import type { PersistableJob, PublishResult } from "./types";
 
 const workflowClient = new Client({
-  baseUrl: process.env.QSTASH_URL || "https://qstash-us-east-1.upstash.io",
+  baseUrl: QSTASH_BASE_URL, // Caleto: local dead end without QStash
   token: process.env.QSTASH_TOKEN || "",
   ...(process.env.VERCEL_ENV === "preview" && {
     headers: {
