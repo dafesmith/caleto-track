@@ -1,7 +1,7 @@
 // Caleto: Stripe billing webhook, with the database, Redis and Stripe API
 // mocked. Signatures are real (Stripe's own test-header helper).
 import Stripe from "stripe";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const SECRET = "whsec_test_caleto";
 process.env.STRIPE_WEBHOOK_SECRET = SECRET;
@@ -63,7 +63,10 @@ vi.mock("@/lib/stripe", async () => {
   };
 });
 
-const { POST } = await import("../../app/api/stripe/webhook/route");
+let POST: (req: Request) => Promise<Response>;
+beforeAll(async () => {
+  ({ POST } = await import("../../app/api/stripe/webhook/route"));
+});
 const signer = new Stripe("sk_test_dummy").webhooks;
 
 let n = 0;
