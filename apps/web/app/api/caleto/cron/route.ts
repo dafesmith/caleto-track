@@ -58,17 +58,31 @@ export async function GET(req: Request) {
   // - lastChecked = last time the domain was confirmed valid; it drives the
   //   3-day grace period for domains whose DNS can't be checked.
   // - updatedAt is bumped on every attempt, whatever the outcome, and the
-  //   queue is ordered by it, so failing domains go to the back and can't
-  //   keep healthy ones from being re-checked.
+  //   rest of the queue is ordered by it, so failing domains go to the back
+  //   and can't keep healthy ones from being re-checked.
   // A domain that is definitely invalid is switched off at once; one that
   // can't be checked is switched off once unconfirmed for 3 days.
-  const domains = await prisma.domain.findMany({
-    where: { verified: true, projectId: { not: null } },
-    select: { id: true, slug: true, lastChecked: true },
+  // Overdue domains (unconfirmed past the grace period) always go first,
+  // ordered by lastChecked, which only this job and a real DNS check
+  // change. updatedAt also moves when a member edits the domain, so on its
+  // own it could be used to dodge re-checks; overdue domains are either
+  // confirmed or switched off here, so the dodge lasts 3 days at most.
+  const select = { id: true, slug: true, lastChecked: true };
+  const baseWhere = { verified: true, projectId: { not: null } };
+  const overdueBefore = new Date(Date.now() - UNCONFIRMED_GRACE_MS);
+  const overdue = await prisma.domain.findMany({
+    where: { ...baseWhere, lastChecked: { lt: overdueBefore } },
+    select,
+    orderBy: { lastChecked: "asc" },
+    take: DOMAINS_PER_RUN * 2,
+  });
+  const rotation = await prisma.domain.findMany({
+    where: { ...baseWhere, lastChecked: { gte: overdueBefore } },
+    select,
     orderBy: { updatedAt: "asc" },
     take: DOMAINS_PER_RUN * 2,
   });
-  const toCheck = domains
+  const toCheck = [...overdue, ...rotation]
     .filter((d) => !isDubDomain(d.slug))
     .slice(0, DOMAINS_PER_RUN);
 
