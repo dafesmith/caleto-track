@@ -1,5 +1,6 @@
 import { cn } from "@dub/utils";
 
+// Caleto: single soft orange glow instead of upstream multicolour band.
 // Two copies of the band drift in opposite directions, so the colors shift as they overlap
 const LAYERS = [
   "animate-aurora [--aurora-direction:90deg]",
@@ -21,7 +22,7 @@ export function AuroraGradient() {
           key={layer}
           className={cn(
             "absolute -top-10 left-[-20%] h-[29px] w-[140%] origin-top blur-[28px] will-change-transform motion-reduce:animate-none",
-            "bg-[linear-gradient(var(--aurora-direction),transparent_0%,#1200D8_14.3%,#F0753C_28.6%,#D3DD92_42.9%,#59824F_57.1%,#2874D7_71.4%,#99C2FF_85.7%,transparent_100%)]",
+            "bg-[linear-gradient(var(--aurora-direction),transparent_0%,#FFD9CC_20%,#FF4D18_50%,#FFD9CC_80%,transparent_100%)] opacity-60",
             layer,
           )}
         />

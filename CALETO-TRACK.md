@@ -186,3 +186,114 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 ---
 
 ## 8. End-to-end test (local)
+
+Run on the Mac with the local stand-ins (MySQL, Redis, Mailhog in Docker), Node 22. Screenshots are in `caleto-shots/`.
+
+| Step | Result | Notes |
+|---|---|---|
+| Sign-up page, login page | **Pass** | White and clean, orange only on buttons, links and logo. "Continue with Google" first, email below. No "Dub" anywhere on screen. |
+| Phone size (375 px wide) | **Pass** for login/sign-up | Fits, no sideways scrolling (`02-login-phone.jpg`). |
+| Sign up with email + one-time code | **Pass** (earlier run) | Code email arrived in Mailhog, subject and body say "Caleto", no "Dub". Sender still shows `noreply@example.com`: needs our own sender set on the mail server (open question 6). |
+| Onboarding: create workspace | **Pass** (earlier run) | Workspace "Caleto Demo Agency". Dub's plan picker and ".link domain" offer no longer appear. |
+| Links dashboard | **Pass** (earlier run) | Loads, Caleto logo and light sidebar (`03-dashboard-light-sidebar.jpg`). |
+| Create a link, open it, see the click, share page | **Not run tonight** | Docker Desktop stopped responding during the session (the database runs in Docker). It was being restarted by the CRM session and did not come back in time. |
+| Analytics charts (countries, devices) | **Can't pass locally** | Needs **Tinybird** (cloud, or the multi-GB Tinybird Local image, which we did not download). Without it the charts stay empty. Also, off Vercel every click is labelled "San Francisco, US" (see section 2). |
+| AI features | **Not run** | No Anthropic key in the keys file (section 11). |
+
+**Fixed during testing:** login page crashed on Node 26 (use Node 22); emails failed to send (mail server address fixed to `127.0.0.1`); the plan-picker step and Dub news feed removed; leftover Dub links and domain text replaced; multicolour glow on login pages changed to a soft Caleto orange.
+
+---
+
+## 9. Turn on Google login
+
+Google is the main login; email (a one-time code by email, or a password) stays as the backup. The app already supports Google, so this is setup only, no code. You do this once, in your own Google account.
+
+**Step by step**
+
+1. Go to **console.cloud.google.com** and create a project, for example "Caleto Login". (Free.)
+2. Open **APIs & Services → OAuth consent screen**.
+   - User type: **External**.
+   - App name: **Caleto**. Support email: yours. Logo: `apps/web/public/caleto/logo-512.png`.
+   - Authorised domain: `caleto.com`.
+   - Scopes: only the basic ones (`email`, `profile`, `openid`). These need no Google review.
+   - Click **Publish app** so any client can sign in, not only test users.
+3. Open **APIs & Services → Credentials → Create credentials → OAuth client ID**.
+   - Application type: **Web application**. Name: "Caleto Track".
+   - **Authorised JavaScript origins:** `https://track.caleto.com` (and `http://localhost:8888` for local testing).
+   - **Authorised redirect URIs:** `https://track.caleto.com/api/auth/callback/google` (and `http://localhost:8888/api/auth/callback/google` for local testing).
+   - Click **Create**. Copy the **Client ID** and **Client secret**.
+4. Put them on the server as environment variables (never in the code or in git):
+   ```
+   GOOGLE_CLIENT_ID=...apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=...
+   NEXTAUTH_URL=https://track.caleto.com
+   ```
+5. Restart the app. The login and sign-up pages now show **Continue with Google** at the top, with email underneath.
+
+**Change the order or turn a method off:** edit `auth.methods` in `packages/utils/src/constants/brand.ts` (for example `["google", "email"]` drops the password option). Google only ever shows when the two env vars are set, so a missing setup never shows a broken button.
+
+**Tested locally:** with dummy Google values set, the login and sign-up pages show "Continue with Google" first and email underneath (screenshots `01`, `02`, `04` in `caleto-shots/`). Email sign-up with a one-time code worked in the earlier run (see section 8). A real Google sign-in needs the real client from step 3, which only you can create.
+
+### Google login or AWS Cognito?
+
+| | Google login (above) | AWS Cognito |
+|---|---|---|
+| Cost | Free | Free up to about 10,000 users a month, then pay per user |
+| Setup | 10 minutes, no code | AWS account, user pool, app client, hosted login page; this app would need a Cognito provider added (small code change) |
+| Who can log in | Anyone with a Google account (most clients) | Anyone you add: Google, email/password, Microsoft and others behind one login page |
+| Where user data lives | Your database | In AWS, plus your database |
+| Good for | Now: simple, clients already have Google | Later, if you want one login page for several apps (see section 10) |
+
+**Recommendation:** Google login now. Look at Cognito only if you later want one login page shared by several tools.
+
+---
+
+## 10. One login for both tools (Caleto Track + Caleto CRM)
+
+The CRM is Twenty (in `/Users/dafe/repos/twenty`). I only read its code, nothing was changed there.
+
+**What each app supports today**
+
+| | Caleto Track (this app) | Caleto CRM (Twenty) |
+|---|---|---|
+| Google login | Yes, free (section 9) | Yes, free (`AUTH_GOOGLE_*` settings) |
+| Email login | Yes | Yes |
+| Company login (OIDC / SAML) | Only in Dub's paid part, removed here | Only in Twenty's paid "Enterprise" part |
+
+**The options**
+
+1. **The same Google login in both (recommended now).** One Google Cloud project, one consent screen called "Caleto". Either one OAuth client with both apps' redirect URLs, or two clients in the same project. Clients sign in to each tool with the same Google account. If they're already signed in to Google, the second tool is one click, no password.
+   - Redirect URL for the CRM: `https://crm.caleto.com/auth/google/redirect` (Twenty's `AUTH_GOOGLE_CALLBACK_URL`).
+   - Each app still keeps its own session, so signing out of one doesn't sign you out of the other.
+2. **Shared cookies on `*.caleto.com`.** Not workable. The two apps use different login systems (NextAuth here, Twenty's own tokens there), so neither can read the other's cookie. Making them share would mean rewriting the login code in both, and it would break every upstream update.
+3. **A shared login server (Authentik or Keycloak, self-hosted, free; or AWS Cognito).** One Caleto login page for everything. Conflicts:
+   - Both apps only accept an outside login server through their **paid enterprise** features (Dub's SAML/OIDC part, Twenty's SSO). Using it needs a licence from both, or our own code for a generic OIDC login in each app.
+   - Adding a generic OIDC login here is a small job (NextAuth supports it). In Twenty it means changing enterprise-licensed code, which we may not do without their licence.
+   - Another server to run and keep secure (Authentik needs about 2 GB RAM).
+4. **Login in front of both (oauth2-proxy / Authentik "forward auth").** One login gate in front of both sites. But each app still asks for its own login behind the gate, so clients log in twice. Only useful as an extra lock, not as single sign-on.
+
+**Recommendation:** use option 1 now (same Google, same consent screen, "Caleto" branding). It's free, needs no code and no licence, and in practice means clients log in with one Google account and one click. Revisit option 3 only if you need sign-out everywhere at once or non-Google company logins; then price the Twenty Enterprise licence against writing an OIDC login for Twenty.
+
+**Done tonight:** the research and this plan. Not done: nothing was switched on in the CRM (that's the caleto-crm session's code), and no Google client exists yet (only you can create it).
+
+---
+
+## 11. AI features
+
+**What the app has** (all use Anthropic's Claude through `ANTHROPIC_API_KEY`):
+
+| Feature | Where in the app | Needs besides the key |
+|---|---|---|
+| AI link titles and descriptions (preview card) | Link builder → preview "Generate" | nothing |
+| AI short-link name suggestion | Link builder → short link "✨" | nothing |
+| AI tag suggestion | Link builder → tags | nothing |
+| AI analytics filters ("clicks from Germany last week") | Analytics → filter box | nothing |
+| AI CSV import column mapping | Import links from CSV | nothing |
+| Support chat bot | Help button | Dub's help-docs search (Upstash Vector) and Dub's support desk (Plain). Not usable for us without our own docs index. Leave off. |
+| Malicious link check | Runs when links are made | Vercel AI Gateway key and a custom model. Leave off; Google Safe Browsing is a free alternative. |
+
+**To turn them on:** add `ANTHROPIC_API_KEY=...` to the server's environment (locally: `apps/web/.env.local`, which git ignores). Nothing else to switch on: the features appear by themselves. A usage limit per workspace applies (`aiLimit`, raised with the same SQL as the link limits in section 3).
+
+**Not tested tonight:** `/Users/dafe/ai-studio/keys.env` has no Anthropic key in it (it has Gemini, fal, ElevenLabs, Vast, Hugging Face, VEED and Comfy keys). The app's AI only talks to Anthropic, so I couldn't test it. To test: add a line `ANTHROPIC_API_KEY=...` to that file, then I (or you) copy it into `apps/web/.env.local` and restart.
+
+**Model note:** the code asks for `claude-sonnet-4-6` (and `claude-haiku-4-5` for small jobs). Both are still served. Newer ones exist (`claude-sonnet-5-5`, `claude-haiku-5-5`); switching is a one-line change per feature, but it changes Dub's code, so we left it as is.
