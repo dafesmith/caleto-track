@@ -6,7 +6,7 @@ import { FeaturesSection } from "@/ui/placeholders/features-section";
 import { Hero } from "@/ui/placeholders/hero";
 import { LearnMoreButton } from "@/ui/placeholders/learn-more-button";
 import { GlobeSearch } from "@dub/ui";
-import { cn, constructMetadata } from "@dub/utils";
+import { cn, constructMetadata, DUB_THUMBNAIL } from "@dub/utils";
 import { redirect } from "next/navigation";
 
 export const revalidate = false; // cache indefinitely
@@ -15,7 +15,7 @@ export const metadata = constructMetadata({
   title: "Link Not Found",
   description:
     "This link does not exist on Caleto. Please check the URL and try again.",
-  image: "https://assets.dub.co/misc/notfoundlink.jpg",
+  image: DUB_THUMBNAIL,
   noIndex: true,
 });
 
@@ -63,7 +63,8 @@ export default async function NotFoundLinkPage(props: {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:10px] [animation-delay:200ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            This link does not exist on Caleto. Please check the URL and try again.
+            This link does not exist on Caleto. Please check the URL and try
+            again.
           </p>
         </div>
 
@@ -73,7 +74,10 @@ export default async function NotFoundLinkPage(props: {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          <ButtonLink variant="primary" href="https://track.caleto.com/register">
+          <ButtonLink
+            variant="primary"
+            href="https://track.caleto.com/register"
+          >
             Try Caleto today
           </ButtonLink>
           <LearnMoreButton utmParams={UTM_PARAMS} />

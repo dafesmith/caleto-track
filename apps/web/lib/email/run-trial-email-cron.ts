@@ -4,7 +4,7 @@ import {
   getTrialEmailSubject,
 } from "@/lib/email/trial-email-schedule";
 import { sendBatchEmail as defaultSendBatchEmail } from "@dub/email";
-import { chunk, log } from "@dub/utils";
+import { BRAND, chunk, log } from "@dub/utils";
 import type { PrismaClient } from "@prisma/client";
 import { createHash } from "crypto";
 
@@ -137,7 +137,7 @@ export async function runTrialEmailCron({
     for (const type of due) {
       const payloads = recipients.map((recipient) => ({
         to: recipient.email,
-        replyTo: "steven.tey@dub.co",
+        replyTo: BRAND.supportEmail,
         subject: getTrialEmailSubject({
           type,
           companyName: workspace.name,

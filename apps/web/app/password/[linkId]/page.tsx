@@ -2,7 +2,12 @@ import { prismaEdge } from "@/lib/prisma/edge";
 import { Lock } from "@/ui/shared/icons";
 import { NewBackground } from "@/ui/shared/new-background";
 import { BlurImage, Wordmark } from "@dub/ui";
-import { constructMetadata, createHref, isDubDomain } from "@dub/utils";
+import {
+  constructMetadata,
+  createHref,
+  DUB_THUMBNAIL,
+  isDubDomain,
+} from "@dub/utils";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -16,7 +21,7 @@ export const runtime = "nodejs";
 const title = "Password Required";
 const description =
   "This link is password protected. Enter the password to view it.";
-const image = "https://assets.dub.co/misc/password-protected.png";
+const image = DUB_THUMBNAIL;
 
 export async function generateMetadata(props: {
   params: Promise<{ linkId: string }>;

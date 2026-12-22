@@ -14,7 +14,7 @@ import {
   Tag,
   Users,
 } from "@dub/ui/icons";
-import { isWorkspaceBillingTrialActive } from "@dub/utils";
+import { BRAND, isWorkspaceBillingTrialActive } from "@dub/utils";
 import { Session } from "next-auth";
 import { useSession } from "next-auth/react";
 import { useParams, usePathname } from "next/navigation";
@@ -38,7 +38,7 @@ const NAV_GROUPS: SidebarNavGroups<SidebarNavData> = ({ slug, pathname }) => [
     name: "Short Links",
     description:
       "Create, organize, and measure the performance of your short links.",
-    learnMoreHref: "https://dub.co/links",
+    learnMoreHref: BRAND.websiteUrl,
     icon: Compass,
     href: slug ? `/${slug}/links` : "/links",
     active: pathname.startsWith(`/${slug}/links`),

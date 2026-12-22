@@ -1,3 +1,5 @@
+import { BRAND } from "@dub/utils";
+
 // User-level notification preferences for email communications
 export const NOTIFICATION_PREFERENCE_TYPES = [
   "dubLinks", // Caleto Links product updates on app.dub.co
@@ -31,6 +33,6 @@ export const NOTIFICATION_PREFERENCE_LABELS: Record<
     title: "Caleto Links",
     description:
       "New Caleto Links features and guides on how to manage and track your links",
-    link: "https://dub.co/links",
+    link: BRAND.websiteUrl,
   },
 };

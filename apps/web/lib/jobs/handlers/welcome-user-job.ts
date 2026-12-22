@@ -2,7 +2,7 @@ import { generateUnsubscribeToken } from "@/lib/email/unsubscribe-token";
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@dub/email";
 import WelcomeEmail from "@dub/email/templates/welcome-email";
-import { APP_DOMAIN } from "@dub/utils";
+import { APP_DOMAIN, BRAND } from "@dub/utils";
 import * as z from "zod/v4";
 import { defineJob } from "../index";
 
@@ -68,7 +68,7 @@ export const welcomeUserJob = defineJob({
       await sendEmail({
         variant: "marketing",
         to: user.email,
-        replyTo: "steven.tey@dub.co",
+        replyTo: BRAND.supportEmail,
         subject: "Welcome to Caleto!",
         react: WelcomeEmail({
           email: user.email,

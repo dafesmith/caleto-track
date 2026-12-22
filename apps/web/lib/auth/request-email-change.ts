@@ -2,6 +2,7 @@ import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@dub/email";
 import ConfirmEmailChange from "@dub/email/templates/confirm-email-change";
+import { BRAND } from "@dub/utils";
 import { randomBytes } from "crypto";
 import { hashToken } from ".";
 import { DubApiError } from "../api/errors";
@@ -53,8 +54,7 @@ export const requestEmailChange = async ({
   if (isAccountTooNew) {
     throw new DubApiError({
       code: "forbidden",
-      message:
-        "This action is temporarily unavailable for your account. Please try again later or contact support at dub.co/support",
+      message: `This action is temporarily unavailable for your account. Please try again later or contact support at ${BRAND.contactUrl}`,
     });
   }
 
@@ -71,8 +71,7 @@ export const requestEmailChange = async ({
   if (!allowEmailChange) {
     throw new DubApiError({
       code: "bad_request",
-      message:
-        "Invalid email address – please use your work email instead. If you think this is a mistake, please contact us at dub.co/support",
+      message: `This email address can't be used. If you think this is a mistake, please contact us at ${BRAND.contactUrl}`,
     });
   }
 

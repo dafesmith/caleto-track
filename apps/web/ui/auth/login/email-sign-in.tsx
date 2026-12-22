@@ -137,7 +137,7 @@ export const EmailSignIn = ({ next }: { next?: string }) => {
         {authMethod === "email" && (
           <label>
             <span className="text-content-emphasis mb-2 block text-sm font-medium leading-none">
-              Work email
+              Email
             </span>
             <input
               id="email"

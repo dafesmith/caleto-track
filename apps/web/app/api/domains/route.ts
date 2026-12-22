@@ -15,7 +15,7 @@ import {
   createDomainBodySchemaExtended,
   getDomainsQuerySchemaExtended,
 } from "@/lib/zod/schemas/domains";
-import { combineWords, DEFAULT_LINK_PROPS, nanoid } from "@dub/utils";
+import { BRAND, combineWords, DEFAULT_LINK_PROPS, nanoid } from "@dub/utils";
 import { Link, Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -185,8 +185,7 @@ export const POST = withWorkspace(
         if (slug.endsWith(".dub.link")) {
           throw new DubApiError({
             code: "forbidden",
-            message:
-              "You are not allowed to claim a .dub.link subdomain. Please contact support if you think this is an error: dub.co/support",
+            message: `You are not allowed to claim a .dub.link subdomain. Please contact support if you think this is an error: ${BRAND.contactUrl}`,
           });
         }
 
