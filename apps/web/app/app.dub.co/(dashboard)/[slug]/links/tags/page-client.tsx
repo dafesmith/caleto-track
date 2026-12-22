@@ -75,7 +75,7 @@ export default function WorkspaceTagsClient() {
             </>
           }
           addButton={<AddTagButton />}
-          learnMoreHref="https://dub.co/help/article/how-to-use-tags"
+          learnMoreHref="https://caleto.com/track/help/article/how-to-use-tags"
         />
       ) : (
         <>

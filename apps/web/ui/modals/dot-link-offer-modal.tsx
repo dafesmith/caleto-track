@@ -70,7 +70,7 @@ function DotLinkOfferModal({
                 >
                   1-year free .link domain
                 </a>{" "}
-                on Dub.
+                on Caleto Track.
               </p>
               <div className="mt-6 rounded-xl border border-neutral-100 bg-neutral-50 p-4">
                 <RegisterDomainForm
@@ -100,7 +100,7 @@ function DotLinkOfferModal({
           <p className="mt-6 text-pretty text-center text-xs text-neutral-500">
             By claiming your .link domain, you agree to our{" "}
             <a
-              href="https://dub.co/help/article/free-dot-link-domain#terms-and-conditions"
+              href="https://caleto.com/track/help/article/free-dot-link-domain#terms-and-conditions"
               target="_blank"
               className="underline transition-colors hover:text-neutral-700"
             >

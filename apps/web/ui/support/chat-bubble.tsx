@@ -46,12 +46,12 @@ export function SupportChatBubble() {
               <div className="flex items-center gap-2.5">
                 <img
                   src="https://assets.dub.co/misc/dub-avatar.svg"
-                  alt="Dub Support"
+                  alt="Caleto Track Support"
                   className="size-7 rounded-full"
                   draggable={false}
                 />
                 <p className="text-sm font-semibold leading-none text-white">
-                  Dub Support
+                  Caleto Track Support
                 </p>
               </div>
 

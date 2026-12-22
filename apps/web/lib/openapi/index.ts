@@ -18,14 +18,14 @@ import { trackPaths } from "./track";
 export const document = createDocument({
   openapi: "3.0.3",
   info: {
-    title: "Dub API",
+    title: "Caleto Track API",
     description:
-      "Dub is the modern link attribution platform for short links and conversion tracking.",
+      "Caleto Track is the modern link attribution platform for short links and conversion tracking.",
     version: "0.0.1",
     contact: {
-      name: "Dub Support",
-      email: "support@dub.co",
-      url: "https://dub.co/support",
+      name: "Caleto Track Support",
+      email: "support@caleto.com",
+      url: "https://caleto.com/contact",
     },
     license: {
       name: "AGPL-3.0 license",

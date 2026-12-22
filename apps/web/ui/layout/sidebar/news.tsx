@@ -275,7 +275,7 @@ function NewsCard({
         <div className="relative mt-3 aspect-[16/9] w-full shrink-0 overflow-hidden rounded border border-neutral-200 bg-neutral-100">
           {image && (
             <Link
-              href={href || "https://dub.co"}
+              href={href || "https://caleto.com"}
               target="_blank"
               className="absolute inset-0"
               onClick={(e) => {
@@ -307,7 +307,7 @@ function NewsCard({
         >
           <div className="flex items-center justify-between pt-3 text-xs">
             <Link
-              href={href || "https://dub.co"}
+              href={href || "https://caleto.com"}
               target="_blank"
               className="font-medium text-neutral-700 transition-colors duration-75 hover:text-neutral-900"
             >

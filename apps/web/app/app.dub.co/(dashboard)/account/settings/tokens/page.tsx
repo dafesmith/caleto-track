@@ -24,7 +24,7 @@ export default function TokensPage() {
       titleInfo={{
         title:
           "These API keys allow other apps to access your account. Use it with caution – do not share your API key with others, or expose it in the browser or other client-side code",
-        href: "https://dub.co/docs/api-reference/tokens",
+        href: "https://caleto.com/track/docs/api-reference/tokens",
       }}
     >
       <PageWidthWrapper>
@@ -32,7 +32,7 @@ export default function TokensPage() {
           User API Keys have been replaced by Workspace API Keys. We recommend
           creating a new{" "}
           <a
-            href="https://dub.co/docs/api-reference/tokens"
+            href="https://caleto.com/track/docs/api-reference/tokens"
             target="_blank"
             className="font-medium underline underline-offset-2 transition-colors hover:text-neutral-800"
           >

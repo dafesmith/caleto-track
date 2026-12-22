@@ -45,7 +45,7 @@ function SAMLModal({
         </div>
         <h3 className="text-lg font-medium">Configure SAML</h3>
         <p className="text-center text-sm text-neutral-500">
-          Select a provider to configure SAML for your Dub workspace.
+          Select a provider to configure SAML for your Caleto Track workspace.
         </p>
       </div>
 
@@ -112,7 +112,7 @@ function SAMLModal({
             </select>
             {currentProvider ? (
               <a
-                href={`https://dub.co/help/article/${selectedProvider}-saml`}
+                href={`https://caleto.com/track/help/article/${selectedProvider}-saml`}
                 target="_blank"
                 className="ml-2 mt-2 block text-sm text-neutral-500 underline"
               >
@@ -120,7 +120,7 @@ function SAMLModal({
               </a>
             ) : (
               <a
-                href="https://dub.co/help/category/saml-sso"
+                href="https://caleto.com/track/help/category/saml-sso"
                 target="_blank"
                 className="ml-2 mt-2 block text-sm text-neutral-500 underline"
               >
@@ -137,7 +137,7 @@ function SAMLModal({
                     {currentProvider.samlModalCopy}
                   </h2>
                   <InfoTooltip
-                    content={`Your ${currentProvider.samlModalCopy} is the URL to your SAML provider's metadata. [Learn more.](https://dub.co/help/article/${selectedProvider}-saml)`}
+                    content={`Your ${currentProvider.samlModalCopy} is the URL to your SAML provider's metadata. [Learn more.](https://caleto.com/track/help/article/${selectedProvider}-saml)`}
                   />
                 </div>
                 <label
@@ -188,7 +188,7 @@ function SAMLModal({
                     {currentProvider.samlModalCopy}
                   </h2>
                   <InfoTooltip
-                    content={`Your ${currentProvider.samlModalCopy} is the URL to your SAML provider's metadata. [Learn more.](https://dub.co/help/article/${selectedProvider}-saml#step-4-copy-the-metadata-url)`}
+                    content={`Your ${currentProvider.samlModalCopy} is the URL to your SAML provider's metadata. [Learn more.](https://caleto.com/track/help/article/${selectedProvider}-saml#step-4-copy-the-metadata-url)`}
                   />
                 </div>
                 <input

@@ -95,7 +95,7 @@ export function SuccessPageClient({
         </h1>
         <MarkdownDescription className="mt-2 text-pretty text-center text-base text-neutral-500">
           Now you have one central, organized place to create and [manage all
-          your short links](https://dub.co/help/category/link-management).
+          your short links](https://caleto.com/track/help/category/link-management).
         </MarkdownDescription>
         <div className="mt-4 w-full">
           <Button
@@ -135,7 +135,7 @@ export function SuccessPageClient({
             {
               icon: Hyperlink,
               title: "Create a short link",
-              description: "Create your first Dub short link",
+              description: "Create your first Caleto Track short link",
               href: `/${workspace.slug}/links?newLink=true`,
               cta: "Create",
             },
@@ -265,21 +265,21 @@ export function SuccessPageClient({
               icon: CircleQuestion,
               title: "Help center",
               description: "Answers to your questions",
-              href: "https://dub.co/help",
+              href: "https://caleto.com/track/help",
               cta: "Read",
             },
             {
               icon: Book2,
               title: "Docs",
               description: "Platform documentation",
-              href: "https://dub.co/docs",
+              href: "https://caleto.com/track/docs",
               cta: "Learn",
             },
             {
               icon: Msg,
               title: "Support",
               description: "Product support or help requests",
-              href: "https://dub.co/contact/support",
+              href: "https://caleto.com/contact/support",
               cta: "Chat",
             },
           ].map(({ icon: Icon, title, description, href, cta }) => (

@@ -13,7 +13,7 @@ export function HelpButton({
 
   return (
     <a
-      href="https://dub.co/contact/support"
+      href="https://caleto.com/contact/support"
       target="_blank"
       aria-label="Help"
       onPointerEnter={() => setHovered(true)}

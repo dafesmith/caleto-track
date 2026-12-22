@@ -17,31 +17,31 @@ export default function Trial7DaysRemainingEmail({
     <Html>
       <Head />
       <Preview>
-        Here are some resources to help you get the most out of your Dub trial.
+        Here are some resources to help you get the most out of your Caleto Track trial.
       </Preview>
       <Body style={bodyStyle}>
         <Text style={pStyle}>Hi {name ? name.split(" ")[0] : "there"},</Text>
 
         <Text style={pStyle}>
-          We're officially halfway through your Dub {capitalize(plan)} trial, so
+          We're officially halfway through your Caleto Track {capitalize(plan)} trial, so
           I wanted to check in here and see if you need any help – do you have
           any questions or blockers?
         </Text>
 
         <Text style={pStyle}>
           If you haven't already, please check out our{" "}
-          <Link href="https://dub.co/help" style={linkStyle}>
+          <Link href="https://caleto.com/track/help" style={linkStyle}>
             help center
           </Link>{" "}
           and{" "}
-          <Link href="https://dub.co/docs" style={linkStyle}>
+          <Link href="https://caleto.com/track/docs" style={linkStyle}>
             documentation
           </Link>{" "}
-          to learn more about Dub and our various use cases.
+          to learn more about Caleto Track and our various use cases.
         </Text>
 
         <Text style={pStyle}>
-          Excited to see how you plan to use Dub! Thank you for giving us a
+          Excited to see how you plan to use Caleto Track! Thank you for giving us a
           chance 🙏
         </Text>
 
@@ -49,15 +49,15 @@ export default function Trial7DaysRemainingEmail({
           Best,
           <br />
           Steven – Founder,{" "}
-          <Link href="https://dub.co" style={linkStyle}>
-            Dub.co
+          <Link href="https://caleto.com" style={linkStyle}>
+            Caleto Track
           </Link>
         </Text>
 
         <Text style={footerStyle}>
           If you&apos;d like me to stop sending you emails, please{" "}
           <Link
-            href="https://app.dub.co/account/settings"
+            href="https://track.caleto.com/account/settings"
             style={footerLinkStyle}
           >
             click here

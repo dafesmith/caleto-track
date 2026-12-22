@@ -1,5 +1,5 @@
 import { getSearchParams } from "@dub/utils";
-import { logAndRespond } from "app/(ee)/api/cron/utils";
+import { logAndRespond } from "./log-and-respond";
 import { ErrorCodes } from "../api/error-codes";
 import { DubApiError } from "../api/errors";
 import { logger, withAxiomBodyLog } from "../axiom/server";

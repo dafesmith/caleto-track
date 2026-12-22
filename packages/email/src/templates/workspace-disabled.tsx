@@ -44,28 +44,28 @@ export default function WorkspaceDisabled({
     full: true,
   });
 
-  const upgradeUrl = `https://app.dub.co/${slug}/settings/billing/upgrade?plan=advanced&planPeriod=yearly`;
+  const upgradeUrl = `https://track.caleto.com/${slug}/settings/billing/upgrade?plan=advanced&planPeriod=yearly`;
 
   return (
     <Html>
       <Head />
       <Preview>
-        Your Dub workspace, {name} has used {percentage}% of its events limit
+        Your Caleto Track workspace, {name} has used {percentage}% of its events limit
         and has been disabled.
       </Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
-              Your Dub workspace has been disabled
+              Your Caleto Track workspace has been disabled
             </Heading>
             <Text className="text-sm leading-6 text-black">
-              Your Dub workspace,{" "}
+              Your Caleto Track workspace,{" "}
               <Link
-                href={`https://app.dub.co/${slug}`}
+                href={`https://track.caleto.com/${slug}`}
                 className="text-black underline"
               >
                 <strong>{name}</strong>
@@ -74,7 +74,7 @@ export default function WorkspaceDisabled({
               included in the {capitalize(plan)} plan, which is in violation of
               our{" "}
               <Link
-                href="https://dub.co/legal/terms"
+                href="https://caleto.com/legal/terms"
                 className="font-semibold text-black underline"
               >
                 fair use policy

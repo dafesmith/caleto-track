@@ -61,8 +61,8 @@ const resendEmailForOptions = (
     subject: `${subject}${isPreviewEnv && gitBranch ? ` [${gitBranch}]` : ""}`,
     bcc,
     // if replyTo is set to "noreply@dub.co", don't set replyTo
-    // else set it to the value of replyTo or fallback to support@dub.co
-    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || "support@dub.co" }),
+    // else set it to the value of replyTo or fallback to support@caleto.com
+    ...(replyTo === "noreply" ? {} : { replyTo: replyTo || "support@caleto.com" }),
     scheduledAt,
     tags,
     ...(variant === "marketing"
@@ -70,7 +70,7 @@ const resendEmailForOptions = (
           headers: {
             ...(headers || {}),
             "List-Unsubscribe":
-              unsubscribeUrl || "https://app.dub.co/account/settings",
+              unsubscribeUrl || "https://track.caleto.com/account/settings",
           },
         }
       : headers && { headers }),

@@ -40,7 +40,7 @@ export function createSupportTicketTool(options: CreateSupportTicketOptions) {
               ? `(${imageCount} image${imageCount === 1 ? "" : "s"} attached)`
               : "";
           const body = [text, imageNote].filter(Boolean).join(" ");
-          return `${msg.role === "user" ? "User" : "Dub Support"}: ${body}`;
+          return `${msg.role === "user" ? "User" : "Caleto Track Support"}: ${body}`;
         })
         .join("\n\n");
 
@@ -118,7 +118,7 @@ export function createSupportTicketTool(options: CreateSupportTicketOptions) {
         return {
           success: false,
           message:
-            "Failed to create support ticket. Please try again or email support@dub.co.",
+            "Failed to create support ticket. Please try again or email support@caleto.com.",
         };
       }
     },

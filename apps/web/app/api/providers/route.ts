@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
           provider: "short",
         });
       }
-      if (headers.poweredBy?.includes("Dub")) {
+      if (headers.poweredBy?.includes("Caleto Track")) {
         return NextResponse.json({
           provider: "dub",
         });

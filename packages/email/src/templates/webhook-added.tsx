@@ -41,19 +41,19 @@ export default function WebhookAdded({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-medium text-black">
               New webhook added
             </Heading>
             <Text className="text-sm leading-6 text-black">
               Webhook with the name <strong>{webhook.name}</strong> has been
-              added to your Dub workspace {workspace.name}.
+              added to your Caleto Track workspace {workspace.name}.
             </Text>
             <Section className="mb-8 mt-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href={`https://app.dub.co/${workspace.slug}/settings/webhooks`}
+                href={`https://track.caleto.com/${workspace.slug}/settings/webhooks`}
               >
                 View Webhook
               </Link>
@@ -61,7 +61,7 @@ export default function WebhookAdded({
             <Text className="text-sm leading-6 text-black">
               If you did not create this webhook, you can{" "}
               <Link
-                href={`https://app.dub.co/${workspace.slug}/settings/webhooks`}
+                href={`https://track.caleto.com/${workspace.slug}/settings/webhooks`}
                 className="text-black underline"
               >
                 <strong>delete this webhook</strong>

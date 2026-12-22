@@ -198,7 +198,7 @@ export default async function DeepLinkPreviewPage(props: {
           {!hidePoweredByBadge && (
             <div className="flex justify-center">
               <Link
-                href="https://dub.co/docs/concepts/deep-links/quickstart"
+                href="https://caleto.com/track/docs/concepts/deep-links/quickstart"
                 target="_blank"
                 className={cn(
                   "flex items-center gap-1 whitespace-nowrap text-sm font-medium text-neutral-900",

@@ -22,13 +22,13 @@ export function FeaturesSection({
     <div className="mt-20">
       <div className="mx-auto w-full max-w-xl px-4 text-center">
         <div className="mx-auto flex h-7 w-fit items-center rounded-full border border-neutral-200 bg-white px-4 text-xs text-neutral-800">
-          What is Dub?
+          What is Caleto Track?
         </div>
         <h2 className="font-display mt-2 text-balance text-3xl font-medium text-neutral-900">
           Powerful features for modern marketing teams
         </h2>
         <p className="mt-3 text-pretty text-lg text-neutral-500">
-          Dub is more than just a link shortener. We've built a suite of
+          Caleto Track is more than just a link shortener. We've built a suite of
           powerful features that gives you marketing superpowers.
         </p>
       </div>
@@ -36,7 +36,7 @@ export function FeaturesSection({
         <div className="contents divide-neutral-200 max-sm:divide-y sm:divide-x">
           <FeatureCard
             title="Stand out with custom domains"
-            description="Create branded short links with your own domain and [improve click-through rates by 30%](https://dub.co/blog/custom-domains). Paid plans also include a [complimentary custom domain](https://dub.co/help/article/free-dot-link-domain)."
+            description="Create branded short links with your own domain and [improve click-through rates by 30%](https://caleto.com/track/help). Paid plans also include a [complimentary custom domain](https://caleto.com/track/help/article/free-dot-link-domain)."
             linkText="Learn more"
             href={createHref("/help/article/how-to-add-custom-domain", domain, {
               utm_campaign: domain,
@@ -48,7 +48,7 @@ export function FeaturesSection({
           </FeatureCard>
           <FeatureCard
             title="Branded QR codes"
-            description="QR codes and short links are like peas in a pod. Dub offers free QR codes for every short link you create. Feeling artsy? [Customize them with your own logo](https://dub.co/help/article/custom-qr-codes)."
+            description="QR codes and short links are like peas in a pod. Caleto Track offers free QR codes for every short link you create. Feeling artsy? [Customize them with your own logo](https://caleto.com/track/help/article/custom-qr-codes)."
             linkText="Try the demo"
             href={createHref("/tools/qr-code", domain, {
               utm_campaign: domain,
@@ -64,7 +64,7 @@ export function FeaturesSection({
           className="border-y border-neutral-200 pt-12 sm:col-span-2"
           graphicClassName="sm:h-96"
           title="Analytics that matter"
-          description="Dub provides powerful analytics for your links, including geolocation, device, browser, and referrer information."
+          description="Caleto Track provides powerful analytics for your links, including geolocation, device, browser, and referrer information."
           linkText="Explore analytics"
           href={createHref("/help/article/dub-analytics", domain, {
             utm_campaign: domain,
@@ -91,7 +91,7 @@ export function FeaturesSection({
         <div className="contents divide-neutral-200 max-sm:divide-y sm:divide-x [&>*]:border-t [&>*]:border-neutral-200">
           <FeatureCard
             title="Advanced link features"
-            description="Supercharge your links with [custom link previews](https://dub.co/help/article/custom-link-previews), [device targeting](https://dub.co/help/article/device-targeting), [geo targeting](https://dub.co/help/article/geo-targeting), [link cloaking](https://dub.co/help/article/link-cloaking), [password protection](https://dub.co/help/article/password-protected-links), and more."
+            description="Supercharge your links with [custom link previews](https://caleto.com/track/help/article/custom-link-previews), [device targeting](https://caleto.com/track/help/article/device-targeting), [geo targeting](https://caleto.com/track/help/article/geo-targeting), [link cloaking](https://caleto.com/track/help/article/link-cloaking), [password protection](https://caleto.com/track/help/article/password-protected-links), and more."
             linkText="Learn more"
             href={createHref("/help/article/how-to-create-link", domain, {
               utm_campaign: domain,
@@ -103,7 +103,7 @@ export function FeaturesSection({
           </FeatureCard>
           <FeatureCard
             title="Collaborate with your team"
-            description="Invite your teammates to collaborate on your links. For [enterprises](https://dub.co/enterprise), Dub offers [SAML SSO](https://dub.co/help/category/saml-sso) with Okta, Google, and Azure AD for higher security."
+            description="Invite your teammates to collaborate on your links. For [enterprises](https://caleto.com/contact), Caleto Track offers [SAML SSO](https://caleto.com/track/help/category/saml-sso) with Okta, Google, and Azure AD for higher security."
             linkText="Learn more"
             href={createHref("/help/article/how-to-invite-teammates", domain, {
               utm_campaign: domain,

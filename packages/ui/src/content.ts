@@ -42,28 +42,28 @@ export type NavItemChildren = (
 export const FEATURES_LIST = [
   {
     id: "analytics",
-    title: "Dub Analytics",
+    title: "Caleto Track Analytics",
     description: "Powerful real-time analytics",
     icon: DubAnalyticsIcon,
     href: "/analytics",
   },
   {
     id: "links",
-    title: "Dub Links",
+    title: "Caleto Track Links",
     description: "Short links with superpowers",
     icon: DubLinksIcon,
     href: "/links",
   },
   {
     id: "api",
-    title: "Dub API",
+    title: "Caleto Track API",
     description: "Programmatic link creation at scale",
     icon: DubApiIcon,
     href: "/docs/api-reference/introduction",
   },
   {
-    title: "Dub Integrations",
-    description: "Connect Dub with your favorite tools",
+    title: "Caleto Track Integrations",
+    description: "Connect Caleto Track with your favorite tools",
     icon: withFillVariant(Toggle2),
     href: "/integrations",
   },
@@ -163,7 +163,7 @@ export const RESOURCES = [
   },
   {
     icon: Logo,
-    title: "Dub Brand",
+    title: "Caleto Track Brand",
     description: "Logos, wordmark, etc.",
     href: "/brand",
   },

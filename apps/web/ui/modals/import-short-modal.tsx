@@ -102,7 +102,7 @@ function ImportShortModal({
         </div>
         <h3 className="text-lg font-medium">Import Your Short.io Links</h3>
         <p className="text-center text-sm text-neutral-500">
-          Easily import all your existing Short.io links into Dub with just a
+          Easily import all your existing Short.io links into Caleto Track with just a
           few clicks.
         </p>
       </div>
@@ -208,7 +208,7 @@ function ImportShortModal({
                 import your links.
               </p>
               <a
-                href="https://dub.co/support"
+                href="https://caleto.com/contact"
                 className={cn(
                   buttonVariants({ variant: "secondary" }),
                   "flex h-8 items-center justify-center rounded-md border px-4 text-sm",
@@ -250,7 +250,7 @@ function ImportShortModal({
                   Short.io API Key
                 </h2>
                 <InfoTooltip
-                  content={`Your Short.io API Key can be found in your Short.io account under "Integrations & API". [Read the guide.](https://dub.co/help/article/migrating-from-short)`}
+                  content={`Your Short.io API Key can be found in your Short.io account under "Integrations & API". [Read the guide.](https://caleto.com/track/help/article/migrating-from-short)`}
                 />
               </div>
               <input

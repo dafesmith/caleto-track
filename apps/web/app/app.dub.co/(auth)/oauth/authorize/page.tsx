@@ -15,7 +15,7 @@ import { AuthorizeWorkspaceProvider } from "./authorize-workspace-context";
 import { ScopesRequested } from "./scopes-requested";
 
 export const metadata = constructMetadata({
-  title: "Authorize API access | Dub",
+  title: "Authorize API access | Caleto Track",
   noIndex: true,
 });
 
@@ -61,14 +61,14 @@ export default async function Authorize(props: {
             )}
           </a>
           <ArrowLeftRight className="size-5 text-neutral-500" />
-          <a href="https://dub.co" target="_blank" rel="noreferrer">
+          <a href="https://caleto.com" target="_blank" rel="noreferrer">
             <Logo className="size-12" />
           </a>
         </div>
 
         <p className="text-md">
           <span className="font-bold">{integration.name}</span> is requesting
-          API access to a workspace on Dub.
+          API access to a workspace on Caleto Track.
         </p>
         <span className="text-xs text-neutral-500">
           Built by{" "}
@@ -90,7 +90,7 @@ export default async function Authorize(props: {
           >
             <div className="flex flex-col gap-0.5">
               <p className="font-medium">
-                Dub hasn't verified this integration
+                Caleto Track hasn't verified this integration
               </p>
               <p className="text-amber-800">
                 It can only be installed by its developer or on the developer's

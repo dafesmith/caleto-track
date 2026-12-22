@@ -3,7 +3,7 @@ import { guides, StackItem, stackItems } from "@/ui/guides/integrations";
 const ANALYTICS_SCRIPT_BASE = "https://www.dubcdn.com/analytics/script.js";
 
 const REACT_PACKAGE_LINE =
-  "Use the @dub/analytics package with this workspace's publishable key. Do not add the Dub script tag unless a guide says to.";
+  "Use the @dub/analytics package with this workspace's publishable key. Do not add the Caleto Track script tag unless a guide says to.";
 
 const KEY_PRESENT_FOOTER =
   "Use the workspace values above. Do not invent a different publishable key or hostname.";
@@ -11,9 +11,9 @@ const KEY_PRESENT_FOOTER =
 const KEY_MISSING_FOOTER =
   "Generate a publishable key in Tracking settings before tracking conversion events. Do not invent a key.";
 
-const ATTRIBUTION_URL = "https://dub.co/docs/concepts/attribution";
-const SERVER_TRACKING_URL = "https://dub.co/docs/quickstart/server";
-const CLIENT_TRACKING_URL = "https://dub.co/docs/quickstart/client";
+const ATTRIBUTION_URL = "https://caleto.com/track/docs/concepts/attribution";
+const SERVER_TRACKING_URL = "https://caleto.com/track/docs/quickstart/server";
+const CLIENT_TRACKING_URL = "https://caleto.com/track/docs/quickstart/client";
 
 type IntegrationSlot = {
   id: string;
@@ -26,25 +26,25 @@ const INTEGRATION_SLOTS: IntegrationSlot[] = [
   {
     id: "stripe",
     title: "Stripe",
-    url: "https://dub.co/docs/integrations/stripe",
+    url: "https://caleto.com/track/docs/integrations/stripe",
     stackIds: ["stripe-checkout", "stripe-payment-links", "stripe-customers"],
   },
   {
     id: "shopify",
     title: "Shopify",
-    url: "https://dub.co/docs/integrations/shopify",
+    url: "https://caleto.com/track/docs/integrations/shopify",
     stackIds: ["shopify"],
   },
   {
     id: "gtm",
     title: "Google Tag Manager",
-    url: "https://dub.co/docs/integrations/google-tag-manager",
+    url: "https://caleto.com/track/docs/integrations/google-tag-manager",
     stackIds: ["gtm"],
   },
   {
     id: "segment",
     title: "Segment",
-    url: "https://dub.co/docs/integrations/segment",
+    url: "https://caleto.com/track/docs/integrations/segment",
     stackIds: ["segment"],
   },
 ];
@@ -191,7 +191,7 @@ function composeTrackingSetupPrompt({
   ].filter(Boolean);
 
   return [
-    "Help me set up conversion tracking with Dub.co by referencing the following articles (and the linked articles within them):",
+    "Help me set up conversion tracking with Caleto Track by referencing the following articles (and the linked articles within them):",
     "",
     ...steps.map((step) => `- ${toDocUrl(step)}`),
     "",

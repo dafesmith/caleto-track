@@ -87,12 +87,12 @@ function DomainAutoRenewalModal({
             <>
               Your domain is currently set to expire on{" "}
               <strong>{formatDate(expiresAt)}</strong>. By enabling
-              auto-renewal, Dub will automatically renew your domain for{" "}
+              auto-renewal, Caleto Track will automatically renew your domain for{" "}
               <strong>{currencyFormatter(renewalFee)}</strong>.
             </>
           ) : (
             <>
-              Dub will automatically renew your domain for{" "}
+              Caleto Track will automatically renew your domain for{" "}
               <strong>{currencyFormatter(renewalFee)}</strong>. By disabling
               auto-renewal, your domain <strong>{domain.slug}</strong> will
               expire on <strong>{formatDate(expiresAt)}</strong>.

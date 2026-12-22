@@ -9,7 +9,7 @@ export function EnterpriseLink() {
 
   return (
     <a
-      href="https://dub.co/enterprise"
+      href="https://caleto.com/contact"
       target="_blank"
       rel="noopener noreferrer"
       className={cn(

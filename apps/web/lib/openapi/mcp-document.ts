@@ -18,7 +18,7 @@ import { OAUTH_SCOPE_DESCRIPTIONS, OAUTH_SCOPES } from "../api/oauth/constants";
 //         "type": "oauth2",
 //         "flows": {
 //           "authorizationCode": {
-//             "authorizationUrl": "https://app.dub.co/oauth/authorize",
+//             "authorizationUrl": "https://track.caleto.com/oauth/authorize",
 //             "tokenUrl": "https://api.dub.co/oauth/token",
 //             "scopes": { "links.read": "Read access to links", ... }
 //           }
@@ -40,7 +40,7 @@ export function getMcpDocument(): typeof document {
         description: "OAuth 2.0 authentication",
         flows: {
           authorizationCode: {
-            authorizationUrl: "https://app.dub.co/oauth/authorize",
+            authorizationUrl: "https://track.caleto.com/oauth/authorize",
             tokenUrl: "https://api.dub.co/oauth/token",
             scopes: Object.fromEntries(
               OAUTH_SCOPES.map((scope) => [

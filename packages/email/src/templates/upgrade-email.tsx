@@ -26,14 +26,14 @@ export default function UpgradeEmail({
         <Text style={pStyle}>Hi {name ? name.split(" ")[0] : "there"},</Text>
 
         <Text style={pStyle}>
-          My name is Steven, and I&apos;m the founder of Dub. I wanted to
+          My name is Steven, and I&apos;m the founder of Caleto Track. I wanted to
           personally reach out to thank you for upgrading to{" "}
-          <strong>Dub {capitalize(plan)}</strong>! Your support means the world
-          to us and helps us continue to build and improve Dub.
+          <strong>Caleto Track {capitalize(plan)}</strong>! Your support means the world
+          to us and helps us continue to build and improve Caleto Track.
         </Text>
 
         <Text style={pStyle}>
-          If you have any questions or feedback about Dub, please don&apos;t
+          If you have any questions or feedback about Caleto Track, please don&apos;t
           hesitate to reach out (you can just reply to this email) – I&apos;m
           always happy to help!
         </Text>
@@ -42,8 +42,8 @@ export default function UpgradeEmail({
           Best,
           <br />
           Steven – Founder,{" "}
-          <Link href="https://dub.co" style={linkStyle}>
-            Dub.co
+          <Link href="https://caleto.com" style={linkStyle}>
+            Caleto Track
           </Link>
         </Text>
 
@@ -51,7 +51,7 @@ export default function UpgradeEmail({
           If you don't want to receive these emails, you can adjust your email
           preferences{" "}
           <Link
-            href="https://app.dub.co/account/settings"
+            href="https://track.caleto.com/account/settings"
             style={footerLinkStyle}
           >
             here

@@ -3,7 +3,7 @@ import { Hr, Link, Tailwind, Text } from "@react-email/components";
 export function Footer({
   email,
   marketing,
-  unsubscribeUrl = "https://app.dub.co/account/settings",
+  unsubscribeUrl = "https://track.caleto.com/account/settings",
   notificationSettingsUrl,
 }: {
   email: string;
@@ -20,7 +20,7 @@ export function Footer({
         are concerned about your account's safety, please{" "}
         <Link
           className="text-neutral-700 underline"
-          href="https://dub.co/support"
+          href="https://caleto.com/contact"
         >
           reach out to let us know
         </Link>
@@ -41,7 +41,7 @@ export function Footer({
         </Text>
       )}
       <Text className="text-[12px] text-neutral-500">
-        Dub Technologies, Inc.
+        Caleto Track Technologies, Inc.
         <br />
         2261 Market Street STE 5906
         <br />

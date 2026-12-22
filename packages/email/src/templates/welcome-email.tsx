@@ -31,24 +31,24 @@ export default function WelcomeEmail({
   unsubscribeUrl: string;
 }) {
   const workspaceUrl = workspace
-    ? `https://app.dub.co/${workspace?.slug}`
-    : "https://app.dub.co";
+    ? `https://track.caleto.com/${workspace?.slug}`
+    : "https://track.caleto.com";
 
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Dub</Preview>
+      <Preview>Welcome to Caleto Track</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-semibold text-black">
-              Welcome to Dub!
+              Welcome to Caleto Track!
             </Heading>
             <Text className="mb-8 text-sm leading-6 text-neutral-600">
-              Thank you for signing up for Dub! You can now start creating and
+              Thank you for signing up for Caleto Track! You can now start creating and
               managing short links and track their performance.
             </Text>
 
@@ -93,20 +93,20 @@ export default function WelcomeEmail({
             </Heading>
 
             <Text className="mb-6 mt-0 text-sm leading-6 text-neutral-600">
-              Get familiar with Dub by exploring the platform and features.
+              Get familiar with Caleto Track by exploring the platform and features.
             </Text>
 
             <Text className="mb-4 text-sm leading-6 text-neutral-600">
               1. Set up your domain:{" "}
               <Link
-                href="https://dub.co/help/article/how-to-add-custom-domain"
+                href="https://caleto.com/track/help/article/how-to-add-custom-domain"
                 className="text-neutral-600 underline underline-offset-2"
               >
                 Add a custom domain
               </Link>{" "}
               or{" "}
               <Link
-                href="https://dub.co/help/article/free-dot-link-domain"
+                href="https://caleto.com/track/help/article/free-dot-link-domain"
                 className="text-neutral-600 underline underline-offset-2"
               >
                 claim a free .link domain
@@ -117,10 +117,10 @@ export default function WelcomeEmail({
             <Text className="mb-4 text-sm leading-6 text-neutral-600">
               2. Track conversions:{" "}
               <Link
-                href="https://app.dub.co/settings/tracking"
+                href="https://track.caleto.com/settings/tracking"
                 className="text-neutral-600 underline underline-offset-2"
               >
-                Install the Dub tracking script
+                Install the Caleto Track tracking script
               </Link>{" "}
               to track conversions from your short links.
             </Text>
@@ -128,7 +128,7 @@ export default function WelcomeEmail({
             <Text className="mb-4 text-sm leading-6 text-neutral-600">
               3. Explore analytics:{" "}
               <Link
-                href="https://dub.co/help/article/dub-analytics"
+                href="https://caleto.com/track/help/article/dub-analytics"
                 className="text-neutral-600 underline underline-offset-2"
               >
                 View the performance
@@ -139,18 +139,18 @@ export default function WelcomeEmail({
             <Text className="mb-4 text-sm leading-6 text-neutral-600">
               4. Explore the API:{" "}
               <Link
-                href="https://dub.co/docs"
+                href="https://caleto.com/track/docs"
                 className="text-neutral-600 underline underline-offset-2"
               >
                 Check out our docs
               </Link>{" "}
-              to learn how to programmatically manage your Dub links.
+              to learn how to programmatically manage your Caleto Track links.
             </Text>
 
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-black px-4 py-2.5 text-center text-[14px] font-medium text-white no-underline"
-                href="https://app.dub.co"
+                href="https://track.caleto.com"
               >
                 Go to your dashboard
               </Link>

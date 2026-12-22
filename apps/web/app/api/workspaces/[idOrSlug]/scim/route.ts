@@ -21,7 +21,7 @@ export const GET = withWorkspace(
     const { data, error } =
       await directorySyncController.directories.getByTenantAndProduct(
         workspace.id,
-        "Dub",
+        "Caleto Track",
       );
     if (error) {
       throw new DubApiError({
@@ -60,7 +60,7 @@ export const POST = withWorkspace(
 
       if (
         directory.data.tenant !== workspace.id ||
-        directory.data.product !== "Dub"
+        directory.data.product !== "Caleto Track"
       ) {
         throw new DubApiError({
           code: "not_found",
@@ -71,9 +71,9 @@ export const POST = withWorkspace(
 
     const [data, _] = await Promise.all([
       directorySyncController.directories.create({
-        name: "Dub SCIM Directory",
+        name: "Caleto Track SCIM Directory",
         tenant: workspace.id,
-        product: "Dub",
+        product: "Caleto Track",
         type: provider,
       }),
 
@@ -108,7 +108,7 @@ export const DELETE = withWorkspace(
 
     if (
       directory.data.tenant !== workspace.id ||
-      directory.data.product !== "Dub"
+      directory.data.product !== "Caleto Track"
     ) {
       throw new DubApiError({
         code: "not_found",

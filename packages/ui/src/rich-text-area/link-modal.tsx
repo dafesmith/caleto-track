@@ -13,7 +13,7 @@ import {
 
 /**
  * Prefixes `https://` when the value doesn't already have a usable scheme,
- * so users can enter e.g. "dub.co" or "https://dub.co" interchangeably.
+ * so users can enter e.g. "dub.co" or "https://caleto.com" interchangeably.
  */
 export function normalizeLinkHref(value: string) {
   const trimmed = value.trim();
@@ -129,7 +129,7 @@ function RichTextLinkModalInner({ state }: { state: RichTextLinkModalState }) {
             <input
               type="text"
               value={href}
-              placeholder="https://dub.co"
+              placeholder="https://caleto.com"
               onChange={(e) => setHref(e.target.value)}
               onBlur={() => setHref((href) => normalizeLinkHref(href))}
               className="mt-2 block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"

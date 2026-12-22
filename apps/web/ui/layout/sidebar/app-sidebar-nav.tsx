@@ -5,33 +5,21 @@ import useWorkspace from "@/lib/swr/use-workspace";
 import { useKeyboardShortcut, useRouterStuff } from "@dub/ui";
 import {
   Bell,
-  BookOpen,
-  ConnectedDots,
-  CubeSettings,
   DiamondTurnRight,
   Folder,
   Gear2,
   Globe,
-  Key,
-  MarketingTarget,
-  Receipt2,
   ShieldCheck,
-  StackY3,
   Tag,
-  Users6,
-  Webhook,
 } from "@dub/ui/icons";
 import { isWorkspaceBillingTrialActive } from "@dub/utils";
 import { Session } from "next-auth";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { ReactNode, useMemo } from "react";
 import { Compass } from "./icons/compass";
-import { CursorRays } from "./icons/cursor-rays";
 import { Hyperlink } from "./icons/hyperlink";
 import { LinesY } from "./icons/lines-y";
-import { User } from "./icons/user";
 import { SidebarNav, SidebarNavAreas, SidebarNavGroups } from "./sidebar-nav";
 import { SidebarUsage } from "./sidebar-usage";
 import { WorkspaceDropdown } from "./workspace-dropdown";
@@ -99,16 +87,6 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
             icon: LinesY,
             href: `/${slug}/links/analytics${pathname === `/${slug}/links/analytics` ? "" : queryString}`,
           },
-          {
-            name: "Events",
-            icon: CursorRays,
-            href: `/${slug}/links/events${pathname === `/${slug}/links/events` ? "" : queryString}`,
-          },
-          {
-            name: "Customers",
-            icon: User,
-            href: `/${slug}/links/customers`,
-          },
         ],
       },
       {
@@ -139,79 +117,17 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
     title: "Settings",
     backHref: `/${slug}`,
     content: [
-      {
-        name: "Workspace",
-        items: [
-          {
-            name: "General",
-            icon: Gear2,
-            href: `/${slug}/settings`,
-            exact: true,
-          },
-          {
-            name: "Billing",
-            icon: Receipt2,
-            href: `/${slug}/settings/billing`,
-          },
-          {
-            name: "Domains",
-            icon: Globe,
-            href: `/${slug}/settings/domains`,
-          },
-          {
-            name: "Members",
-            icon: Users6,
-            href: `/${slug}/settings/members`,
-          },
-          {
-            name: "Integrations",
-            icon: ConnectedDots,
-            href: `/${slug}/settings/integrations`,
-          },
-          {
-            name: "Security",
-            icon: ShieldCheck,
-            href: `/${slug}/settings/security`,
-          },
-        ],
-      },
-      {
-        name: "Developer",
-        items: [
-          {
-            name: "API Keys",
-            icon: Key,
-            href: `/${slug}/settings/tokens`,
-          },
-          {
-            name: "Logs",
-            icon: StackY3,
-            href: `/${slug}/settings/logs`,
-          },
-          {
-            name: "Tracking",
-            icon: MarketingTarget,
-            href: `/${slug}/settings/tracking`,
-          },
-          {
-            name: "Webhooks",
-            icon: Webhook,
-            href: `/${slug}/settings/webhooks`,
-          },
-          {
-            name: "OAuth Apps",
-            icon: CubeSettings,
-            href: `/${slug}/settings/oauth-apps`,
-          },
-        ],
-      },
+      // Caleto Track: upstream workspace settings pages (General, Billing,
+      // Domains, Members, Integrations, Security, API Keys, Logs, Tracking,
+      // Webhooks, OAuth Apps, Notifications) live in the commercial (ee)
+      // folder and are not part of this build. See CALETO-TRACK.md.
       {
         name: "Account",
         items: [
           {
-            name: "Notifications",
-            icon: Bell,
-            href: `/${slug}/settings/notifications`,
+            name: "Account settings",
+            icon: Gear2,
+            href: "/account/settings",
           },
         ],
       },
@@ -278,16 +194,9 @@ export function AppSidebarNav({
 
   const { canTrackConversions } = getPlanCapabilities(plan);
 
-  const AppBottomContent =
-    canTrackConversions && pathname.startsWith(`/${slug}/links`) ? (
-      <Link
-        href={`/${slug}/settings/tracking`}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-200/75 px-2.5 py-2 text-xs font-medium text-neutral-700 transition-colors hover:bg-neutral-200"
-      >
-        <BookOpen className="size-4" />
-        Set up conversion tracking
-      </Link>
-    ) : null;
+  // Caleto Track: the "Set up conversion tracking" shortcut pointed at a
+  // commercial (ee) page, so it is hidden.
+  const AppBottomContent = null;
 
   const freePlanOrTrial =
     plan && (plan === "free" || isWorkspaceBillingTrialActive(trialEndsAt));

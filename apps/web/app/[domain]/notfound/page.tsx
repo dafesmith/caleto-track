@@ -14,7 +14,7 @@ export const revalidate = false; // cache indefinitely
 export const metadata = constructMetadata({
   title: "Link Not Found",
   description:
-    "This link does not exist on Dub. Please check the URL and try again.",
+    "This link does not exist on Caleto Track. Please check the URL and try again.",
   image: "https://assets.dub.co/misc/notfoundlink.jpg",
   noIndex: true,
 });
@@ -63,7 +63,7 @@ export default async function NotFoundLinkPage(props: {
               "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:10px] [animation-delay:200ms] [animation-duration:1s] [animation-fill-mode:both]",
             )}
           >
-            This link does not exist on Dub. Please check the URL and try again.
+            This link does not exist on Caleto Track. Please check the URL and try again.
           </p>
         </div>
 
@@ -73,8 +73,8 @@ export default async function NotFoundLinkPage(props: {
             "animate-slide-up-fade motion-reduce:animate-fade-in [--offset:5px] [animation-delay:300ms] [animation-duration:1s] [animation-fill-mode:both]",
           )}
         >
-          <ButtonLink variant="primary" href="https://app.dub.co/register">
-            Try Dub today
+          <ButtonLink variant="primary" href="https://track.caleto.com/register">
+            Try Caleto Track today
           </ButtonLink>
           <LearnMoreButton utmParams={UTM_PARAMS} />
         </div>

@@ -101,7 +101,7 @@ export const handleSlashCommand = async (req: Request) => {
           type: "section",
           text: {
             type: "plain_text",
-            text: "Unable to find Dub account matching your Slack account. Only Dub users can use this command.",
+            text: "Unable to find Caleto Track account matching your Slack account. Only Caleto Track users can use this command.",
           },
         },
       ],
@@ -245,7 +245,7 @@ const createShortLink = async ({
         elements: [
           {
             type: "mrkdwn",
-            text: `*Created by* ${user.name} | ${createdAtDate} | <${APP_DOMAIN}/${workspace.slug}/links/${link.domain}/${link.key} | View on Dub>`,
+            text: `*Created by* ${user.name} | ${createdAtDate} | <${APP_DOMAIN}/${workspace.slug}/links/${link.domain}/${link.key} | View on Caleto Track>`,
           },
         ],
       },

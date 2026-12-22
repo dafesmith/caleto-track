@@ -142,7 +142,7 @@ export function PlanSelector() {
                     </button>
                     {plan.name === "Enterprise" ? (
                       <a
-                        href="https://dub.co/contact/sales"
+                        href="https://caleto.com/contact/sales"
                         target="_blank"
                         className="w-full"
                       >

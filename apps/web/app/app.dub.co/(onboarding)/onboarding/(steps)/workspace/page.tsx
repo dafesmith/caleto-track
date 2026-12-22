@@ -12,7 +12,7 @@ export default function Workspace() {
           Where you'll work with your team to create, manage, and track your
           short links.{" "}
           <a
-            href="https://dub.co/help/article/what-is-a-workspace"
+            href="https://caleto.com/track/help/article/what-is-a-workspace"
             target="_blank"
             className="cursor-help font-medium underline decoration-dotted underline-offset-2 transition-colors hover:text-neutral-700"
           >

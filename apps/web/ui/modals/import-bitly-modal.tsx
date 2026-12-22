@@ -124,7 +124,7 @@ function ImportBitlyModal({
         </div>
         <h3 className="text-lg font-medium">Import Your Bitly Links</h3>
         <p className="text-center text-sm text-neutral-500">
-          Easily import all your existing Bitly links into Dub with just a few
+          Easily import all your existing Bitly links into Caleto Track with just a few
           clicks.
         </p>
       </div>
@@ -274,7 +274,7 @@ function ImportBitlyModal({
               onClick={signInWithBitly}
             />
             <a
-              href="https://dub.co/help/article/migrating-from-bitly"
+              href="https://caleto.com/track/help/article/migrating-from-bitly"
               target="_blank"
               className="text-center text-xs text-neutral-500 underline underline-offset-4 transition-colors hover:text-neutral-800"
             >

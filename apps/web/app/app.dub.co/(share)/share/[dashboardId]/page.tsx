@@ -66,7 +66,7 @@ export default async function DashboardPage(props: {
 
         <div className="relative flex min-h-[100dvh] w-full items-center justify-center px-4 pb-12 pt-20">
           <a
-            href="https://dub.co"
+            href="https://caleto.com"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute left-1/2 top-4 -translate-x-1/2"

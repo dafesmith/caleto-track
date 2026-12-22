@@ -6,7 +6,7 @@ export function ApiMiddleware(req: NextRequest) {
 
   // redirect to dub.co for /metatags
   if (fullPath.startsWith("/metatags")) {
-    return NextResponse.redirect("https://dub.co", {
+    return NextResponse.redirect("https://caleto.com", {
       status: 301,
     });
   }

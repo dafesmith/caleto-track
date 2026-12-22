@@ -40,24 +40,24 @@ export default function TrialStartedEmail({
   };
 }) {
   const planLabel = capitalize(plan);
-  const dashboardUrl = `https://app.dub.co/${workspace.slug}`;
+  const dashboardUrl = `https://track.caleto.com/${workspace.slug}`;
 
   return (
     <Html>
       <Head />
       <Preview>
-        {String(DUB_TRIAL_PERIOD_DAYS)} days of Dub — domains, tracking, and
+        {String(DUB_TRIAL_PERIOD_DAYS)} days of Caleto Track — domains, tracking, and
         API. Here are your first steps.
       </Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-xl font-semibold text-black">
               Welcome to your free {String(DUB_TRIAL_PERIOD_DAYS)}-day trial of
-              Dub!
+              Caleto Track!
             </Heading>
 
             <Text className="mb-6 mt-5 text-sm leading-5 text-neutral-600">
@@ -102,7 +102,7 @@ export default function TrialStartedEmail({
               </span>
               :{" "}
               <Link
-                href="https://dub.co/help/article/how-to-add-custom-domain"
+                href="https://caleto.com/track/help/article/how-to-add-custom-domain"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 Add a custom domain
@@ -117,7 +117,7 @@ export default function TrialStartedEmail({
               </span>
               :{" "}
               <Link
-                href="https://dub.co/help/article/custom-link-previews"
+                href="https://caleto.com/track/help/article/custom-link-previews"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 Control the title, image, and description
@@ -132,7 +132,7 @@ export default function TrialStartedEmail({
               </span>
               :{" "}
               <Link
-                href="https://dub.co/help/article/dub-analytics"
+                href="https://caleto.com/track/help/article/dub-analytics"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 View the performance
@@ -148,7 +148,7 @@ export default function TrialStartedEmail({
               </span>
               :{" "}
               <Link
-                href="https://dub.co/help/article/how-to-invite-teammates"
+                href="https://caleto.com/track/help/article/how-to-invite-teammates"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 Learn how to invite teammates
@@ -160,12 +160,12 @@ export default function TrialStartedEmail({
               5.{" "}
               <span className="font-semibold text-black">Explore the API</span>:{" "}
               <Link
-                href="https://dub.co/docs/api-reference/links/create"
+                href="https://caleto.com/track/docs/api-reference/links/create"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 Check out our docs
               </Link>{" "}
-              to learn how to programmatically manage your Dub links.
+              to learn how to programmatically manage your Caleto Track links.
             </Text>
 
             <Hr />
@@ -173,14 +173,14 @@ export default function TrialStartedEmail({
             <Text className="mb-8 text-sm leading-5 text-neutral-800">
               You&apos;ll have access to all{" "}
               <Link
-                href={`https://app.dub.co/${workspace.slug}/settings/billing/upgrade`}
+                href={`https://track.caleto.com/${workspace.slug}/settings/billing/upgrade`}
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 {planLabel} features
               </Link>{" "}
               during your trial, with{" "}
               <Link
-                href="https://dub.co/help/article/free-trial#trial-limits"
+                href="https://caleto.com/track/help/article/free-trial#trial-limits"
                 className="font-medium text-neutral-500 underline underline-offset-2"
               >
                 trial usage limits

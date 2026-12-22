@@ -9,8 +9,8 @@ export default function WorkspaceUtmTemplates() {
       title="UTM Templates"
       titleInfo={{
         title:
-          "Learn how to create UTM templates on Dub to streamline UTM campaign management across your team.",
-        href: "https://dub.co/help/article/how-to-create-utm-templates",
+          "Learn how to create UTM templates on Caleto Track to streamline UTM campaign management across your team.",
+        href: "https://caleto.com/track/help/article/how-to-create-utm-templates",
       }}
       controls={<UTMPageControls />}
     >

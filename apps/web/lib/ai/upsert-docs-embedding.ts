@@ -148,7 +148,7 @@ function chunkByHeadings(
  * This is also the source of truth for the hostname allowlist.
  */
 const HOSTNAME_TO_ORIGIN: Record<string, string> = {
-  "dub.co": "https://dub.co",
+  "dub.co": "https://caleto.com",
   "www.dub.co": "https://www.dub.co",
 };
 const ALLOWED_HOSTNAMES = Object.keys(HOSTNAME_TO_ORIGIN);
@@ -194,7 +194,7 @@ export async function upsertDocsEmbeddings(
     return { chunks: 0, skipped: true };
   }
 
-  const origin = HOSTNAME_TO_ORIGIN[parsedUrl.hostname] ?? "https://dub.co";
+  const origin = HOSTNAME_TO_ORIGIN[parsedUrl.hostname] ?? "https://caleto.com";
   const sanitizedPath = sanitizePathname(parsedUrl.pathname);
   const pathnameWithMd = sanitizedPath.endsWith(".md")
     ? sanitizedPath

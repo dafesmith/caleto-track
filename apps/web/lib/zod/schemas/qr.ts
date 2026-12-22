@@ -9,7 +9,7 @@ export const getQRCodeQuerySchema = z.object({
     .string()
     .optional()
     .describe(
-      "The logo to include in the QR code. Can only be used with a paid plan on Dub.",
+      "The logo to include in the QR code. Can only be used with a paid plan on Caleto Track.",
     ),
   size: z.coerce
     .number()
@@ -42,7 +42,7 @@ export const getQRCodeQuerySchema = z.object({
     .optional()
     .default(false)
     .describe(
-      "Whether to hide the logo in the QR code. Can only be used with a paid plan on Dub.",
+      "Whether to hide the logo in the QR code. Can only be used with a paid plan on Caleto Track.",
     ),
   margin: z.coerce
     .number()

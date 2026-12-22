@@ -128,7 +128,7 @@ export default async function WorkspaceInvitePage({
                       <DubLinksIcon className="size-3 text-orange-900" />
                     </div>
                   ),
-                  title: "Dub Links",
+                  title: "Caleto Track Links",
                   href: "https://dub.co/links",
                   cta: "Learn more",
                 },
@@ -218,21 +218,21 @@ export default async function WorkspaceInvitePage({
                   icon: LifeRing,
                   title: "Help center",
                   description: "Answers to your questions",
-                  href: "https://dub.co/help",
+                  href: "https://caleto.com/track/help",
                   cta: "Read",
                 },
                 {
                   icon: Book2,
                   title: "Docs",
                   description: "Platform documentation",
-                  href: "https://dub.co/docs",
+                  href: "https://caleto.com/track/docs",
                   cta: "Learn",
                 },
                 {
                   icon: Msgs,
                   title: "Support",
                   description: "Product support or help requests",
-                  href: "https://dub.co/contact/support",
+                  href: "https://caleto.com/contact/support",
                   cta: "Chat",
                 },
               ].map(({ icon: Icon, title, description, href, cta }) => (
@@ -336,8 +336,8 @@ function Hero({
               <Tooltip
                 content={
                   invite.role === "owner"
-                    ? "You have the highest workspace permissions. [Learn more](https://dub.co/help/article/workspace-roles#member-role)"
-                    : "You have limited workspace permissions. [Learn more](https://dub.co/help/article/workspace-roles#member-role)"
+                    ? "You have the highest workspace permissions. [Learn more](https://caleto.com/track/help/article/workspace-roles#member-role)"
+                    : "You have limited workspace permissions. [Learn more](https://caleto.com/track/help/article/workspace-roles#member-role)"
                 }
               >
                 <span className="underline decoration-dotted underline-offset-2">

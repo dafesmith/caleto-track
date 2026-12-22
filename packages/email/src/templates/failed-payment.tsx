@@ -21,7 +21,7 @@ export default function FailedPayment({
     email: "panic@thedis.co",
   },
   workspace = {
-    name: "Dub",
+    name: "Caleto Track",
     slug: "dub",
     plan: "business",
   },
@@ -41,7 +41,7 @@ export default function FailedPayment({
         : attemptCount == 3
           ? "3rd notice: "
           : "Final notice: "
-  }Your payment for Dub failed`;
+  }Your payment for Caleto Track failed`;
 
   return (
     <Html>
@@ -51,12 +51,12 @@ export default function FailedPayment({
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt="Caleto Track" />
             </Section>
             <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
               {attemptCount == 2 || attemptCount == 3
                 ? `${attemptCount == 2 ? "2nd" : "3rd"} payment attempt failed`
-                : "Failed Payment for Dub"}
+                : "Failed Payment for Caleto Track"}
             </Heading>
             <Text className="text-sm leading-6 text-black">
               Hey{user.name ? ` ${user.name}` : ""},
@@ -66,13 +66,13 @@ export default function FailedPayment({
               <code className="text-purple-600">
                 {currencyFormatter(amountDue)}
               </code>{" "}
-              for your Dub workspace{" "}
+              for your Caleto Track workspace{" "}
               <code className="text-purple-600">{workspace.name}</code>.
             </Text>
             <Text className="text-sm leading-6 text-black">
               Please{" "}
               <Link
-                href="https://dub.co/help/article/how-to-change-billing-information"
+                href="https://caleto.com/track/help/article/how-to-change-billing-information"
                 className="font-medium text-blue-600 no-underline"
               >
                 update your payment method
@@ -82,7 +82,7 @@ export default function FailedPayment({
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
-                href={`https://app.dub.co/${workspace.slug}/settings/billing#payment-methods`}
+                href={`https://track.caleto.com/${workspace.slug}/settings/billing#payment-methods`}
               >
                 Update payment method
               </Link>
