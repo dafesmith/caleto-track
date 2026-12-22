@@ -4,7 +4,10 @@ import { generateRandomString } from "@/lib/api/utils/generate-random-string";
 import { createWorkspaceId } from "@/lib/api/workspaces/create-workspace-id";
 import { prefixWorkspaceId } from "@/lib/api/workspaces/workspace-id";
 import { withSession } from "@/lib/auth";
-import { CALETO_WORKSPACE_LIMITS } from "@/lib/caleto/limits";
+import {
+  CALETO_MAX_WORKSPACES_PER_USER,
+  CALETO_WORKSPACE_LIMITS,
+} from "@/lib/caleto/limits";
 import { checkIfUserExists } from "@/lib/planetscale";
 import { prisma } from "@/lib/prisma";
 import { storage } from "@/lib/storage";
@@ -12,7 +15,7 @@ import {
   createWorkspaceSchema,
   WorkspaceSchema,
 } from "@/lib/zod/schemas/workspaces";
-import { FREE_WORKSPACES_LIMIT, nanoid, R2_URL } from "@dub/utils";
+import { nanoid, R2_URL } from "@dub/utils";
 import { Prisma } from "@prisma/client";
 import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
@@ -79,9 +82,10 @@ export const POST = withSession(async ({ req, session }) => {
 
     const workspace = await prisma.$transaction(
       async (tx) => {
-        const freeWorkspaces = await tx.project.count({
+        // Caleto: every workspace is on the same plan, so count all the
+        // workspaces this user owns (not just "free" ones).
+        const ownedWorkspaces = await tx.project.count({
           where: {
-            plan: "free",
             users: {
               some: {
                 userId: session.user.id,
@@ -91,11 +95,10 @@ export const POST = withSession(async ({ req, session }) => {
           },
         });
 
-        // apply free workspaces limit (if not in CI)
-        if (freeWorkspaces >= FREE_WORKSPACES_LIMIT && !isCI) {
+        if (ownedWorkspaces >= CALETO_MAX_WORKSPACES_PER_USER && !isCI) {
           throw new DubApiError({
             code: "exceeded_limit",
-            message: `You can only create up to ${FREE_WORKSPACES_LIMIT} free workspaces. Additional workspaces require a paid plan.`,
+            message: `You can own up to ${CALETO_MAX_WORKSPACES_PER_USER} workspaces. Contact Caleto if you need more.`,
           });
         }
 

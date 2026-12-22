@@ -4,7 +4,7 @@ import { getDomainResponse } from "@/lib/api/domains/get-domain-response";
 import { serializeVerificationResponse } from "@/lib/api/domains/serialize-verification-response";
 import { verifyDomainWithRetry } from "@/lib/api/domains/verify-domain";
 import { withWorkspace } from "@/lib/auth";
-import { caletoDomainPointsHere } from "@/lib/caleto/domain-dns";
+import { checkCaletoDomain } from "@/lib/caleto/domain-dns";
 import { DEFAULT_DC_SERVICE_SUBDOMAIN } from "@/lib/domain-connect/constants";
 import {
   discoverDomainConnectIfEligible,
@@ -21,7 +21,7 @@ export const maxDuration = 30;
 // GET /api/domains/[domain]/verify - get domain verification status
 export const GET = withWorkspace(
   async ({ params, workspace }) => {
-    const { slug: domain } = await getDomainOrThrow({
+    const { slug: domain, id: domainId } = await getDomainOrThrow({
       workspace,
       domain: params.domain,
       dubDomainChecks: true,
@@ -30,22 +30,32 @@ export const GET = withWorkspace(
     let status: DomainVerificationStatusProps = "Valid Configuration";
     const apex = getApexDomain(`https://${domain}`);
 
-    // Caleto: off Vercel there is no Vercel domain API, so check DNS directly.
+    // Caleto: off Vercel there is no Vercel domain API, so check DNS directly
+    // (pointing at us + a TXT ownership record; see lib/caleto/domain-dns.ts).
     if (process.env.VERCEL !== "1") {
-      const verified = await caletoDomainPointsHere(domain);
+      const { pointsHere, ownershipProven, txt } = await checkCaletoDomain(
+        domain,
+        domainId,
+      );
+      const verified = pointsHere && ownershipProven;
       await prisma.domain.update({
         where: { slug: domain },
         data: { verified, lastChecked: new Date() },
       });
       return NextResponse.json({
-        status: verified ? "Valid Configuration" : "Invalid Configuration",
+        status: verified
+          ? "Valid Configuration"
+          : ownershipProven
+            ? "Invalid Configuration"
+            : "Pending Verification",
         response: serializeVerificationResponse({
           domainJson: {
             name: domain,
             apexName: apex,
             verified,
+            verification: [txt],
           },
-          configJson: { misconfigured: !verified },
+          configJson: { misconfigured: !pointsHere },
         }),
         domainConnect: null,
       });

@@ -11,3 +11,9 @@ export const CALETO_WORKSPACE_LIMITS = {
   usersLimit: 100,
   aiLimit: 1_000,
 } as const;
+
+// How many workspaces one person may own (set CALETO_MAX_WORKSPACES_PER_USER
+// to change it).
+export const CALETO_MAX_WORKSPACES_PER_USER = Number(
+  process.env.CALETO_MAX_WORKSPACES_PER_USER || 10,
+);

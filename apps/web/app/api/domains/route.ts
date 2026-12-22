@@ -214,9 +214,7 @@ export const POST = withWorkspace(
             slug: slug,
             projectId: workspace.id,
             primary: totalDomains === 0,
-            ...(slug.endsWith(".dub.link") && {
-              verified: true,
-            }),
+            // Caleto: no auto-verified Dub registrar domains
             ...(placeholder && { placeholder }),
             expiredUrl,
             notFoundUrl,
