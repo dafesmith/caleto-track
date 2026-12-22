@@ -87,6 +87,42 @@ async function publishJobsToQStash(inputs: DispatchJobInput[]) {
   return withQStashRetry(() => qstash.batchJSON(requests));
 }
 
+// Caleto: run jobs in this process when QStash isn't configured. Each job
+// starts in the background (after its `delay`, in seconds, if any) and its
+// errors are logged, so the request that dispatched it isn't slowed down.
+function runJobsLocally(inputs: DispatchJobInput[]): DispatchBatchResult {
+  const results: DispatchResult[] = inputs.map((input) => {
+    const messageId = `local_${crypto.randomUUID()}`;
+    const delaySeconds =
+      typeof input.options?.delay === "number" ? input.options.delay : 0;
+
+    const run = async () => {
+      // dynamic import: the registry imports the handlers, which import this file
+      const { loadJob } = await import("./registry");
+      const job = await loadJob(input.name);
+      if (!job) {
+        throw new Error(`Unknown job "${input.name}"`);
+      }
+      await job.execute(input.payload);
+    };
+
+    setTimeout(() => {
+      run().catch((error) => {
+        console.error(`[jobs:${input.name}] local run failed:`, error);
+      });
+    }, delaySeconds * 1000);
+
+    return { status: "published" as const, messageId };
+  });
+
+  return {
+    published: results.length,
+    deferred: 0,
+    failed: 0,
+    results,
+  };
+}
+
 async function dispatchJobs(
   inputs: DispatchJobInput[],
 ): Promise<DispatchBatchResult> {
@@ -97,6 +133,11 @@ async function dispatchJobs(
       failed: 0,
       results: [],
     };
+  }
+
+  // Caleto: without QStash (self-hosted), run jobs inside this server.
+  if (!process.env.QSTASH_TOKEN) {
+    return runJobsLocally(inputs);
   }
 
   const results: DispatchResult[] = [];

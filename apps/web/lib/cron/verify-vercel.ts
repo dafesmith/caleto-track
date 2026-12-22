@@ -3,8 +3,9 @@ import { DubApiError } from "../api/errors";
 const cronSecret = process.env.CRON_SECRET;
 
 export const verifyVercelSignature = async (req: Request) => {
-  // skip verification in local development
-  if (process.env.VERCEL !== "1") {
+  // Caleto: skip verification only in local development (`next dev`).
+  // A self-hosted production server is not on Vercel but must still verify.
+  if (process.env.NODE_ENV === "development") {
     return;
   }
 

@@ -30,15 +30,25 @@ export function caletoDomainTxtRecord(domain: string, domainId: string) {
  */
 export async function checkCaletoDomain(domain: string, domainId: string) {
   const txt = caletoDomainTxtRecord(domain, domainId);
+  // "no such record" answers are definite; anything else (timeout, server
+  // failure) is transient and must not switch a working domain off.
+  let transientError = false;
+  const lookup = <T>(p: Promise<T[]>) =>
+    p.catch((error: NodeJS.ErrnoException) => {
+      if (error?.code !== "ENOTFOUND" && error?.code !== "ENODATA") {
+        transientError = true;
+      }
+      return [] as T[];
+    });
   const [cnames, ips, txtRecords] = await Promise.all([
-    dns.resolveCname(domain).catch(() => [] as string[]),
-    dns.resolve4(domain).catch(() => [] as string[]),
-    dns.resolveTxt(txt.domain).catch(() => [] as string[][]),
+    lookup(dns.resolveCname(domain)),
+    lookup(dns.resolve4(domain)),
+    lookup(dns.resolveTxt(txt.domain)),
   ]);
   const target = normalize(DUB_CUSTOM_DOMAIN_CNAME);
   const pointsHere =
     cnames.some((c) => normalize(c) === target) ||
     ips.includes(DUB_CUSTOM_DOMAIN_A_RECORD);
   const ownershipProven = txtRecords.some((r) => r.join("") === txt.value);
-  return { pointsHere, ownershipProven, txt };
+  return { pointsHere, ownershipProven, txt, transientError };
 }

@@ -11,8 +11,9 @@ export const verifyQstashSignature = async ({
   req: Request;
   rawBody: string; // Make sure to pass the raw body not the parsed JSON
 }) => {
-  // skip verification in local development
-  if (process.env.VERCEL !== "1") {
+  // Caleto: skip verification only in local development (`next dev`).
+  // A self-hosted production server is not on Vercel but must still verify.
+  if (process.env.NODE_ENV === "development") {
     return;
   }
 
