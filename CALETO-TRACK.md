@@ -187,10 +187,31 @@ Based on Dub's docs (self-hosting guide, API reference, SDK READMEs, MCP page). 
 
 ## 8. End-to-end test (local)
 
-Run on the Mac with the local stand-ins (MySQL, Redis, Mailhog in Docker), Node 22. Screenshots are in `caleto-shots/`.
+Run on the Mac with the local stand-ins (MySQL, Redis, Mailhog in Docker), Node 22, on 22 Dec 2026. Screenshots are in `caleto-shots/` (numbers in brackets). Everything was torn down afterwards (`docker compose ... down -v`, images removed).
 
 | Step | Result | Notes |
 |---|---|---|
+| Login and sign-up pages | **Pass** | White, orange only on buttons, links and logo, soft orange glow at the top. "Continue with Google" first when Google is set up (01, 04); email only when it isn't. No "Dub" on screen. |
+| Phone size (375 px) | **Pass** | Login (02), links list (13) and public share page (12) fit, no sideways scrolling. |
+| Log in with email link | **Pass** | Locally the login link is written to the server log instead of emailed (Dub's dev behaviour); opening it logs you in (05). An earlier run tested sign-up with a one-time code by email in Mailhog: subject and body say "Caleto". |
+| Workspace | **Pass** | "Caleto Demo Agency" listed and opens. The list shows a "Business" plan badge (Dub's plan names), cosmetic. |
+| Create a link | **Pass** (06, 07) | Link created. Leftovers found in the form: a ".link domain" offer (**fixed**, removed), a dub.co example URL (**fixed**), the short domain shows as `dub.sh` (see below), and a "Conversion Tracking" switch (paid Dub feature, does nothing here). |
+| Open the link | **Pass** | `/e2e-test` redirects to caleto.com (tested in the browser and with curl). |
+| Click recorded | **Partly** | Both clicks reach Redis (`link:click:events` stream, 2 events). Sending them to Tinybird fails (not installed), and the per-link counter stays at **0 clicks**, because the job that updates it was in Dub's paid part (section 2). |
+| Analytics page | **Fails without Tinybird** (08) | Shows "An internal server error occurred" and empty charts. Expected: country and device charts need Tinybird. Also shows "Leads" and "Sales" tabs (paid Dub features, always empty). |
+| Public share page | **Pass, but empty charts** (09–12) | Share link created and opens without logging in. Caleto header, footer with "Built on Dub (AGPL-3.0) · Source code". Charts empty for the same Tinybird reason. |
+| AI features | **Not run** | No Anthropic key (section 11). |
+
+**Still to fix before clients see it**
+- **Short domain shows `dub.sh`.** Dub's default short domain is hard-coded. We need our own (e.g. `go.caleto.com`) set as the default, and the "Complete setup → Connect domain" card points to the removed domains page.
+- **Analytics needs Tinybird** (or our own ClickHouse), and **our own click-counter job**. Without both, clients see no numbers. This is the biggest gap.
+- **QR codes** are made by Dub's server (`api.dub.co/qr`); switch to our own.
+- Hide the Leads/Sales tabs and the Conversion Tracking switch.
+- Email sender still `noreply@example.com`.
+
+**Fixed during testing:** login page crash on Node 26 (use Node 22); emails not sending (mail address `127.0.0.1`); plan picker, Dub news, ".link" offer and dub.co example URLs removed; multicolour glow changed to orange.
+
+---|---|---|
 | Sign-up page, login page | **Pass** | White and clean, orange only on buttons, links and logo. "Continue with Google" first, email below. No "Dub" anywhere on screen. |
 | Phone size (375 px wide) | **Pass** for login/sign-up | Fits, no sideways scrolling (`02-login-phone.jpg`). |
 | Sign up with email + one-time code | **Pass** (earlier run) | Code email arrived in Mailhog, subject and body say "Caleto", no "Dub". Sender still shows `noreply@example.com`: needs our own sender set on the mail server (open question 6). |

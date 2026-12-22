@@ -289,7 +289,7 @@ function ABTestingModal({
                         placeholder={
                           domains?.find(({ slug }) => slug === domain)
                             ?.placeholder ||
-                          "https://caleto.com/track/help/article/dub-links"
+                          "https://example.com/your-campaign"
                         }
                         className="block h-9 grow border-none px-2 text-neutral-900 placeholder-neutral-400 focus:ring-0 sm:text-sm"
                         {...register(`testVariants.${index}.url`, {

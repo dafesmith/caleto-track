@@ -62,7 +62,7 @@ export const DestinationUrlInput = forwardRef<
             id={inputId}
             placeholder={
               domains?.find(({ slug }) => slug === domain)?.placeholder ||
-              "https://caleto.com/track/help/article/dub-links"
+              "https://example.com/your-campaign"
             }
             autoFocus={!key && !isMobile}
             autoComplete="off"

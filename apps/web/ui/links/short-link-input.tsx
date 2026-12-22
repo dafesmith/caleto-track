@@ -41,7 +41,6 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useDebounce } from "use-debounce";
-import { FreeDotLinkBanner } from "../domains/free-dot-link-banner";
 import { AlertCircleFill, Random } from "../shared/icons";
 import { UpgradeRequiredToast } from "../shared/upgrade-required-toast";
 import { DisabledLinkTooltip } from "./disabled-link-tooltip";
@@ -409,11 +408,7 @@ export const ShortLinkInput = forwardRef<HTMLInputElement, ShortLinkInputProps>(
             onChange={(domain) => onChange({ domain })}
           />
         )}
-        {!onboarding && !dotLinkClaimed && (
-          <div className="mt-2">
-            <FreeDotLinkBanner />
-          </div>
-        )}
+        {/* Caleto: Dub's free .link domain offer removed (it is Dub's registrar deal). */}
       </div>
     );
   },
