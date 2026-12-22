@@ -25,7 +25,6 @@ import { linkCache } from "../api/links/cache";
 import { isCaseSensitiveDomain } from "../api/links/case-sensitivity";
 import { recordClickCache } from "../api/links/record-click-cache";
 import { getLinkViaEdge } from "../planetscale";
-import { getDomainViaEdge } from "../planetscale/get-domain-via-edge";
 import { cacheDeepLinkClickData } from "./utils/cache-deeplink-click-data";
 import { createResponseWithCookies } from "./utils/create-response-with-cookies";
 import { detectBot } from "./utils/detect-bot";
@@ -44,17 +43,6 @@ export async function LinkMiddleware(req: NextRequest, ev: NextFetchEvent) {
 
   if (!domain) {
     return NextResponse.next();
-  }
-
-  // Caleto: off Vercel every hostname reaches this app, so only serve links
-  // on custom domains that passed the ownership check (Settings → Domains).
-  if (process.env.VERCEL !== "1" && !isDubDomain(domain)) {
-    const domainRecord = await getDomainViaEdge(domain);
-    if (!domainRecord?.verified) {
-      return NextResponse.rewrite(new URL(`/${domain}/notfound`, req.url), {
-        headers: DUB_HEADERS,
-      });
-    }
   }
 
   // encode the key to ascii

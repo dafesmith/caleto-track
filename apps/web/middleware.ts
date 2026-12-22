@@ -1,6 +1,12 @@
 import { logger } from "@/lib/axiom/server";
 import { transformMiddlewareRequest } from "@axiomhq/nextjs";
-import { API_HOSTNAMES, DEFAULT_REDIRECTS, isValidUrl } from "@dub/utils";
+import {
+  API_HOSTNAMES,
+  DEFAULT_REDIRECTS,
+  DUB_HEADERS,
+  isDubDomain,
+  isValidUrl,
+} from "@dub/utils";
 import { isAppHostname } from "@dub/utils/src/constants";
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { ApiMiddleware } from "./lib/middleware/api";
@@ -8,6 +14,7 @@ import { AppMiddleware } from "./lib/middleware/app";
 import { CreateLinkMiddleware } from "./lib/middleware/create-link";
 import { LinkMiddleware } from "./lib/middleware/link";
 import { parse } from "./lib/middleware/utils/parse";
+import { getDomainViaEdge } from "./lib/planetscale/get-domain-via-edge";
 import { supportedWellKnownFiles } from "./lib/well-known";
 
 export const config = {
@@ -40,6 +47,18 @@ export default async function middleware(req: NextRequest, ev: NextFetchEvent) {
   // for api.dub.co
   if (API_HOSTNAMES.has(domain)) {
     return ApiMiddleware(req);
+  }
+
+  // Caleto: off Vercel every hostname reaches this app, so a custom domain
+  // serves nothing (links, stats, .well-known files) until it has passed the
+  // ownership check in Settings → Domains.
+  if (process.env.VERCEL !== "1" && !isDubDomain(domain)) {
+    const domainRecord = await getDomainViaEdge(domain);
+    if (!domainRecord?.verified) {
+      return NextResponse.rewrite(new URL(`/${domain}/notfound`, req.url), {
+        headers: DUB_HEADERS,
+      });
+    }
   }
 
   // for public stats pages (e.g. d.to/stats/try -> rewrite to [/domain]/[key]/stats)

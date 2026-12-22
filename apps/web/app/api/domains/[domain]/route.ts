@@ -127,12 +127,15 @@ export const PATCH = withWorkspace(
         });
       }
 
-      const vercelResponse = await addDomainToVercel(newDomain);
-      if (vercelResponse.error) {
-        throw new DubApiError({
-          code: "unprocessable_entity",
-          message: vercelResponse.error.message,
-        });
+      // Caleto: only call Vercel when hosted there
+      if (process.env.VERCEL === "1") {
+        const vercelResponse = await addDomainToVercel(newDomain);
+        if (vercelResponse.error) {
+          throw new DubApiError({
+            code: "unprocessable_entity",
+            message: vercelResponse.error.message,
+          });
+        }
       }
     }
 
@@ -151,7 +154,12 @@ export const PATCH = withWorkspace(
         id: existingDomain.id,
       },
       data: {
-        ...(domainChanged && { slug: newDomain }),
+        // Caleto: a renamed domain must pass the ownership check again
+        ...(domainChanged && {
+          slug: newDomain,
+          verified: false,
+          lastChecked: new Date(),
+        }),
         archived,
         placeholder,
         expiredUrl,
