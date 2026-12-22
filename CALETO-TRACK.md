@@ -401,3 +401,13 @@ Plus a burst test: 20 different visitors at once → 20 clicks counted.
 **DNS check (22 Dec, read only):** caleto.com is registered at GoDaddy and its DNS is at GoDaddy. The website runs on an AWS server. Email runs on Google Workspace: 5 MX records, plus SPF and Google, Pinterest and recovery TXT records.
 
 **Recommendation: keep DNS at GoDaddy and add two records** (`track` and `go`, both pointing at the new server). This doesn't touch the website or email. HTTPS comes from the server itself (Caddy, free). Visitor countries then come from a free IP-to-country list on the server instead of Cloudflare; that's a small code change to make before launch. Moving everything to Cloudflare would add attack protection, but any record missed in the move could break company email, so it's better as a separate, later step.
+
+## 13. Live server (since 22 Dec)
+
+- **Where:** AWS Lightsail `caleto-apps` (3.130.29.32, Ohio), shared with the Caleto CRM. Dashboard **https://track.caleto.ai** (API `api.track.caleto.ai`, Route 53); short links **go.caleto.com** (GoDaddy A record).
+- **On the server:** `~/caleto-track` holds the compose file (MySQL, PlanetScale bridge, Redis, Redis bridge, app; about 1.5 GB in all), `.env` (secrets, mode 600), `src/` (code), `build.sh`, `backup.sh` (03:15 nightly, 14 days kept in `~/backups`) and `cron.sh` (hourly job). `~/proxy` is the shared Caddy (HTTPS); its `caleto_track_upstream` snippet sets the real visitor IP and drops fakeable Cloudflare headers.
+- **Email:** Resend, from `Caleto Track <login@caleto.ai>`.
+- **Deploying:** commit, then `scripts/caleto/deploy.sh` (builds on the Mac, copies the result). Don't build on the server: its CPU is throttled after short bursts.
+- **Not done yet:**
+  - **Visitor countries** show as "Unknown" until we add a free IP-to-country list, or put go.caleto.com behind Cloudflare.
+  - **Clients' own domains** need on-demand HTTPS in Caddy before they work.
