@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const DOMAINS_PER_RUN = 50;
+const CHECK_CONCURRENCY = 10;
 const UNCONFIRMED_GRACE_MS = 72 * 60 * 60 * 1000; // 3 days
 
 function authorized(req: Request) {
@@ -53,14 +54,18 @@ export async function GET(req: Request) {
     });
   }
 
-  // 2. Re-check verified custom domains (least recently confirmed first).
-  // lastChecked = last time the domain was confirmed valid. A domain that
-  // is definitely invalid is switched off at once; one that can't be checked
-  // (DNS errors) is switched off once it has gone unconfirmed for 3 days.
+  // 2. Re-check verified custom domains.
+  // - lastChecked = last time the domain was confirmed valid; it drives the
+  //   3-day grace period for domains whose DNS can't be checked.
+  // - updatedAt is bumped on every attempt, whatever the outcome, and the
+  //   queue is ordered by it, so failing domains go to the back and can't
+  //   keep healthy ones from being re-checked.
+  // A domain that is definitely invalid is switched off at once; one that
+  // can't be checked is switched off once unconfirmed for 3 days.
   const domains = await prisma.domain.findMany({
     where: { verified: true, projectId: { not: null } },
     select: { id: true, slug: true, lastChecked: true },
-    orderBy: { lastChecked: "asc" },
+    orderBy: { updatedAt: "asc" },
     take: DOMAINS_PER_RUN * 2,
   });
   const toCheck = domains
@@ -68,25 +73,29 @@ export async function GET(req: Request) {
     .slice(0, DOMAINS_PER_RUN);
 
   let unverified = 0;
-  for (const d of toCheck) {
+  const checkOne = async (d: (typeof toCheck)[number]) => {
+    const now = new Date();
     const { pointsHere, ownershipProven, definitelyInvalid } =
       await checkCaletoDomain(d.slug, d.id);
     if (pointsHere && ownershipProven) {
       await prisma.domain.update({
         where: { id: d.id },
-        data: { lastChecked: new Date() },
+        data: { lastChecked: now, updatedAt: now },
       });
-      continue;
+      return;
     }
     const graceExpired =
-      Date.now() - d.lastChecked.getTime() > UNCONFIRMED_GRACE_MS;
-    if (definitelyInvalid || graceExpired) {
-      unverified++;
-      await prisma.domain.update({
-        where: { id: d.id },
-        data: { verified: false },
-      });
-    }
+      now.getTime() - d.lastChecked.getTime() > UNCONFIRMED_GRACE_MS;
+    const switchOff = definitelyInvalid || graceExpired;
+    if (switchOff) unverified++;
+    await prisma.domain.update({
+      where: { id: d.id },
+      data: { updatedAt: now, ...(switchOff ? { verified: false } : {}) },
+    });
+  };
+  // a few at a time, so one slow nameserver can't hold up the run
+  for (let i = 0; i < toCheck.length; i += CHECK_CONCURRENCY) {
+    await Promise.all(toCheck.slice(i, i + CHECK_CONCURRENCY).map(checkOne));
   }
 
   return NextResponse.json({

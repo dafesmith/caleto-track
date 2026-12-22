@@ -3,7 +3,11 @@ import {
   DUB_CUSTOM_DOMAIN_CNAME,
 } from "@/lib/domain-connect/constants";
 import { createHmac } from "crypto";
-import { promises as dns } from "dns";
+import { promises as dnsPromises } from "dns";
+
+// Short timeouts so an unresponsive nameserver fails fast (counted as "not
+// definite") instead of stalling the hourly domain re-check.
+const dns = new dnsPromises.Resolver({ timeout: 3000, tries: 2 });
 
 const normalize = (s: string) => s.toLowerCase().replace(/\.$/, "");
 
