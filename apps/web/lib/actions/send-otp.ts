@@ -23,6 +23,16 @@ const schema = z.object({
 });
 
 // Send OTP to email to verify account
+// One key per real inbox: drops "+tags", and for Gmail also the dots and
+// the googlemail.com alias, which all reach the same inbox.
+function canonicalMailbox(email: string) {
+  let [local = "", domain = ""] = email.toLowerCase().trim().split("@");
+  local = local.replace(/\+.*$/, "");
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return `${local}@${domain}`;
+}
+
 export const sendOtpAction = actionClient
   .inputSchema(schema, {
     handleValidationErrorsShape: async (ve) =>
@@ -39,7 +49,7 @@ export const sendOtpAction = actionClient
     });
     await assertRateLimit({
       policy: RATELIMIT_POLICIES.signupOtpSendPerMailbox,
-      identifier: email.toLowerCase().replace(/\+[^@]*@/, "@"),
+      identifier: canonicalMailbox(email),
     });
     await assertRateLimit({
       policy: RATELIMIT_POLICIES.signupOtpSendPerIp,
