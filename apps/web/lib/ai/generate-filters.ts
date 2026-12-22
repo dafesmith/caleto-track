@@ -12,11 +12,24 @@ function getDescription(schema: z.ZodTypeAny): string {
   return s.description ?? s._def?.description ?? "";
 }
 
+// Caleto: Anthropic structured output allows at most 24 optional fields.
+// Leave out filters a person wouldn't describe in words (internal IDs,
+// conversion-only and deprecated ones) so the schema fits.
+const AI_EXCLUDED_FILTERS = new Set<string>([
+  "linkId",
+  "customerId",
+  "eventName",
+  "saleType",
+  "root",
+  "tagIds",
+  "qr",
+]);
+
 /** Schema for AI filter generation: same keys as analytics filters but all string (no parseFilterValue transform). */
 function buildAIFilterSchema() {
   const shape = analyticsQuerySchema.shape as Record<string, z.ZodTypeAny>;
   const entries = VALID_ANALYTICS_FILTERS.filter(
-    (key) => shape[key] != null,
+    (key) => shape[key] != null && !AI_EXCLUDED_FILTERS.has(key),
   ).map((key) => {
     return [
       key,
@@ -47,6 +60,9 @@ export async function generateFilters(prompt: string) {
       system: SYSTEM_PROMPT,
       prompt,
       temperature: 0.4,
+      // Caleto: use a JSON tool instead of strict structured output, which
+      // rejects schemas with many optional fields ("Schema is too complex").
+      providerOptions: { anthropic: { structuredOutputMode: "jsonTool" } },
     });
 
     for await (const partialObject of partialOutputStream) {

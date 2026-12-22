@@ -14,6 +14,9 @@ export async function generateCsvMapping(
   (async () => {
     const { partialOutputStream } = streamText({
       model: anthropic("claude-sonnet-4-6"),
+      // Caleto: use a JSON tool instead of strict structured output, which
+      // rejects schemas with many optional fields ("Schema is too complex").
+      providerOptions: { anthropic: { structuredOutputMode: "jsonTool" } },
       output: Output.object({
         schema: z.object({
           link: z
