@@ -13,7 +13,7 @@ export function Form() {
   return (
     <AddEditDomainForm
       onSuccess={() => {
-        continueTo("plan");
+        continueTo("success")  /* Caleto: no paid-plan step */;
       }}
       enableDomainConfig={false}
       initialDomain={`${workspaceSlug}.com`}

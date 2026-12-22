@@ -1,0 +1,40 @@
+# Caleto Track — local services for trying the app on a laptop.
+# Local development only. Nothing here is meant for production.
+#   docker compose -f docker-compose.caleto.yml -p caleto-track up -d
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: planetscale
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    command: ["--max_connections=1000", "--default-authentication-plugin=mysql_native_password"]
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: [caleto-mysql:/var/lib/mysql]
+
+  # Speaks the PlanetScale HTTP API on top of the local MySQL
+  planetscale-proxy:
+    image: ghcr.io/mattrobenolt/ps-http-sim:latest
+    command: ["-mysql-no-pass", "-listen-port=3900", "-mysql-dbname=planetscale", "-mysql-addr=mysql"]
+    depends_on: [mysql]
+    ports: ["127.0.0.1:3900:3900"]
+
+  # Plain Redis + a small HTTP bridge that speaks the Upstash REST API
+  redis:
+    image: redis:7-alpine
+  redis-http:
+    image: hiett/serverless-redis-http:latest
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: local-dev-token
+      SRH_CONNECTION_STRING: "redis://redis:6379"
+    depends_on: [redis]
+    ports: ["127.0.0.1:8079:80"]
+
+  # Catches outgoing email (login links) — open http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+
+volumes:
+  caleto-mysql:

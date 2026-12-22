@@ -101,3 +101,16 @@ body {
   background-color: #0b0b0d;
   color: #f4f4f6;
 }
+
+/* Caleto Track: dark form fields (the forms plugin defaults to white) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  background-color: #141417;
+  color: #f4f4f6;
+  border-color: #34343a;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #5a5a63;
+}

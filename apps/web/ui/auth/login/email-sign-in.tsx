@@ -144,7 +144,7 @@ export const EmailSignIn = ({ next }: { next?: string }) => {
               name="email"
               autoFocus={!isMobile && !showPasswordField}
               type="email"
-              placeholder="panic@thedis.co"
+              placeholder="you@agency.com"
               autoComplete="email"
               required
               value={email}

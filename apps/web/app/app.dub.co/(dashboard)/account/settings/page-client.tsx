@@ -79,7 +79,7 @@ export function SettingsPageClient() {
           name: "email",
           type: "email",
           defaultValue: session?.user?.email || undefined,
-          placeholder: "panic@thedis.co",
+          placeholder: "you@agency.com",
         }}
         helpText={<UpdateSubscription />}
         handleSubmit={(data) =>

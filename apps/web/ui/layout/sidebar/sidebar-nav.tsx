@@ -124,7 +124,7 @@ export function SidebarNav<T extends Record<any, any>>({
                   href="/"
                   className="block overflow-visible rounded-lg px-1 py-4 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-black/50"
                 >
-                  <NavWordmark className="h-5 overflow-visible" isInApp />
+                  <NavWordmark variant="symbol" className="h-8 w-8" isInApp />
                 </Link>
               </div>
               {(!currentArea ||

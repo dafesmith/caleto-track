@@ -28,6 +28,20 @@ export const authMethods = [
 
 export type AuthMethod = (typeof authMethods)[number];
 
+// Caleto Track: only email login is on by default. SAML SSO relied on the
+// commercial (ee) API and is never offered. Google / GitHub login can be
+// switched on once OAuth apps exist, e.g.
+//   NEXT_PUBLIC_CALETO_LOGIN_METHODS=email,password,google
+const caletoLoginMethods: AuthMethod[] = (
+  process.env.NEXT_PUBLIC_CALETO_LOGIN_METHODS || "email,password"
+)
+  .split(",")
+  .map((m) => m.trim())
+  .filter(
+    (m): m is AuthMethod =>
+      m !== "saml" && (authMethods as readonly string[]).includes(m),
+  );
+
 export const errorCodes = {
   "no-credentials": "Please provide an email and password.",
   "invalid-credentials": "Email or password is incorrect.",
@@ -72,7 +86,7 @@ export const LoginFormContext = createContext<{
 });
 
 export default function LoginForm({
-  methods = [...authMethods],
+  methods = caletoLoginMethods,
   next,
 }: {
   methods?: AuthMethod[];

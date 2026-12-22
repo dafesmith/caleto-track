@@ -75,7 +75,7 @@ export const SignUpEmail = () => {
           </span>
           <Input
             type="email"
-            placeholder="panic@thedis.co"
+            placeholder="you@agency.com"
             autoComplete="email"
             required
             readOnly={!errors.email && lockEmail}

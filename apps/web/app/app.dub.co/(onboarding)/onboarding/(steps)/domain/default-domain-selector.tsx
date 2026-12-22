@@ -5,7 +5,6 @@ import { OnboardingStep } from "@/lib/onboarding/types";
 import {
   Button,
   CircleCheck,
-  Crown,
   type Icon,
   withFillVariant,
 } from "@dub/ui";
@@ -23,7 +22,7 @@ export function DefaultDomainSelector() {
 
   return (
     <>
-      <div className="animate-fade-in mx-auto grid w-full gap-4 sm:max-w-[600px] sm:grid-cols-2">
+      <div className="animate-fade-in mx-auto grid w-full gap-4 sm:max-w-[300px]">
         <DomainOption
           step="domain/custom"
           icon="https://assets.dub.co/icons/domain-sign.webp"
@@ -35,34 +34,12 @@ export function DefaultDomainSelector() {
           cta="Connect domain"
           testId={testIds.onboarding.connectDomain}
         />
-        <DomainOption
-          step="domain/register"
-          icon="https://assets.dub.co/icons/gift.webp"
-          bannerIcon={Crown}
-          bannerText="Paid plan required"
-          title={
-            <>
-              Claim a free <DomainChip>.link</DomainChip> domain
-            </>
-          }
-          description={
-            <>
-              Register a domain like{" "}
-              <span className="font-mono font-semibold text-neutral-900">
-                {workspaceSlug && workspaceSlug.length < 8
-                  ? workspaceSlug
-                  : "company"}
-                .link
-              </span>{" "}
-              – free for 1 year
-            </>
-          }
-          cta="Claim .link domain"
-        />
+        {/* Caleto Track: upstream also offers a free .link domain bought
+            through Dub's registrar account; removed. */}
       </div>
       <div className="mx-auto mt-8 w-full max-w-sm">
         <LaterButton
-          next="plan"
+          next="success"
           className="mt-4"
           data-testid={testIds.onboarding.skipDomain}
         />

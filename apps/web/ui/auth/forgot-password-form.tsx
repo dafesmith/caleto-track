@@ -42,7 +42,7 @@ export const ForgotPasswordForm = () => {
               type="email"
               autoFocus={!isMobile}
               value={email}
-              placeholder="panic@thedis.co"
+              placeholder="you@agency.com"
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>

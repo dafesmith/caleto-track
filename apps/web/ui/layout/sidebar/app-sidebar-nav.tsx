@@ -8,7 +8,6 @@ import {
   DiamondTurnRight,
   Folder,
   Gear2,
-  Globe,
   ShieldCheck,
   Tag,
 } from "@dub/ui/icons";
@@ -72,11 +71,7 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
               return false;
             },
           },
-          {
-            name: "Domains",
-            icon: Globe,
-            href: `/${slug}/links/domains`,
-          },
+          // Caleto Track: "Domains" page lived in the commercial (ee) folder.
         ],
       },
       {
