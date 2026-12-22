@@ -411,3 +411,19 @@ Plus a burst test: 20 different visitors at once → 20 clicks counted.
 - **Not done yet:**
   - **Visitor countries** show as "Unknown" until we add a free IP-to-country list, or put go.caleto.com behind Cloudflare.
   - **Clients' own domains** need on-demand HTTPS in Caddy before they work.
+
+### 13.x Visitor countries and clients' own domains (22 Dec 2026)
+
+- **Countries:** DB-IP "IP to Country Lite" (free, CC BY 4.0; credited on the
+  Analytics locations card) at `~/caleto-track/geoip/country.mmdb`, mounted
+  read-only into the web container as `/geoip`, path in `.env`
+  (`CALETO_GEOIP_DB`). `geoip-update.sh` refreshes it on the 3rd of each month
+  (cron `30 4 3 * *`).
+- **HTTPS for clients' own domains:** Caddy has one global on-demand TLS
+  "ask" check, owned by the CRM (`http://localhost:9123` block). Track added
+  lines to that block: names that are not `*.crm.caleto.ai` are passed to
+  Track's `/api/caleto/tls-check`, which needs `CALETO_TLS_ASK_TOKEN` (in
+  `.env`; also in the Caddyfile) and answers yes only for domains added **and
+  verified** in a Track workspace. A catch-all `https://` block at the end of
+  the Caddyfile serves those domains. Keep it last.
+- `~/caleto-track/sql.sh` runs SQL from stdin against the Track database.
