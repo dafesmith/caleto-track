@@ -1,10 +1,10 @@
 import { getAnalytics } from "@/lib/analytics/get-analytics";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { recordLink } from "@/lib/tinybird";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { ABTestVariantsSchema, linkEventSchema } from "@/lib/zod/schemas/links";
 import { Link } from "@prisma/client";
-import { waitUntil } from "@vercel/functions";
 import { linkCache } from "./cache";
 import { includeTags } from "./include-tags";
 

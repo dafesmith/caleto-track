@@ -1,5 +1,6 @@
 import { isFirstConversion } from "@/lib/analytics/is-first-conversion";
 import { includeTags } from "@/lib/api/links/include-tags";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { recordSale } from "@/lib/tinybird";
 import { LeadEventTB } from "@/lib/types";
@@ -7,7 +8,6 @@ import { redis } from "@/lib/upstash";
 import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformSaleEventData } from "@/lib/webhook/transform";
 import { nanoid } from "@dub/utils";
-import { waitUntil } from "@vercel/functions";
 import { shopifyCheckoutCache } from "./checkout-cache";
 import { ShopifyError } from "./error";
 import { ShopifyOrder } from "./schema";

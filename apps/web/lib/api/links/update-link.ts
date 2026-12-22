@@ -1,4 +1,5 @@
 import { getOwnedLinkImageKey } from "@/lib/api/links/get-owned-link-image-key";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { isNotHostedImage, storage } from "@/lib/storage";
 import { recordLink } from "@/lib/tinybird";
@@ -11,7 +12,6 @@ import {
   truncate,
 } from "@dub/utils";
 import { Prisma } from "@prisma/client";
-import { waitUntil } from "@vercel/functions";
 import { createId } from "../create-id";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { scheduleABTestCompletion } from "./ab-test-scheduler";

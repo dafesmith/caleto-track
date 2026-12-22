@@ -1,9 +1,9 @@
 import { getOwnedLinkImageKey } from "@/lib/api/links/get-owned-link-image-key";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import { storage } from "@/lib/storage";
 import { recordLink } from "@/lib/tinybird";
 import { chunk } from "@dub/utils";
-import { waitUntil } from "@vercel/functions";
 import { linkCache } from "./cache";
 import { ExpandedLink } from "./utils";
 

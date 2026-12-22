@@ -7,6 +7,7 @@ import {
 } from "@/lib/api/links";
 import { parseRequestBody } from "@/lib/api/utils";
 import { withWorkspace } from "@/lib/auth";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { prisma } from "@/lib/prisma";
 import { NewLinkProps } from "@/lib/types";
@@ -16,7 +17,6 @@ import {
   linkEventSchema,
 } from "@/lib/zod/schemas/links";
 import { deepEqual } from "@dub/utils";
-import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 // PUT /api/links/upsert – update or create a link

@@ -1,6 +1,7 @@
 import { createId } from "@/lib/api/create-id";
 import { getLinkOrThrow } from "@/lib/api/links/get-link-or-throw";
 import { withWorkspace } from "@/lib/auth";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { verifyFolderAccess } from "@/lib/folder/permissions";
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import { prisma } from "@/lib/prisma";
@@ -8,7 +9,6 @@ import {
   createDashboardQuerySchema,
   dashboardSchema,
 } from "@/lib/zod/schemas/dashboard";
-import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 import * as z from "zod/v4";
 

@@ -8,6 +8,7 @@ import {
   CALETO_MAX_WORKSPACES_PER_USER,
   CALETO_WORKSPACE_LIMITS,
 } from "@/lib/caleto/limits";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { checkIfUserExists } from "@/lib/planetscale";
 import { prisma } from "@/lib/prisma";
 import { storage } from "@/lib/storage";
@@ -17,7 +18,6 @@ import {
 } from "@/lib/zod/schemas/workspaces";
 import { nanoid, R2_URL } from "@dub/utils";
 import { Prisma } from "@prisma/client";
-import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 // GET /api/workspaces - get all projects for the current user

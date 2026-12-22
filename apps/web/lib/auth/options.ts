@@ -1,3 +1,4 @@
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { isBlacklistedEmail } from "@/lib/edge-config";
 import { jackson } from "@/lib/jackson";
 import { welcomeUserJob } from "@/lib/jobs/handlers/welcome-user-job";
@@ -11,7 +12,6 @@ import LoginLink from "@dub/email/templates/login-link";
 import { APP_DOMAIN } from "@dub/utils";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { PrismaClient } from "@prisma/client";
-import { waitUntil } from "@vercel/functions";
 import { User, type NextAuthOptions } from "next-auth";
 import { AdapterAccount, AdapterUser } from "next-auth/adapters";
 import { JWT } from "next-auth/jwt";

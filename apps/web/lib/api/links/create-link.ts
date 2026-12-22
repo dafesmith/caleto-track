@@ -1,3 +1,4 @@
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { qstash } from "@/lib/cron";
 import { prisma } from "@/lib/prisma";
 import { isNotHostedImage, storage } from "@/lib/storage";
@@ -12,7 +13,6 @@ import {
 } from "@dub/utils";
 import { linkConstructorSimple } from "@dub/utils/src/functions/link-constructor";
 import { Prisma } from "@prisma/client";
-import { waitUntil } from "@vercel/functions";
 import { createId } from "../create-id";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { withPrismaRetry } from "../utils/with-prisma-retry";

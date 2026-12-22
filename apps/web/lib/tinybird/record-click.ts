@@ -1,3 +1,4 @@
+import { waitUntil } from "@/lib/caleto/wait-until";
 import {
   LOCALHOST_GEO_DATA,
   LOCALHOST_IP,
@@ -6,7 +7,7 @@ import {
   getDomainWithoutWWW,
 } from "@dub/utils";
 import { EU_COUNTRY_CODES } from "@dub/utils/src/constants/countries";
-import { geolocation, ipAddress, waitUntil } from "@vercel/functions";
+import { geolocation, ipAddress } from "@vercel/functions";
 import { userAgent } from "next/server";
 import { recordClickCache } from "../api/links/record-click-cache";
 import { recordCaletoClick, useCaletoClickStore } from "../caleto/click-store";

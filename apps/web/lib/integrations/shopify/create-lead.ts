@@ -1,5 +1,6 @@
 import { createId } from "@/lib/api/create-id";
 import { includeTags } from "@/lib/api/links/include-tags";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { getNormalizedEmail } from "@/lib/email/normalize-email";
 import { generateRandomName } from "@/lib/names";
 import { prisma } from "@/lib/prisma";
@@ -8,7 +9,6 @@ import { sendWorkspaceWebhook } from "@/lib/webhook/publish";
 import { transformLeadEventData } from "@/lib/webhook/transform";
 import { leadEventSchemaTB } from "@/lib/zod/schemas/leads";
 import { nanoid } from "@dub/utils";
-import { waitUntil } from "@vercel/functions";
 import { queueGoogleAdsConversionUpload } from "../google-ads/upload-conversion";
 import { ShopifyError } from "./error";
 import { ShopifyOrder } from "./schema";

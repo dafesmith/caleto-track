@@ -1,7 +1,7 @@
 "use server";
 
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
-import { waitUntil } from "@vercel/functions";
 import * as z from "zod/v4";
 import { syncWorkspaceWebhookStatus } from "../webhook/click-webhook-workspaces";
 import { authActionClient } from "./safe-action";

@@ -1,11 +1,11 @@
 import { DubApiError } from "@/lib/api/errors";
 import { withWorkspace } from "@/lib/auth";
+import { waitUntil } from "@/lib/caleto/wait-until";
 import { prisma } from "@/lib/prisma";
 import {
   dashboardSchema,
   updateDashboardBodySchema,
 } from "@/lib/zod/schemas/dashboard";
-import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 const getDashboardOrThrow = async ({
