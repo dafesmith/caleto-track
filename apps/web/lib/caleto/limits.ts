@@ -1,16 +1,12 @@
-// Caleto has no paid plans: every workspace gets these limits when it is created.
+import { CALETO_PLANS } from "./plans";
+
+// Caleto: every new workspace starts on the Free plan; paid plans come from
+// Stripe (see lib/caleto/plans.ts and app/api/stripe/webhook).
+// Caleto staff can still raise a client's limits by hand.
 export const CALETO_WORKSPACE_LIMITS = {
-  // Dub's "business" plan unlocks every link/domain option and the Viewer
-  // role (for clients). Conversion tracking stays off (lib/plan-capabilities).
-  plan: "business",
-  usageLimit: 100_000_000, // clicks per month
-  linksLimit: 1_000_000, // links per month
-  domainsLimit: 100,
-  tagsLimit: 1_000,
-  foldersLimit: 100,
-  usersLimit: 100,
-  aiLimit: 1_000,
-} as const;
+  plan: "free",
+  ...CALETO_PLANS.free.limits,
+};
 
 // How many workspaces one person may own (set CALETO_MAX_WORKSPACES_PER_USER
 // to change it).

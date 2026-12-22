@@ -21,6 +21,7 @@ export function getEnabledLoginMethods(): CaletoLoginMethod[] {
     password: true,
   };
   return (BRAND.auth.methods as readonly string[]).filter(
-    (m): m is CaletoLoginMethod => m in configured && configured[m as CaletoLoginMethod],
+    (m): m is CaletoLoginMethod =>
+      m in configured && configured[m as CaletoLoginMethod],
   );
 }

@@ -1,3 +1,4 @@
+import { caletoPlanName } from "@/lib/caleto/plans";
 import { prisma } from "@/lib/prisma";
 import { sendBatchEmail } from "@dub/email";
 import ClicksExceeded from "@dub/email/templates/clicks-exceeded";
@@ -98,7 +99,7 @@ const formatLimitSlackMessage = ({
           type: "section",
           text: {
             type: "mrkdwn",
-            text: `Your Caleto workspace, <${workspaceUrl}|*${workspace.name}*>, has exceeded the *${capitalize(workspace.plan)} Plan* limit of *${nFormatter(workspace.usageLimit)} link clicks/month*. You have used *${nFormatter(workspace.usage, { digits: 2 })} link clicks* across all your links in your current billing cycle.`,
+            text: `Your Caleto workspace, <${workspaceUrl}|*${workspace.name}*>, has exceeded the *${caletoPlanName(workspace.plan)} Plan* limit of *${nFormatter(workspace.usageLimit)} link clicks/month*. You have used *${nFormatter(workspace.usage, { digits: 2 })} link clicks* across all your links in your current billing cycle.`,
           },
         },
         {

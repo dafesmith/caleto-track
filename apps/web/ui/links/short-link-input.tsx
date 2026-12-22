@@ -1,5 +1,7 @@
 "use client";
 
+import { caletoPlanName } from "@/lib/caleto/plans";
+
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkProps } from "@/lib/types";
 import { DOMAINS_MAX_PAGE_SIZE } from "@/lib/zod/schemas/domains";
@@ -386,15 +388,15 @@ export const ShortLinkInput = forwardRef<HTMLInputElement, ShortLinkInputProps>(
         {error ? (
           error.includes("Upgrade to") ? (
             <p className="mt-2 text-sm text-red-600" id="key-error">
-              {error.split(`Upgrade to ${nextPlan.name}`)[0]}
+              {error.split(`Upgrade to ${caletoPlanName(nextPlan.name)}`)[0]}
               <a
                 className="cursor-pointer underline"
                 href={`/${slug}/upgrade`}
                 target="_blank"
               >
-                Upgrade to {nextPlan.name}
+                Upgrade to {caletoPlanName(nextPlan.name)}
               </a>
-              {error.split(`Upgrade to ${nextPlan.name}`)[1]}
+              {error.split(`Upgrade to ${caletoPlanName(nextPlan.name)}`)[1]}
             </p>
           ) : (
             <p className="mt-2 text-sm text-red-600" id="key-error">

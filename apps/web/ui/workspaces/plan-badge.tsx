@@ -1,6 +1,6 @@
+import { caletoPlanName } from "@/lib/caleto/plans";
 import { PlanProps } from "@/lib/types";
 import { Badge } from "@dub/ui";
-import { capitalize } from "@dub/utils";
 
 export default function PlanBadge({ plan }: { plan: PlanProps }) {
   return (
@@ -17,7 +17,7 @@ export default function PlanBadge({ plan }: { plan: PlanProps }) {
                 : "neutralGradient"
       }
     >
-      {capitalize(plan)}
+      {caletoPlanName(plan)}
     </Badge>
   );
 }

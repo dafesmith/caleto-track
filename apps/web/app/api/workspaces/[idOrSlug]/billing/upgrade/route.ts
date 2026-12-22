@@ -1,10 +1,9 @@
 import { DubApiError } from "@/lib/api/errors";
 import { getDubAdminRole, withWorkspace } from "@/lib/auth";
-import { getFeatureFlags } from "@/lib/edge-config";
+import { caletoLookupKey } from "@/lib/caleto/plans";
 import { stripe } from "@/lib/stripe";
-import { isEligibleForTrial } from "@/lib/stripe/is-eligible-for-trial";
 import { booleanQuerySchema } from "@/lib/zod/schemas/misc";
-import { APP_DOMAIN, DUB_TRIAL_PERIOD_DAYS } from "@dub/utils";
+import { APP_DOMAIN } from "@dub/utils";
 import { NextResponse } from "next/server";
 import * as z from "zod/v4";
 
@@ -25,13 +24,9 @@ export const POST = withWorkspace(
       await req.json(),
     );
 
-    if (workspace.disabledAt) {
-      plan = "advanced";
-      period = "yearly";
-    }
-
-    const lookupKey =
-      tier > 1 ? `${plan}${tier}_${period}` : `${plan}_${period}`;
+    // Caleto: one price per plan and period (no tiers), lookup key e.g. "pro_monthly".
+    void tier;
+    const lookupKey = caletoLookupKey(plan, period);
 
     const prices = await stripe.prices.list({
       lookup_keys: [lookupKey],
@@ -97,14 +92,9 @@ export const POST = withWorkspace(
         });
       }
 
-      const flags = await getFeatureFlags({ workspaceId: workspace.id });
-
       try {
         const { url } = await stripe.billingPortal.sessions.create({
           customer: workspace.stripeId,
-          ...(flags.noProrationUpgrade
-            ? { configuration: "bpc_1TyLVFAlJJEpqkPVbJdDVr4m" }
-            : {}),
           return_url: baseUrl,
           flow_data: {
             type: "subscription_update_confirm",
@@ -151,31 +141,33 @@ export const POST = withWorkspace(
         billing_address_collection: "required",
         success_url: onboarding
           ? `${APP_DOMAIN}/onboarding/success?workspace=${workspace.slug}`
-          : `${APP_DOMAIN}/${workspace.slug}?upgraded=true&plan=${plan}&period=${period}`,
+          : `${APP_DOMAIN}/${workspace.slug}/settings/billing?upgraded=true`,
         cancel_url: baseUrl,
         line_items: [{ price: prices.data[0].id, quantity: 1 }],
         allow_promotion_codes: true,
+        // Caleto: no tax registrations yet (Stripe Tax monitors thresholds).
         automatic_tax: {
-          enabled: true,
+          enabled: false,
         },
         tax_id_collection: {
           enabled: true,
         },
         mode: "subscription",
-        ...(isEligibleForTrial({ workspace, session })
-          ? {
-              subscription_data: {
-                trial_period_days: DUB_TRIAL_PERIOD_DAYS,
-              },
-            }
-          : {}),
+        subscription_data: {
+          metadata: { workspaceId: workspace.id },
+        },
         client_reference_id: workspace.id,
         metadata: {
-          dubCustomerId: session.user.id,
+          workspaceId: workspace.id,
+          userId: session.user.id,
         },
       });
 
-      return NextResponse.json({ id: stripeSession.id });
+      // Caleto: Stripe-hosted Checkout; the browser goes straight to it.
+      return NextResponse.json({
+        id: stripeSession.id,
+        url: stripeSession.url,
+      });
     }
   },
   {

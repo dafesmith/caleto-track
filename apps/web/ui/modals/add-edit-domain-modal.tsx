@@ -1,9 +1,10 @@
+import { caletoPlanName } from "@/lib/caleto/plans";
 import { clientAccessCheck } from "@/lib/client-access-check";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { DomainProps } from "@/lib/types";
 import { AddEditDomainForm } from "@/ui/domains/add-edit-domain-form";
 import { Button, ButtonProps, Modal, TooltipContent } from "@dub/ui";
-import { capitalize, pluralize } from "@dub/utils";
+import { pluralize } from "@dub/utils";
 import {
   Dispatch,
   SetStateAction,
@@ -67,7 +68,7 @@ function AddDomainButton({
         disabledTooltip={
           exceededDomains ? (
             <TooltipContent
-              title={`You can only add up to ${domainsLimit} ${pluralize("domain", domainsLimit || 0)} on the ${capitalize(plan)} plan. Upgrade to add more domains`}
+              title={`You can only add up to ${domainsLimit} ${pluralize("domain", domainsLimit || 0)} on the ${caletoPlanName(plan)} plan. Upgrade to add more domains`}
               cta="Upgrade"
               href={`/${slug}/upgrade`}
             />

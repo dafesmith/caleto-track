@@ -1,8 +1,10 @@
 "use client";
 
+import { caletoPlanName } from "@/lib/caleto/plans";
+
 import useWorkspace from "@/lib/swr/use-workspace";
 import { buttonVariants, Crown } from "@dub/ui";
-import { capitalize, cn } from "@dub/utils";
+import { cn } from "@dub/utils";
 import Link from "next/link";
 
 export const UpgradeRequiredToast = ({
@@ -22,7 +24,7 @@ export const UpgradeRequiredToast = ({
   planToUpgradeTo = planToUpgradeTo || nextPlan?.name;
 
   const defaultCtaLabel = planToUpgradeTo
-    ? `Upgrade to ${capitalize(planToUpgradeTo)}`
+    ? `Upgrade to ${caletoPlanName(planToUpgradeTo)}`
     : "Contact support";
 
   const defaultCtaUrl = slug ? `/${slug}/upgrade` : "https://caleto.com/track";
@@ -38,7 +40,7 @@ export const UpgradeRequiredToast = ({
         <div className="min-w-0 space-y-0.5">
           <p className="text-sm font-semibold leading-5 text-neutral-900">
             {title ||
-              `You've discovered a ${capitalize(planToUpgradeTo)} feature!`}
+              `You've discovered a ${caletoPlanName(planToUpgradeTo)} feature!`}
           </p>
           <p className="text-[13px] leading-snug text-neutral-500">{message}</p>
         </div>

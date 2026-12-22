@@ -5,6 +5,7 @@ import useWorkspace from "@/lib/swr/use-workspace";
 import { useKeyboardShortcut, useRouterStuff } from "@dub/ui";
 import {
   Bell,
+  CreditCard,
   DiamondTurnRight,
   Folder,
   Gear2,
@@ -140,6 +141,11 @@ const NAV_AREAS: SidebarNavAreas<SidebarNavData> = {
             name: "API keys",
             icon: Key,
             href: `/${slug}/settings/tokens`,
+          },
+          {
+            name: "Plan & billing",
+            icon: CreditCard,
+            href: `/${slug}/settings/billing`,
           },
         ],
       },

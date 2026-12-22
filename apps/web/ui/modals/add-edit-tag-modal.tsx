@@ -1,3 +1,4 @@
+import { caletoPlanName } from "@/lib/caleto/plans";
 import { clientAccessCheck } from "@/lib/client-access-check";
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useTags from "@/lib/swr/use-tags";
@@ -16,7 +17,7 @@ import {
   useKeyboardShortcut,
   useMediaQuery,
 } from "@dub/ui";
-import { capitalize, cn, pluralize } from "@dub/utils";
+import { cn, pluralize } from "@dub/utils";
 import {
   Dispatch,
   FormEvent,
@@ -229,7 +230,7 @@ function AddTagButton({
         disabledTooltip={
           exceededTags ? (
             <TooltipContent
-              title={`You can only add up to ${tagsLimit} ${pluralize("tag", tagsLimit || 0)} on the ${capitalize(plan)} plan. Upgrade to add more tags`}
+              title={`You can only add up to ${tagsLimit} ${pluralize("tag", tagsLimit || 0)} on the ${caletoPlanName(plan)} plan. Upgrade to add more tags`}
               cta="Upgrade"
               href={`/${slug}/upgrade`}
             />

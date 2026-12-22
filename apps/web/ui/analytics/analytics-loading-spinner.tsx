@@ -1,3 +1,4 @@
+import { caletoPlanName } from "@/lib/caleto/plans";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LoadingSpinner } from "@dub/ui";
 import { Lock } from "lucide-react";
@@ -15,14 +16,14 @@ export function AnalyticsLoadingSpinner() {
         <Lock className="h-5 w-5 text-neutral-500" />
       </div>
       <p className="mt-2 text-sm text-neutral-500">
-        {nextPlan.name} plan required to view more analytics
+        {caletoPlanName(nextPlan.name)} plan required to view more analytics
       </p>
       <Link
         href={slug ? `/${slug}/upgrade` : "https://caleto.com/track"}
         {...(slug ? {} : { target: "_blank" })}
         className="w-full rounded-md border border-black bg-black px-3 py-1.5 text-center text-sm text-white transition-all hover:bg-neutral-800 hover:ring-4 hover:ring-neutral-200"
       >
-        Upgrade to {nextPlan.name}
+        Upgrade to {caletoPlanName(nextPlan.name)}
       </Link>
     </div>
   ) : (

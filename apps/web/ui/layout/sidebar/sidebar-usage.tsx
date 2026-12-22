@@ -234,9 +234,9 @@ function UsageInner() {
                 }}
               />
             </DynamicTooltipWrapper>
-          ) : // Caleto: no paid plans, so never show "Upgrade plan"
-          false && (warning || plan === "free") && plan !== "enterprise" ? (
-            <Link href={`/${slug}/upgrade`}>
+          ) : // Caleto: Free workspaces (or ones near a limit) see "Upgrade plan"
+          (warning || plan === "free") && plan !== "enterprise" ? (
+            <Link href={`/${slug}/settings/billing`}>
               <Button
                 text="Upgrade plan"
                 variant="primary"

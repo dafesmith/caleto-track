@@ -427,3 +427,32 @@ Plus a burst test: 20 different visitors at once → 20 clicks counted.
   verified** in a Track workspace. A catch-all `https://` block at the end of
   the Caddyfile serves those domains. Keep it last.
 - `~/caleto-track/sql.sh` runs SQL from stdin against the Track database.
+
+## 14. Plans and Stripe billing (test mode, 22 Dec 2026)
+
+Plans (owner approved). Internal keys stay Dub's; people see the Caleto names.
+
+| Plan (key) | Price | Links/mo | Clicks/mo | Domains | Users |
+|---|---|---|---|---|---|
+| Free (`free`) | $0 | 25 | 1,000 | 1 | 1 |
+| Creator (`pro`) | $15/mo or $12/mo yearly | 500 | 25,000 | 3 | 2 |
+| Brand (`business`) | $49/mo or $39/mo yearly | 5,000 | 150,000 | 10 | 5 |
+| Agency (`advanced`) | $149/mo or $119/mo yearly | 25,000 | 750,000 | 50 | 15 |
+
+- Plans and limits: `apps/web/lib/caleto/plans.ts`. New workspaces start on Free.
+- Page: Settings → Plan & billing (`/[slug]/settings/billing`). `/[slug]/upgrade` redirects there.
+- Upgrade: Stripe-hosted Checkout (`/api/workspaces/[id]/billing/upgrade`), prices found by lookup key `${plan}_${period}`.
+- Manage billing: Stripe Customer Portal (`/billing/manage`).
+- Webhook: `POST /api/stripe/webhook` (`app/api/stripe/webhook/route.ts`). Events: checkout.session.completed, customer.subscription.created/updated/deleted, invoice.paid, invoice.payment_failed. It checks the signature, handles each event once, and always re-reads the subscription from Stripe (`lib/caleto/billing-sync.ts`), so late or repeated events are safe.
+
+Stripe test sandbox `acct_1UpY0bIupG5TdCn6` ("Caleto sandbox"), test mode only:
+
+| Product | Product ID | Monthly (lookup key) | Yearly (lookup key) |
+|---|---|---|---|
+| Caleto Track Creator | prod_VrKFyTZzn3ScmT | price_1Upbb7IupG5TdCn6Xe8WqcoK (`pro_monthly`) | price_1Upbb7IupG5TdCn6einKIRjJ (`pro_yearly`) |
+| Caleto Track Brand | prod_VrKFYPQtzdREY8 | price_1Upbb8IupG5TdCn62KB634iF (`business_monthly`) | price_1Upbb9IupG5TdCn6dcNWIs9y (`business_yearly`) |
+| Caleto Track Agency | prod_VrKF7lzmy5KW2e | price_1Upbb9IupG5TdCn6tY2krj9X (`advanced_monthly`) | price_1UpbbAIupG5TdCn6x005jN1d (`advanced_yearly`) |
+
+- Tax code on all products: txcd_10103001 (SaaS, business use). Prices are tax-exclusive; automatic tax is off until there is a tax registration.
+- Portal configuration: bpc_1UpbbKIupG5TdCn6WWE9Fxe4 (the sandbox default): switch between the six prices, update card, invoices, cancel at period end. Set `STRIPE_PORTAL_CONFIGURATION_ID` only to use a different one.
+- Still needed (owner, in keys.env and then the server .env): `STRIPE_SECRET_KEY` (sk_test_…), `STRIPE_WEBHOOK_SECRET` (from a webhook endpoint pointing to https://track.caleto.ai/api/stripe/webhook).
