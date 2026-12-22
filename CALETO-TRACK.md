@@ -218,6 +218,8 @@ Last run on the Mac on 22 Dec 2026 (second run of the day), with the local stand
 
 Earlier screenshots (01–13) are from the first run that day: login and sign-up pages (01, 04), phone size (02, 13), dashboard (03, 05), link form (06, 07), the old analytics error without Tinybird (08), and the share page before the click store (09–12).
 
+**Changed after the test (security review), type-checked but not re-run against the database:** analytics only show clicks for links the workspace still owns, and a transferred link's old click details are deleted (its count already reset to 0). Each saved click gets its own server-made ID, and counters only go up when the click was actually saved. Run the test again before going live.
+
 **Still not done**
 - Countries are only real behind Cloudflare (or after adding GeoLite2). Locally every click without Cloudflare headers is "US".
 - The sidebar "Upgrade plan" button and "Links 0 of 1M" counter (open questions 11, 12).

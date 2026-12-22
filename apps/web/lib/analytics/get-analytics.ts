@@ -213,6 +213,8 @@ export const getAnalytics = async (params: AnalyticsFilters) => {
         id: {
           in: response.data.map((item) => item.groupByField),
         },
+        // Caleto: only links this workspace still owns
+        ...(workspaceId && { projectId: workspaceId }),
       },
       select: {
         id: true,

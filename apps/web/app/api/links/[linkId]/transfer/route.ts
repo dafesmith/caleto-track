@@ -113,6 +113,14 @@ export const POST = withWorkspace(
         // set the link with the new workspace ID to be created in Tinybird
         recordLink(updatedLink),
 
+        // Caleto: the click count resets on transfer, so drop the old click
+        // details too (the old workspace must not see them any more)
+        prisma.caletoClick.deleteMany({
+          where: {
+            linkId: link.id,
+          },
+        }),
+
         // Remove the webhooks associated with the link
         prisma.linkWebhook.deleteMany({
           where: {

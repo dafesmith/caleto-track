@@ -46,10 +46,12 @@ const toMysqlDate = (d: Date) =>
 /** Save one click and bump the link's click counter. */
 export async function recordCaletoClick(c: CaletoClickData) {
   const ts = toMysqlDate(new Date(c.timestamp));
-  await conn.execute(
-    `INSERT IGNORE INTO CaletoClick (id, timestamp, workspaceId, linkId, domain, \`key\`, url, continent, country, region, city, device, browser, os, referer, refererUrl, \`trigger\`, qr)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  // Our own row id, made here: Dub's click id can be reused from a cookie.
+  const inserted = await conn.execute(
+    `INSERT INTO CaletoClick (id, clickId, timestamp, workspaceId, linkId, domain, \`key\`, url, continent, country, region, city, device, browser, os, referer, refererUrl, \`trigger\`, qr)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
+      crypto.randomUUID(),
       c.click_id,
       ts,
       c.workspace_id,
@@ -70,6 +72,8 @@ export async function recordCaletoClick(c: CaletoClickData) {
       c.qr,
     ],
   );
+  // only count the click if it was actually saved
+  if (inserted.rowsAffected !== 1) return;
   await conn.execute(
     "UPDATE Link SET clicks = clicks + 1, lastClicked = ? WHERE id = ?",
     [ts, c.link_id],
@@ -151,8 +155,9 @@ function buildWhere(
   const args: unknown[] = [toMysqlDate(q.startDate), toMysqlDate(q.endDate)];
 
   if (q.workspaceId) {
-    where.push("c.workspaceId = ?");
-    args.push(q.workspaceId);
+    // the link must still belong to this workspace (links can be transferred)
+    where.push("c.workspaceId = ?", "l.projectId = ?");
+    args.push(q.workspaceId, q.workspaceId);
   }
   const inFilter = (
     col: string,
@@ -180,7 +185,7 @@ function buildWhere(
   }
 
   return {
-    from: `FROM CaletoClick c LEFT JOIN Link l ON l.id = c.linkId WHERE ${where.join(" AND ")}`,
+    from: `FROM CaletoClick c JOIN Link l ON l.id = c.linkId WHERE ${where.join(" AND ")}`,
     args,
   };
 }
@@ -287,7 +292,7 @@ export async function queryCaletoClickEvents(
     timestamp: new Date(
       String(c.timestamp).replace(" ", "T") + "Z",
     ).toISOString(),
-    click_id: c.id,
+    click_id: c.clickId,
     link_id: c.linkId,
     url: c.url,
     country: c.country,

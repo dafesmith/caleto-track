@@ -1,7 +1,8 @@
 // Caleto: our own click store, used instead of Tinybird when
 // CALETO_ANALYTICS is not set to "tinybird". Written from scratch for the fork.
 model CaletoClick {
-  id          String   @id // the click id
+  id          String   @id // made on the server for each saved click
+  clickId     String   // Dub's click id (may come from a cookie, so not unique)
   timestamp   DateTime @default(now())
   workspaceId String
   linkId      String
@@ -22,4 +23,5 @@ model CaletoClick {
 
   @@index([workspaceId, timestamp])
   @@index([linkId, timestamp])
+  @@index([clickId])
 }
