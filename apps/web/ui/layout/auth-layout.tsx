@@ -1,5 +1,5 @@
 import { ClientOnly } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { BRAND, cn } from "@dub/utils";
 import { PropsWithChildren, Suspense } from "react";
 
 export const AuthLayout = ({
@@ -31,7 +31,7 @@ export const AuthLayout = ({
           <p className="px-20 py-8 text-center text-xs font-medium text-neutral-500 md:px-0">
             By continuing, you agree to Caleto&rsquo;s{" "}
             <a
-              href="https://caleto.com/legal/terms"
+              href={BRAND.termsUrl}
               target="_blank"
               className="font-semibold text-neutral-600 hover:text-neutral-800"
             >
@@ -39,7 +39,7 @@ export const AuthLayout = ({
             </a>{" "}
             and{" "}
             <a
-              href="https://caleto.com/legal/privacy"
+              href={BRAND.privacyUrl}
               target="_blank"
               className="font-semibold text-neutral-600 hover:text-neutral-800"
             >

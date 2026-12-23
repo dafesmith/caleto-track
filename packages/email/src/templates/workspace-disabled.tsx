@@ -1,4 +1,4 @@
-import { DUB_WORDMARK, capitalize, nFormatter } from "@dub/utils";
+import { BRAND, DUB_WORDMARK, capitalize, nFormatter } from "@dub/utils";
 import {
   Body,
   Container,
@@ -74,7 +74,7 @@ export default function WorkspaceDisabled({
               included in the {capitalize(plan)} plan, which is in violation of
               our{" "}
               <Link
-                href="https://caleto.com/legal/terms"
+                href={BRAND.termsUrl}
                 className="font-semibold text-black underline"
               >
                 fair use policy

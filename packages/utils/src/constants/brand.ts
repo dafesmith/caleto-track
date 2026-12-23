@@ -38,6 +38,9 @@ export const BRAND = {
   helpUrl: "https://caleto.com/track/help",
   docsUrl: "https://caleto.com/track/docs",
   contactUrl: "https://caleto.com/contact",
+  /** Legal pages (drafts for the owner's lawyer, hosted on caleto.ai). */
+  termsUrl: "https://caleto.ai/terms/",
+  privacyUrl: "https://caleto.ai/privacy/",
   /** Placeholder addresses — replace before going live. */
   supportEmail: "support@caleto.com",
   senderEmail: "track@caleto.com",
