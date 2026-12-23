@@ -1,8 +1,12 @@
+import { isPasswordCookieValid } from "@/lib/caleto/password-cookie";
 import { getDashboard } from "@/lib/fetchers/get-dashboard";
 import { PlanProps } from "@/lib/types";
 import Analytics from "@/ui/analytics";
+import {
+  CaletoPublicFooter,
+  CaletoPublicHeader,
+} from "@/ui/caleto/public-chrome";
 import { AuroraGradient } from "@/ui/shared/aurora-gradient";
-import { CaletoPublicFooter, CaletoPublicHeader } from "@/ui/caleto/public-chrome";
 import { Grid, ShieldKeyhole, Wordmark } from "@dub/ui";
 import { APP_DOMAIN, cn, constructMetadata } from "@dub/utils";
 import { Metadata } from "next";
@@ -42,8 +46,11 @@ export default async function DashboardPage(props: {
 
   if (
     data.password &&
-    (await cookies()).get(`dub_password_${params.dashboardId}`)?.value !==
-      data.password
+    !(await isPasswordCookieValid(
+      params.dashboardId,
+      data.password,
+      (await cookies()).get(`dub_password_${params.dashboardId}`)?.value,
+    ))
   ) {
     return (
       <main className="relative min-h-[100dvh]">
@@ -93,7 +100,6 @@ export default async function DashboardPage(props: {
       </main>
     );
   }
-
 
   return (
     <div className="flex min-h-screen flex-col justify-between bg-neutral-50/80">

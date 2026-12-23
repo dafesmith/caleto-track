@@ -1,12 +1,10 @@
 "use server";
 
 import { shouldApplyRateLimit } from "@/lib/api/environment";
-import {
-  isLinkPasswordBlocked,
-  recordWrongLinkPassword,
-} from "@/lib/caleto/link-password-limit";
+import { checkLinkPassword, clientIp } from "@/lib/caleto/link-password-limit";
+import { passwordCookieValue } from "@/lib/caleto/password-cookie";
 import { prismaEdge } from "@/lib/prisma/edge";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 export async function verifyPassword(_prevState: any, data: FormData) {
   const linkId = data.get("linkId") as string;
@@ -23,25 +21,32 @@ export async function verifyPassword(_prevState: any, data: FormData) {
 
   const { password: realPassword } = link;
 
-  // Caleto: refuse while the per-link cap of wrong guesses is reached,
-  // even for the right password, so guessing gains nothing.
-  if (shouldApplyRateLimit && (await isLinkPasswordBlocked(link.id))) {
-    return { error: "Too many attempts. Please try again in a few minutes." };
-  }
+  // Caleto: guessing limits (lib/caleto/link-password-limit.ts). While a
+  // visitor is capped, even the right password is refused.
+  const { ok, blocked } = shouldApplyRateLimit
+    ? await checkLinkPassword({
+        linkId: link.id,
+        ip: clientIp(await headers()),
+        given: password,
+        real: realPassword,
+      })
+    : { ok: !!realPassword && password === realPassword, blocked: false };
 
-  const validPassword = !!realPassword && password === realPassword;
-
-  if (validPassword) {
-    (await cookies()).set(`dub_password_${link.id}`, password, {
-      path: `/${link.key}`,
-      httpOnly: true,
-      secure: true,
-    });
+  if (ok) {
+    (await cookies()).set(
+      `dub_password_${link.id}`,
+      await passwordCookieValue(link.id, password),
+      {
+        path: `/${link.key}`,
+        httpOnly: true,
+        secure: true,
+      },
+    );
     return true;
   }
 
-  if (shouldApplyRateLimit) {
-    await recordWrongLinkPassword(link.id);
+  if (blocked) {
+    return { error: "Too many attempts. Please try again in a few minutes." };
   }
 
   return { error: "Invalid password" };

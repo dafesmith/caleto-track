@@ -2,6 +2,7 @@ import { getFirstFilterValue } from "@/lib/analytics/filter-helpers";
 import { getAnalytics } from "@/lib/analytics/get-analytics";
 import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { assertValidDateRangeForPlan } from "@/lib/api/utils/assert-valid-date-range-for-plan";
+import { isPasswordCookieValid } from "@/lib/caleto/password-cookie";
 import { waitUntil } from "@/lib/caleto/wait-until";
 import { exceededLimitError } from "@/lib/exceeded-limit-error";
 import { prisma } from "@/lib/prisma";
@@ -213,7 +214,14 @@ async function assertDashboardPassword(dashboard: {
     `dub_password_${dashboard.id}`,
   )?.value;
 
-  if (cookiePassword !== dashboard.password) {
+  // Caleto: the cookie holds a server signature, not the password.
+  if (
+    !(await isPasswordCookieValid(
+      dashboard.id,
+      dashboard.password,
+      cookiePassword,
+    ))
+  ) {
     throw new DubApiError({
       code: "unauthorized",
       message: "This dashboard is password protected",

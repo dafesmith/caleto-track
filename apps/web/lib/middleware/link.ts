@@ -1,7 +1,5 @@
-import {
-  isLinkPasswordBlocked,
-  recordWrongLinkPassword,
-} from "@/lib/caleto/link-password-limit";
+import { checkLinkPassword, clientIp } from "@/lib/caleto/link-password-limit";
+import { isPasswordCookieValid } from "@/lib/caleto/password-cookie";
 import { recordClick as recordClickJob } from "@/lib/tinybird";
 import { formatRedisLink } from "@/lib/upstash";
 import {
@@ -202,25 +200,30 @@ export async function LinkMiddleware(req: NextRequest, ev: NextFetchEvent) {
 
   // if the link is password protected
   if (password) {
-    const pw =
-      req.nextUrl.searchParams.get("pw") ||
-      req.cookies.get(`dub_password_${linkId}`)?.value;
-
-    // rewrite to auth page (/password/[domain]/[key]) if:
-    // - no `pw` param is provided
-    // - the `pw` param is incorrect
-    // this will also ensure that no clicks are tracked unless the password is correct
-    // Caleto: a ?pw= guess counts against a per-link cap (see
-    // lib/caleto/link-password-limit.ts); a saved cookie does not.
-    const pwFromUrl = req.nextUrl.searchParams.get("pw");
-    const blocked = !!pwFromUrl && (await isLinkPasswordBlocked(linkId));
+    // Caleto: the cookie holds a server signature, not the password
+    // (lib/caleto/password-cookie.ts), so it can't be used to test guesses.
+    // A ?pw= value is a guess and counts against the limits in
+    // lib/caleto/link-password-limit.ts.
+    const pw = req.nextUrl.searchParams.get("pw");
+    const realPassword = (await getLinkViaEdge({ domain, key }))?.password;
     const pwOk =
-      !blocked &&
-      !!pw &&
-      (await getLinkViaEdge({ domain, key }))?.password === pw;
-    if (!pwOk && pwFromUrl && !blocked) {
-      await recordWrongLinkPassword(linkId);
-    }
+      (await isPasswordCookieValid(
+        linkId,
+        realPassword,
+        req.cookies.get(`dub_password_${linkId}`)?.value,
+      )) ||
+      (!!pw &&
+        (
+          await checkLinkPassword({
+            linkId,
+            ip: clientIp(req.headers),
+            given: pw,
+            real: realPassword,
+          })
+        ).ok);
+
+    // rewrite to auth page (/password/[linkId]) if no valid cookie and no
+    // correct `pw` param; no clicks are tracked unless the password is right
     if (!pwOk) {
       return NextResponse.rewrite(new URL(`/password/${linkId}`, req.url), {
         headers: {

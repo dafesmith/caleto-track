@@ -1,3 +1,4 @@
+import { isPasswordCookieValid } from "@/lib/caleto/password-cookie";
 import { prismaEdge } from "@/lib/prisma/edge";
 import { Lock } from "@/ui/shared/icons";
 import { NewBackground } from "@/ui/shared/new-background";
@@ -92,7 +93,11 @@ export default async function PasswordProtectedLinkPage(props: {
 
   if (
     !link.password ||
-    (await cookies()).get(`dub_password_${link.id}`)?.value === link.password
+    (await isPasswordCookieValid(
+      link.id,
+      link.password,
+      (await cookies()).get(`dub_password_${link.id}`)?.value,
+    ))
   ) {
     redirect(link.shortLink);
   }
