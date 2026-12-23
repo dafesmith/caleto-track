@@ -19,9 +19,20 @@ const DOMAIN_RE =
 
 const GLOBE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>`;
 
+const ALLOWED_TYPES = new Set([
+  "image/x-icon",
+  "image/vnd.microsoft.icon",
+  "image/png",
+  "image/jpeg",
+  "image/gif",
+  "image/webp",
+]);
+
 const cacheHeaders = {
   "Cache-Control": "public, max-age=86400, s-maxage=86400",
   "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy":
+    "default-src 'none'; style-src 'unsafe-inline'; sandbox",
 };
 
 function globe() {
@@ -58,10 +69,13 @@ export async function GET(req: NextRequest) {
     const res = await safeFetchNode(`https://${host}/favicon.ico`, undefined, {
       timeoutMs: 4000,
     });
-    const type = res.headers.get("content-type") || "";
-    if (!res.ok || !type.startsWith("image/") || type.includes("svg")) {
-      return globe();
-    }
+    // Only plain picture formats, matched exactly. Never SVG or HTML,
+    // which could run script on our own address.
+    const type = (res.headers.get("content-type") || "")
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
+    if (!res.ok || !ALLOWED_TYPES.has(type)) return globe();
     const buf = await res.arrayBuffer();
     if (buf.byteLength === 0 || buf.byteLength > MAX_BYTES) return globe();
     return new Response(buf, {
