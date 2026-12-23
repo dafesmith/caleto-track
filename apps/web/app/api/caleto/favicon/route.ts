@@ -41,6 +41,47 @@ function globe() {
   });
 }
 
+/**
+ * Reads the body with a size cap and its own deadline (safeFetchNode's
+ * timeout ends when the headers arrive). Returns null when the body is
+ * too big or too slow, and stops reading straight away.
+ */
+async function readCapped(res: Response): Promise<Uint8Array | null> {
+  const declared = Number(res.headers.get("content-length") || 0);
+  if (declared > MAX_BYTES || !res.body) {
+    await res.body?.cancel().catch(() => {});
+    return null;
+  }
+  const reader = res.body.getReader();
+  const timer = setTimeout(() => reader.cancel().catch(() => {}), 4000);
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BYTES) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+  if (total === 0) return null;
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
+}
+
 function hostFrom(value: string | null) {
   if (!value) return null;
   let host = value.trim().toLowerCase();
@@ -76,8 +117,8 @@ export async function GET(req: NextRequest) {
       .trim()
       .toLowerCase();
     if (!res.ok || !ALLOWED_TYPES.has(type)) return globe();
-    const buf = await res.arrayBuffer();
-    if (buf.byteLength === 0 || buf.byteLength > MAX_BYTES) return globe();
+    const buf = await readCapped(res);
+    if (!buf || buf.byteLength === 0) return globe();
     return new Response(buf, {
       headers: { ...cacheHeaders, "Content-Type": type },
     });
