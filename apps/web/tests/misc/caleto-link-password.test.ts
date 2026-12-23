@@ -90,6 +90,27 @@ describe("link password limits", () => {
     ).toBe(false);
   });
 
+  it("one address guessing a lot can't lock the link for others", async () => {
+    const { checkLinkPassword } = await limit();
+    for (let i = 0; i < 400; i++)
+      await checkLinkPassword({
+        linkId: "l3",
+        ip: "6.6.6.6",
+        real: "pw",
+        given: "x",
+      });
+    expect(
+      (
+        await checkLinkPassword({
+          linkId: "l3",
+          ip: "7.7.7.7",
+          real: "pw",
+          given: "pw",
+        })
+      ).ok,
+    ).toBe(true);
+  });
+
   it("reads the visitor IP from X-Forwarded-For", async () => {
     const { clientIp } = await limit();
     expect(

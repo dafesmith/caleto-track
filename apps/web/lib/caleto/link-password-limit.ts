@@ -52,9 +52,11 @@ export async function checkLinkPassword({
     return { ok: !blocked, blocked };
   }
 
-  const [a, b] = await Promise.all([
-    ratelimit(PER_IP, WINDOW).limit(ipKey(linkId, ip)),
-    ratelimit(PER_LINK, WINDOW).limit(linkKey(linkId)),
-  ]);
-  return { ok: false, blocked: !a.success || !b.success };
+  // Count against the visitor's own cap first. Once a visitor is capped,
+  // their guesses stop counting toward the shared per-link budget, so one
+  // address can add at most PER_IP guesses to it per window.
+  const perIp = await ratelimit(PER_IP, WINDOW).limit(ipKey(linkId, ip));
+  if (!perIp.success) return { ok: false, blocked: true };
+  const perLink = await ratelimit(PER_LINK, WINDOW).limit(linkKey(linkId));
+  return { ok: false, blocked: !perLink.success };
 }
