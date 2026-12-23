@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn, OG_AVATAR_URL } from "@dub/utils";
 
 export function TokenAvatar({
   id,
@@ -9,7 +9,7 @@ export function TokenAvatar({
 }) {
   return (
     <img
-      src={`https://api.dicebear.com/9.x/shapes/svg?seed=${id}`}
+      src={`${OG_AVATAR_URL}${id}`}
       alt="avatar"
       className={cn("h-10 w-10 rounded-full", className)}
       draggable={false}

@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn, countryFlagSrc } from "@dub/utils";
 
 export function CountryFlag({
   countryCode,
@@ -10,7 +10,7 @@ export function CountryFlag({
   return (
     <img
       alt={`${countryCode} flag`}
-      src={`https://hatscripts.github.io/circle-flags/flags/${countryCode.toLowerCase()}.svg`}
+      src={countryFlagSrc(countryCode)}
       className={cn("size-4 shrink-0", className)}
     />
   );

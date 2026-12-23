@@ -23,7 +23,7 @@ export default function DubWrapped({
   workspace = {
     name: "Caleto",
     slug: "dub",
-    logo: "https://assets.dub.co/wordmark.png",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
   },
   stats = {
     "Total Links": 1429,
@@ -117,7 +117,8 @@ export default function DubWrapped({
       title: "Free .LINK domains on all paid plans",
       description:
         "We partnered with Nova Registry to offer a <b>1-year free .link custom domain</b> to all paying Caleto customers. By using a custom domain, you get <b>30% higher click-through rates</b> and better brand recognition.",
-      image: "https://assets.dub.co/blog/free-dot-link.jpg",
+      image:
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
       cta: {
         text: "Read the announcement",
         href: "https://ship.dub.co/free-domains",
@@ -127,7 +128,8 @@ export default function DubWrapped({
       title: "New link builder + dashboard",
       description:
         "We launched a new link builder, rebuilt from the ground up, to help you manage your links better. We also gave our dashboard a makeover as well.",
-      image: "https://assets.dub.co/changelog/new-dashboard.jpg",
+      image:
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
       cta: {
         text: "Read the announcement",
         href: "https://ship.dub.co/builder",
@@ -137,7 +139,8 @@ export default function DubWrapped({
       title: "Caleto API General Availability",
       description:
         "Our Caleto API went GA, allowing you to build your powerful integrations with Caleto. We also launched <b>native SDKs in 5 different languages</b>: TypeScript, Python, Ruby, PHP, and Go.",
-      image: "https://assets.dub.co/blog/dub-api.jpg",
+      image:
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
       cta: {
         text: "Read the announcement",
         href: "https://dub.co/blog/announcing-dub-api",
@@ -175,7 +178,7 @@ export default function DubWrapped({
             <Section className="my-8 rounded-lg border border-solid border-neutral-200 p-2">
               <div>
                 <Img
-                  src="https://assets.dub.co/misc/year-in-review-header.jpg"
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                   alt="header"
                   className="max-w-[500px] rounded-lg"
                 />
@@ -231,7 +234,7 @@ export default function DubWrapped({
               </Text>
             ))}
             <Img
-              src="https://assets.dub.co/misc/year-in-review-2024.jpg"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Thank you"
               className="max-w-[500px] rounded-lg"
             />
@@ -291,7 +294,7 @@ export default function DubWrapped({
               Thank you again, and happy holidays!
             </Text>
             <Img
-              src="https://assets.dub.co/misc/email-signature.png"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Email signature"
               className="max-w-[200px]"
             />

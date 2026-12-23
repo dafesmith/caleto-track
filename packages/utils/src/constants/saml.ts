@@ -1,7 +1,7 @@
 export const SAML_PROVIDERS = [
   {
     name: "Okta",
-    logo: "https://assets.dub.co/misc/icons/okta.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     saml: "okta",
     samlModalCopy: "Metadata URL",
     scim: "okta-scim-v2",
@@ -13,7 +13,7 @@ export const SAML_PROVIDERS = [
   },
   {
     name: "Entra ID (formerly Azure AD)",
-    logo: "https://assets.dub.co/misc/icons/azure.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     saml: "azure",
     samlModalCopy: "App Federation Metadata URL",
     scim: "azure-scim-v2",
@@ -25,7 +25,7 @@ export const SAML_PROVIDERS = [
   },
   {
     name: "Google",
-    logo: "https://assets.dub.co/misc/icons/google.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     saml: "google",
     samlModalCopy: "XML Metadata File",
     scim: "google",

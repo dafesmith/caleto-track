@@ -24,8 +24,11 @@ export const DEFAULT_LINK_PROPS: any = {
   userId: "",
 };
 
-export const GOOGLE_FAVICON_URL =
-  "https://www.google.com/s2/favicons?sz=64&domain_url=";
+// Caleto: link icons come from our own server (app/api/caleto/favicon),
+// which fetches the site's own favicon. Dub used Google's favicon service,
+// which saw every viewer's IP and every link's destination. The name is
+// kept so Dub's code keeps working.
+export const GOOGLE_FAVICON_URL = `${BRAND.appUrl}/api/caleto/favicon?domain=`;
 
 // Caleto: our own avatar images (app/api/og/avatar), not Dub's server.
 export const OG_AVATAR_URL = `${BRAND.apiUrl}/og/avatar/`;

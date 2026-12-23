@@ -16,6 +16,7 @@ import {
   capitalize,
   cn,
   COUNTRIES,
+  countryFlagSrc,
   currencyFormatter,
   getParamsFromURL,
   getPrettyUrl,
@@ -61,7 +62,7 @@ export function CustomerDetailsColumn({
       icon: customer?.country ? (
         <img
           alt={`Flag of ${COUNTRIES[customer.country]}`}
-          src={`https://flag.vercel.app/m/${customer.country}.svg`}
+          src={countryFlagSrc(customer.country)}
           className="size-3.5 rounded-full"
         />
       ) : (

@@ -6,6 +6,7 @@ import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderUser } from "@/lib/types";
 import { UserAvatar } from "@/ui/users/user-avatar";
 import { BlurImage, LoadingSpinner } from "@dub/ui";
+import { OG_AVATAR_URL } from "@dub/utils";
 import { PropsWithChildren } from "react";
 import { FolderActions } from "./folder-actions";
 
@@ -49,7 +50,7 @@ export function FolderInfoPanel() {
         <SectionHeader>Workspace</SectionHeader>
         <div className="flex items-center gap-3">
           <BlurImage
-            src={workspaceLogo || `https://avatar.vercel.sh/${workspaceId}`}
+            src={workspaceLogo || `${OG_AVATAR_URL}${workspaceId}`}
             referrerPolicy="no-referrer"
             width={36}
             height={36}

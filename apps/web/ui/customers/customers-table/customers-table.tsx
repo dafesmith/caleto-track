@@ -386,7 +386,7 @@ export function CustomersTable({
                 <div className="h-40 w-full max-w-[480px] overflow-hidden [mask-image:linear-gradient(black,transparent)]">
                   <div className="relative h-96 w-full overflow-hidden rounded-lg border border-neutral-200">
                     <Image
-                      src="https://assets.dub.co/misc/customer-screenshot.jpg"
+                      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                       fill
                       className="object-contain object-top"
                       alt="Customer overview screenshot"

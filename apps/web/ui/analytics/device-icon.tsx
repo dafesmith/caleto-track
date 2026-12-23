@@ -1,6 +1,5 @@
 import { DeviceTabs } from "@/lib/analytics/types";
 import { Chrome, Safari } from "@/ui/shared/icons/devices";
-import { BlurImage } from "@dub/ui";
 import {
   AppleLogo,
   Cube,
@@ -12,7 +11,6 @@ import {
   Watch,
   Window,
 } from "@dub/ui/icons";
-import { cn } from "@dub/utils";
 import { TRIGGER_DISPLAY } from "./trigger-display";
 
 export function DeviceIcon({
@@ -51,56 +49,25 @@ export function DeviceIcon({
       case "Unknown":
         return <Window className={className} />;
       default:
-        return (
-          <BlurImage
-            src={`https://faisalman.github.io/ua-parser-js/images/browsers/${display.toLowerCase()}.png`}
-            alt={display}
-            width={20}
-            height={20}
-            // Non-square sources (e.g. Facebook/Instagram at 3:2) squash without this
-            className={cn(className, "object-cover")}
-          />
-        );
+        // Caleto: built-in icon; no images from outside servers.
+        return <Window className={className} />;
     }
   } else if (tab === "os") {
     switch (display) {
       case "Mac OS":
-        return (
-          <BlurImage
-            src="https://assets.dub.co/misc/icons/macos.png"
-            alt={display}
-            width={20}
-            height={20}
-            className="h-4 w-4"
-          />
-        );
+        return <AppleLogo className="-ml-1 h-5 w-5" />;
       case "iOS":
         return <AppleLogo className="-ml-1 h-5 w-5" />;
       case "Unknown":
         return <Cube className={className} />;
       default:
-        return (
-          <BlurImage
-            src={`https://faisalman.github.io/ua-parser-js/images/os/${display.toLowerCase()}.png`}
-            alt={display}
-            width={30}
-            height={20}
-            className="h-4 w-5"
-          />
-        );
+        // Caleto: built-in icon; no images from outside servers.
+        return <Desktop className={className} />;
     }
   } else if (tab === "triggers") {
     const { icon: Icon } = TRIGGER_DISPLAY[display ?? "link"];
     return <Icon className={className} />;
   } else {
-    return (
-      <BlurImage
-        src={`https://faisalman.github.io/ua-parser-js/images/companies/default.png`}
-        alt={display}
-        width={20}
-        height={20}
-        className={className}
-      />
-    );
+    return <Cube className={className} />;
   }
 }

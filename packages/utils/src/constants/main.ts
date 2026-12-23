@@ -61,4 +61,7 @@ export const ACME_WORKSPACE_ID = "clrei1gld0002vs9mzn93p8ik";
 export const LEGAL_WORKSPACE_ID = "clrflia0j0000vs7sqfhz9c7q";
 export const LEGAL_USER_ID = "clqei1lgc0000vsnzi01pbf47";
 
-export const R2_URL = process.env.STORAGE_BASE_URL || "https://dubassets.com";
+// Caleto: our own storage address; never Dub's (dubassets.com). Uploads
+// need STORAGE_BASE_URL and storage keys on the server.
+export const R2_URL =
+  process.env.STORAGE_BASE_URL || `${BRAND.appUrl}/_storage`;

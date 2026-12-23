@@ -73,40 +73,22 @@ module.exports = withPlausibleProxy({
     return config;
   },
   images: {
+    // Caleto: images come only from our own app and API hosts (avatars,
+    // favicons) or from where users' own profile pictures live. Dub's,
+    // Vercel's and Google's image services are not allowed.
     remotePatterns: [
       {
-        hostname: "assets.dub.co", // for Dub's static assets
+        hostname: new URL(
+          process.env.NEXT_PUBLIC_APP_URL || "https://track.caleto.ai",
+        ).hostname,
       },
       {
-        hostname: "dubassets.com", // for Dub's user generated images
+        hostname: new URL(
+          process.env.NEXT_PUBLIC_API_URL || "https://api.track.caleto.ai",
+        ).hostname,
       },
-      {
-        hostname: "dev.dubassets.com", // dev bucket
-      },
-      {
-        hostname: "www.google.com",
-      },
-      {
-        hostname: "avatar.vercel.sh",
-      },
-      {
-        hostname: "faisalman.github.io",
-      },
-      {
-        hostname: "api.dicebear.com",
-      },
-      {
-        hostname: "pbs.twimg.com",
-      },
-      {
-        hostname: "lh3.googleusercontent.com",
-      },
-      {
-        hostname: "avatars.githubusercontent.com",
-      },
-      {
-        hostname: "media.cleanshot.cloud", // only for staging purposes
-      },
+      { hostname: "lh3.googleusercontent.com" },
+      { hostname: "avatars.githubusercontent.com" },
     ],
   },
   async headers() {

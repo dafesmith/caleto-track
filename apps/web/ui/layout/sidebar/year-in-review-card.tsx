@@ -37,7 +37,7 @@ export function YearInReviewCard() {
           )}
         />
         <Image
-          src="https://assets.dub.co/blog/2024.jpg"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt="Caleto logo with confetti"
           fill
           sizes="10vw"

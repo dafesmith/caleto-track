@@ -159,7 +159,7 @@ function ConversionTrackingPaywall() {
           className="group relative flex aspect-video w-full max-w-80 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100"
         >
           <BlurImage
-            src="https://assets.dub.co/blog/conversion-analytics.png"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             alt="thumbnail"
             fill
             className="object-cover"

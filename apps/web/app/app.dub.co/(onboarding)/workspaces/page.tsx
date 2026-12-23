@@ -1,5 +1,7 @@
 "use client";
 
+import { OG_AVATAR_URL } from "@dub/utils";
+
 import useWorkspaces from "@/lib/swr/use-workspaces";
 import { WorkspaceProps } from "@/lib/types";
 import { useAddWorkspaceModal } from "@/ui/modals/add-workspace-modal";
@@ -173,7 +175,7 @@ function WorkspaceRow({
         )}
       >
         <BlurImage
-          src={logo || `https://avatar.vercel.sh/${id}`}
+          src={logo || `${OG_AVATAR_URL}${id}`}
           width={24}
           height={24}
           alt={name}

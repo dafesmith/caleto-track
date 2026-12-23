@@ -1,4 +1,5 @@
 "use client";
+import { OG_AVATAR_URL } from "@dub/utils";
 
 import { addEditIntegration } from "@/lib/actions/add-edit-integration";
 import { normalizeWorkspaceId } from "@/lib/api/workspaces/workspace-id";
@@ -169,10 +170,7 @@ export default function AddEditIntegrationForm({
             iconClassName="w-5 h-5"
             variant="plain"
             readFile
-            imageSrc={
-              logo ||
-              `https://api.dicebear.com/7.x/shapes/svg?seed=${integration.slug}`
-            }
+            imageSrc={logo || `${OG_AVATAR_URL}${integration.slug}`}
             onChange={({ src }) => setData({ ...data, logo: src })}
             content={null}
             maxFileSizeMB={maxFileSizeMB}

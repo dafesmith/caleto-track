@@ -2,12 +2,7 @@
 
 import { testIds } from "@/lib/e2e/test-ids";
 import { OnboardingStep } from "@/lib/onboarding/types";
-import {
-  Button,
-  CircleCheck,
-  type Icon,
-  withFillVariant,
-} from "@dub/ui";
+import { Button, CircleCheck, type Icon, withFillVariant } from "@dub/ui";
 import { capitalize, cn } from "@dub/utils";
 import { usePlausible } from "next-plausible";
 import Image from "next/image";
@@ -25,7 +20,7 @@ export function DefaultDomainSelector() {
       <div className="animate-fade-in mx-auto grid w-full gap-4 sm:max-w-[300px]">
         <DomainOption
           step="domain/custom"
-          icon="https://assets.dub.co/icons/domain-sign.webp"
+          icon="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           bannerIcon={withFillVariant(CircleCheck)}
           bannerText="Recommended setup"
           bannerVariant="recommended"

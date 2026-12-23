@@ -52,7 +52,7 @@ export default function WrappedPageClient() {
         <div
           className="flex h-24 flex-col items-center justify-center rounded-lg"
           style={{
-            backgroundImage: `url(https://assets.dub.co/misc/year-in-review-header.jpg)`,
+            backgroundImage: "none",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -106,7 +106,7 @@ export default function WrappedPageClient() {
         target="_blank"
       >
         <Image
-          src="https://assets.dub.co/blog/2024.jpg"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt="Caleto logo with confetti"
           width={1838}
           height={1172}

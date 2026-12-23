@@ -8,7 +8,9 @@ import { Toaster } from "sonner";
 export default function RootProviders({ children }: { children: ReactNode }) {
   return (
     <TooltipProvider>
-      <PlausibleProvider enabled>
+      {/* Caleto: off. Dub's code sent every page view to Dub's own
+          Plausible account; we don't send visitor data to Dub. */}
+      <PlausibleProvider enabled={false}>
         <KeyboardShortcutProvider>
           <Toaster className="pointer-events-auto" position="bottom-center" />
           {children}

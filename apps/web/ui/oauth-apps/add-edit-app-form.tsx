@@ -1,4 +1,5 @@
 "use client";
+import { OG_AVATAR_URL } from "@dub/utils";
 
 import { clientAccessCheck } from "@/lib/client-access-check";
 import { UPLOAD_POLICIES } from "@/lib/storage/upload-policies";
@@ -263,10 +264,7 @@ export default function AddOAuthAppForm({
             iconClassName="w-5 h-5"
             variant="plain"
             readFile
-            imageSrc={
-              logo ||
-              `https://api.dicebear.com/7.x/shapes/svg?seed=${oAuthApp?.clientId}`
-            }
+            imageSrc={logo || `${OG_AVATAR_URL}${oAuthApp?.clientId}`}
             onChange={({ src }) => setData({ ...data, logo: src })}
             content={null}
             maxFileSizeMB={maxFileSizeMB}

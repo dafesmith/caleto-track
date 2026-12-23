@@ -1,6 +1,6 @@
 import useWorkspaces from "@/lib/swr/use-workspaces";
 import { BlurImage, Button, Combobox } from "@dub/ui";
-import { cn } from "@dub/utils";
+import { cn, OG_AVATAR_URL } from "@dub/utils";
 import { useMemo, useState } from "react";
 import { useAddWorkspaceModal } from "../modals/add-workspace-modal";
 
@@ -30,7 +30,7 @@ export function WorkspaceSelector({
         label: workspace.name,
         icon: (
           <BlurImage
-            src={workspace.logo || `https://avatar.vercel.sh/${workspace.id}`}
+            src={workspace.logo || `${OG_AVATAR_URL}${workspace.id}`}
             alt={workspace.id}
             width={16}
             height={16}
@@ -59,7 +59,7 @@ export function WorkspaceSelector({
       label: workspace.name,
       icon: (
         <BlurImage
-          src={workspace.logo || `https://avatar.vercel.sh/${workspace.id}`}
+          src={workspace.logo || `${OG_AVATAR_URL}${workspace.id}`}
           alt={workspace.id}
           width={16}
           height={16}

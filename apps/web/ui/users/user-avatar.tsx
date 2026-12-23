@@ -1,6 +1,6 @@
 "use client";
 
-import { OG_AVATAR_URL, cn, hashStringSHA256 } from "@dub/utils";
+import { OG_AVATAR_URL, cn } from "@dub/utils";
 import { useEffect, useState } from "react";
 
 type User = {
@@ -16,11 +16,9 @@ export async function getUserAvatarUrl(user?: User | null) {
   // Caleto: our own avatar images, not Dub's server
   if (!user?.id) return OG_AVATAR_URL;
 
-  const ogAvatar = `${OG_AVATAR_URL}${user.id}`;
-
-  return user.email
-    ? `https://0.gravatar.com/avatar/${await hashStringSHA256(user.email)}?d=${ogAvatar}`
-    : ogAvatar;
+  // Caleto: our own avatar image. Dub tried Gravatar first, which sent a
+  // hash of every user's email to Gravatar (Automattic).
+  return `${OG_AVATAR_URL}${user.id}`;
 }
 
 export function UserAvatar({

@@ -30,7 +30,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   backgroundMainAfter: {
     content: '""',
-    backgroundImage: "url(https://assets.dub.co/misc/grid.svg)",
+    backgroundImage: "none", // Caleto: no images from Dub's servers
     zIndex: 1,
     position: "absolute",
     width: "100%",

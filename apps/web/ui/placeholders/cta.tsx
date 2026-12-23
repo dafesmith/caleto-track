@@ -11,19 +11,19 @@ import Logos from "./logos";
 const RATINGS = [
   {
     name: "G2",
-    logo: "https://assets.dub.co/companies/g2.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     stars: 5,
     href: "https://www.g2.com/products/dub/reviews",
   },
   {
     name: "Product Hunt",
-    logo: "https://assets.dub.co/companies/product-hunt-logo.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     stars: 5,
     href: "https://www.producthunt.com/products/dub",
   },
   {
     name: "Trustpilot",
-    logo: "https://assets.dub.co/companies/trustpilot.svg",
+    logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
     stars: 4.5,
     href: "https://www.trustpilot.com/review/dub.co",
   },

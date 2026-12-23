@@ -70,7 +70,9 @@ export default function Logos({
             {logos.map((logo) => (
               <img
                 key={logo}
-                src={`https://assets.dub.co/clients/${logo}.svg`}
+                src={
+                  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                }
                 alt={logo.toUpperCase()}
                 width={520}
                 height={182}

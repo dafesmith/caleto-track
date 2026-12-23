@@ -1,7 +1,7 @@
 import { DUB_WORKSPACE_ID } from "@dub/utils";
 
 export const GOOGLE_ADS_LOGO =
-  "https://dubassets.com/integrations/int_1M096GK5Q66FJ78WQAH82SD7V_5icvkj4";
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 export const GOOGLE_ADS_DEFAULT_SETTINGS = {
   customers: [],

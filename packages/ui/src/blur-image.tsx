@@ -1,4 +1,4 @@
-import { cn } from "@dub/utils";
+import { cn, OG_AVATAR_URL } from "@dub/utils";
 import Image, { ImageProps } from "next/image";
 import { memo, useEffect, useState } from "react";
 
@@ -12,7 +12,7 @@ export const BlurImage = memo((props: ImageProps) => {
     setLoading(false);
     const target = e.target as HTMLImageElement;
     if (target.naturalWidth <= 16 && target.naturalHeight <= 16) {
-      setSrc(`https://avatar.vercel.sh/${encodeURIComponent(props.alt)}`);
+      setSrc(`${OG_AVATAR_URL}${encodeURIComponent(props.alt)}`);
     }
   };
 
@@ -24,7 +24,7 @@ export const BlurImage = memo((props: ImageProps) => {
       className={cn(loading ? "blur-[2px]" : "blur-0", props.className)}
       onLoad={handleLoad}
       onError={() => {
-        setSrc(`https://avatar.vercel.sh/${encodeURIComponent(props.alt)}`); // if the image fails to load, use the default avatar
+        setSrc(`${OG_AVATAR_URL}${encodeURIComponent(props.alt)}`); // if the image fails to load, use the default avatar
       }}
       unoptimized
     />

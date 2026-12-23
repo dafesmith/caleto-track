@@ -1,5 +1,7 @@
 "use client";
 
+import { OG_AVATAR_URL } from "@dub/utils";
+
 import useWorkspaceUsers from "@/lib/swr/use-workspace-users";
 import useWorkspaces from "@/lib/swr/use-workspaces";
 import { PlanProps, WorkspaceProps } from "@/lib/types";
@@ -36,8 +38,7 @@ export function WorkspaceDropdown() {
       return {
         ...selectedWorkspace,
         image:
-          selectedWorkspace.logo ||
-          `https://avatar.vercel.sh/${selectedWorkspace.id}`,
+          selectedWorkspace.logo || `${OG_AVATAR_URL}${selectedWorkspace.id}`,
       };
 
       // return personal account selector if there's no workspace or error (user doesn't have access to workspace)
@@ -234,7 +235,7 @@ function WorkspaceList({
                   onClick={() => setOpenPopover(false)}
                 >
                   <BlurImage
-                    src={logo || `https://avatar.vercel.sh/${id}`}
+                    src={logo || `${OG_AVATAR_URL}${id}`}
                     width={28}
                     height={28}
                     alt={id}

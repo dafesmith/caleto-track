@@ -30,7 +30,7 @@ export function NewBackground({
         )}
       >
         <Image
-          src="https://assets.dub.co/misc/welcome-background-grid.svg"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           onLoad={() => setIsGridLoaded(true)}
           alt=""
           width={1750}
@@ -38,7 +38,7 @@ export function NewBackground({
           className="absolute inset-0"
         />
         <Image
-          src="https://assets.dub.co/misc/welcome-background.svg"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           onLoad={() => setIsBackgroundLoaded(true)}
           alt=""
           width={1750}

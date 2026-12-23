@@ -7,6 +7,7 @@ import {
   cn,
   constructURLFromUTMParams,
   COUNTRIES,
+  countryFlagSrc,
   getParamsFromURL,
   isValidUrl,
   pluralize,
@@ -171,7 +172,7 @@ function TargetingModal({
                                 icon: (
                                   <img
                                     alt={value}
-                                    src={`https://flag.vercel.app/m/${key}.svg`}
+                                    src={countryFlagSrc(key)}
                                     className="mr-1 h-2.5 w-4"
                                   />
                                 ),
@@ -182,7 +183,7 @@ function TargetingModal({
                               key ? (
                                 <img
                                   alt={COUNTRIES[key]}
-                                  src={`https://flag.vercel.app/m/${key}.svg`}
+                                  src={countryFlagSrc(key)}
                                   className="h-2.5 w-4"
                                 />
                               ) : undefined

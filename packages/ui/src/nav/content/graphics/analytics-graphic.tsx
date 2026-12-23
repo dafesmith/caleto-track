@@ -1,4 +1,4 @@
-import { capitalize, cn } from "@dub/utils";
+import { capitalize, cn, countryFlagSrc } from "@dub/utils";
 import { Link2 } from "lucide-react";
 import { CursorRays } from "../../../icons";
 
@@ -98,8 +98,7 @@ export function AnalyticsGraphic({ className }: { className?: string }) {
                 <div
                   className="bg-bg-emphasis size-11 rounded-full"
                   style={{
-                    backgroundImage:
-                      "url(https://assets.dub.co/home/people.png)",
+                    backgroundImage: "none",
                     backgroundSize: "3600%", // 36 images
                     backgroundPositionX: CUSTOMER.avatarIndex * 100 + "%",
                   }}
@@ -111,7 +110,7 @@ export function AnalyticsGraphic({ className }: { className?: string }) {
                   </div>
                   <div className="bg-bg-default border-border-subtle text-content-default flex items-center gap-1.5 rounded-full border px-1.5 py-0.5 text-xs">
                     <img
-                      src={`https://flag.vercel.app/m/${CUSTOMER.country}.svg`}
+                      src={countryFlagSrc(CUSTOMER.country)}
                       className="relative h-2.5 w-3 rounded-sm"
                     />
                     {CUSTOMER.country}
