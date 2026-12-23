@@ -1,3 +1,7 @@
+import {
+  isLinkPasswordBlocked,
+  recordWrongLinkPassword,
+} from "@/lib/caleto/link-password-limit";
 import { recordClick as recordClickJob } from "@/lib/tinybird";
 import { formatRedisLink } from "@/lib/upstash";
 import {
@@ -206,7 +210,18 @@ export async function LinkMiddleware(req: NextRequest, ev: NextFetchEvent) {
     // - no `pw` param is provided
     // - the `pw` param is incorrect
     // this will also ensure that no clicks are tracked unless the password is correct
-    if (!pw || (await getLinkViaEdge({ domain, key }))?.password !== pw) {
+    // Caleto: a ?pw= guess counts against a per-link cap (see
+    // lib/caleto/link-password-limit.ts); a saved cookie does not.
+    const pwFromUrl = req.nextUrl.searchParams.get("pw");
+    const blocked = !!pwFromUrl && (await isLinkPasswordBlocked(linkId));
+    const pwOk =
+      !blocked &&
+      !!pw &&
+      (await getLinkViaEdge({ domain, key }))?.password === pw;
+    if (!pwOk && pwFromUrl && !blocked) {
+      await recordWrongLinkPassword(linkId);
+    }
+    if (!pwOk) {
       return NextResponse.rewrite(new URL(`/password/${linkId}`, req.url), {
         headers: {
           ...DUB_HEADERS,

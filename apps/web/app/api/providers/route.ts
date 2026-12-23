@@ -1,11 +1,11 @@
 import { handleAndReturnErrorResponse } from "@/lib/api/errors";
-import { safeFetch } from "@/lib/api/safe-fetch";
+import { safeFetchNode as safeFetch } from "@/lib/api/safe-fetch-node"; // Caleto: IP checked at connect time
 import { ratelimitOrThrow } from "@/lib/api/utils";
 import { getUrlQuerySchema } from "@/lib/zod/schemas/links";
 import { fetchWithTimeout } from "@dub/utils";
 import { NextRequest, NextResponse } from "next/server";
 
-export const runtime = "edge";
+export const runtime = "nodejs"; // Caleto: for safeFetchNode (SSRF-safe)
 
 export async function GET(req: NextRequest) {
   try {

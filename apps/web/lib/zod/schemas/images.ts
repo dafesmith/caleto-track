@@ -57,7 +57,8 @@ export const base64ImageSchema = z
 export const storedR2ImageUrlSchema = z
   .url()
   .trim()
-  .refine((url) => url.startsWith(R2_URL), {
+  // Caleto: "R2_URL/" so a look-alike host (R2_URL.attacker.com) fails.
+  .refine((url) => url.startsWith(`${R2_URL}/`), {
     message: `URL must start with ${R2_URL}`,
   })
   .refine((url) => !urlPathHasRelativeSegments(url), {

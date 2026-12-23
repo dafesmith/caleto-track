@@ -1,4 +1,4 @@
-import { safeFetch } from "@/lib/api/safe-fetch";
+import { safeFetchNode as safeFetch } from "@/lib/api/safe-fetch-node"; // Caleto: IP checked at connect time
 import { waitUntil } from "@/lib/caleto/wait-until";
 import { recordMetatags } from "@/lib/upstash";
 import {

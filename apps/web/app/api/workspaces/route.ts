@@ -57,9 +57,9 @@ export const GET = withSession(async ({ session }) => {
     workspaces.map((project) =>
       WorkspaceSchema.parse({
         ...project,
-        // Caleto: only owners see the invite link (anyone with it can join).
-        inviteCode:
-          project.users[0]?.role === "owner" ? project.inviteCode : null,
+        // Caleto: never in the list (API keys can call it too); owners get
+        // the invite link from GET /api/workspaces/[idOrSlug].
+        inviteCode: null,
         id: prefixWorkspaceId(project.id),
       }),
     ),

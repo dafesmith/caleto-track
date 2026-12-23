@@ -2,38 +2,25 @@ import { prisma } from "@/lib/prisma";
 import { User } from "@prisma/client";
 import { LOGIN_LOCK_DURATION_MS, MAX_LOGIN_ATTEMPTS } from "./constants";
 
+// Caleto: one atomic UPDATE raises the counter and, when it reaches the
+// limit, starts the lock, so parallel wrong passwords can't slip between
+// the two steps. (MySQL applies SET left to right, so the second line sees
+// the raised counter.)
 export const incrementLoginAttempts = async (
   user: Pick<User, "id" | "email">,
 ) => {
-  const { invalidLoginAttempts, lockedAt } = await prisma.user.update({
+  await prisma.$executeRaw`
+    UPDATE User
+    SET invalidLoginAttempts = invalidLoginAttempts + 1,
+        lockedAt = IF(lockedAt IS NULL AND invalidLoginAttempts >= ${MAX_LOGIN_ATTEMPTS}, NOW(3), lockedAt)
+    WHERE id = ${user.id}
+  `;
+  const row = await prisma.user.findUniqueOrThrow({
     where: { id: user.id },
-    data: {
-      invalidLoginAttempts: {
-        increment: 1,
-      },
-    },
-    select: {
-      lockedAt: true,
-      invalidLoginAttempts: true,
-    },
+    select: { invalidLoginAttempts: true, lockedAt: true },
   });
-
-  if (!lockedAt && invalidLoginAttempts >= MAX_LOGIN_ATTEMPTS) {
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        lockedAt: new Date(),
-      },
-    });
-
-    // TODO:
-    // Send email to user that their account has been locked
-  }
-
-  return {
-    invalidLoginAttempts,
-    lockedAt,
-  };
+  // TODO: email the user when their account gets locked.
+  return row;
 };
 
 export const exceededLoginAttemptsThreshold = (
@@ -48,18 +35,33 @@ export const isLoginLocked = (user: { lockedAt?: Date | null }) =>
   !!user.lockedAt &&
   Date.now() - new Date(user.lockedAt).getTime() < LOGIN_LOCK_DURATION_MS;
 
-// Caleto: once a lock has run out (or the counter is full with no lock
-// time, e.g. data from before this fix), start counting from zero again.
+// Caleto: once a lock has run out, start counting from zero again. The
+// reset only applies if the row still holds the lock we read (compare and
+// set), so it can't wipe a lock another request just set. A full counter
+// with no lock time (old data) starts a fresh lock instead of unlocking.
 export const clearExpiredLoginLock = async (
   user: Pick<User, "id" | "invalidLoginAttempts" | "lockedAt">,
 ) => {
-  const stale =
-    (user.lockedAt && !isLoginLocked(user)) ||
-    (!user.lockedAt && exceededLoginAttemptsThreshold(user));
-  if (!stale) return user;
-  await prisma.user.update({
-    where: { id: user.id },
+  if (!user.lockedAt && exceededLoginAttemptsThreshold(user)) {
+    const lockedAt = new Date();
+    await prisma.user.updateMany({
+      where: { id: user.id, lockedAt: null },
+      data: { lockedAt },
+    });
+    return { ...user, lockedAt };
+  }
+  if (!user.lockedAt || isLoginLocked(user)) return user;
+  const { count } = await prisma.user.updateMany({
+    where: { id: user.id, lockedAt: user.lockedAt },
     data: { invalidLoginAttempts: 0, lockedAt: null },
   });
+  if (count === 0) {
+    // Someone else changed it; use what the database holds now.
+    const row = await prisma.user.findUniqueOrThrow({
+      where: { id: user.id },
+      select: { invalidLoginAttempts: true, lockedAt: true },
+    });
+    return { ...user, ...row };
+  }
   return { ...user, invalidLoginAttempts: 0, lockedAt: null };
 };

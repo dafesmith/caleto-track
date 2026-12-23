@@ -1,3 +1,4 @@
+import { isReservedCaletoDomain } from "@/lib/caleto/reserved-domains";
 import { prisma } from "@/lib/prisma";
 import { DubApiError } from "../errors";
 import { isValidDomain, isValidDomainFormat } from "./is-valid-domain";
@@ -17,6 +18,10 @@ export const validateDomain = async (
       error: "Custom domain cannot start with www.",
       code: "unprocessable_entity",
     };
+  }
+  // Caleto: our own short domain, app hosts and apex domains are ours.
+  if (isReservedCaletoDomain(domain)) {
+    return { error: "This domain is reserved.", code: "conflict" };
   }
   const dubLinkError = validateDubLinkSubdomain(domain);
   if (dubLinkError) {

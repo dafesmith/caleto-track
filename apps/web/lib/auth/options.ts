@@ -307,7 +307,7 @@ export const authOptions: NextAuthOptions = {
           ...(await clearExpiredLoginLock(found)),
         };
 
-        if (exceededLoginAttemptsThreshold(user)) {
+        if (isLoginLocked(user) || exceededLoginAttemptsThreshold(user)) {
           throw new Error("exceeded-login-attempts");
         }
 

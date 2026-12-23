@@ -1,8 +1,11 @@
 "use server";
 
 import { shouldApplyRateLimit } from "@/lib/api/environment";
+import {
+  isLinkPasswordBlocked,
+  recordWrongLinkPassword,
+} from "@/lib/caleto/link-password-limit";
 import { prismaEdge } from "@/lib/prisma/edge";
-import { ratelimit } from "@/lib/upstash";
 import { cookies } from "next/headers";
 
 export async function verifyPassword(_prevState: any, data: FormData) {
@@ -20,7 +23,13 @@ export async function verifyPassword(_prevState: any, data: FormData) {
 
   const { password: realPassword } = link;
 
-  const validPassword = password === realPassword;
+  // Caleto: refuse while the per-link cap of wrong guesses is reached,
+  // even for the right password, so guessing gains nothing.
+  if (shouldApplyRateLimit && (await isLinkPasswordBlocked(link.id))) {
+    return { error: "Too many attempts. Please try again in a few minutes." };
+  }
+
+  const validPassword = !!realPassword && password === realPassword;
 
   if (validPassword) {
     (await cookies()).set(`dub_password_${link.id}`, password, {
@@ -32,13 +41,7 @@ export async function verifyPassword(_prevState: any, data: FormData) {
   }
 
   if (shouldApplyRateLimit) {
-    const { success } = await ratelimit(30, "10 m").limit(
-      `verify-password:${linkId}`,
-    );
-
-    if (!success) {
-      return { error: "Don't DDoS me pls 🥺" };
-    }
+    await recordWrongLinkPassword(link.id);
   }
 
   return { error: "Invalid password" };

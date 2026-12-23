@@ -7,7 +7,12 @@ const limitOk = vi.hoisted(() => ({ value: true }));
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
-    user: { update: vi.fn(async (args: any) => updates.push(args)) },
+    user: {
+      updateMany: vi.fn(async (args: any) => {
+        updates.push(args);
+        return { count: 1 };
+      }),
+    },
   },
 }));
 vi.mock("@/lib/auth/utils", () => ({
@@ -38,19 +43,19 @@ describe("login lock", () => {
     expect(isLoginLocked({ lockedAt: null })).toBe(false);
   });
 
-  it("clears an expired lock and the counter", async () => {
+  it("clears an expired lock and the counter, only if unchanged", async () => {
     const { clearExpiredLoginLock } = await lockModule();
-    const user = {
+    const lockedAt = new Date(Date.now() - 20 * MIN);
+    const res = await clearExpiredLoginLock({
       id: "u1",
       invalidLoginAttempts: 10,
-      lockedAt: new Date(Date.now() - 20 * MIN),
-    };
-    const res = await clearExpiredLoginLock(user);
+      lockedAt,
+    });
     expect(res.invalidLoginAttempts).toBe(0);
     expect(res.lockedAt).toBeNull();
-    expect(updates[0].data).toEqual({
-      invalidLoginAttempts: 0,
-      lockedAt: null,
+    expect(updates[0]).toEqual({
+      where: { id: "u1", lockedAt },
+      data: { invalidLoginAttempts: 0, lockedAt: null },
     });
   });
 
@@ -65,14 +70,16 @@ describe("login lock", () => {
     expect(updates).toHaveLength(0);
   });
 
-  it("clears a full counter with no lock time (old data)", async () => {
-    const { clearExpiredLoginLock } = await lockModule();
+  it("locks a full counter with no lock time instead of clearing it", async () => {
+    const { clearExpiredLoginLock, isLoginLocked } = await lockModule();
     const res = await clearExpiredLoginLock({
       id: "u1",
       invalidLoginAttempts: 12,
       lockedAt: null,
     });
-    expect(res.invalidLoginAttempts).toBe(0);
+    expect(res.invalidLoginAttempts).toBe(12);
+    expect(isLoginLocked(res)).toBe(true);
+    expect(updates[0].where).toEqual({ id: "u1", lockedAt: null });
   });
 });
 
